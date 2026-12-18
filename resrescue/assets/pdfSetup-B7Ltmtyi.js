@@ -1,0 +1,1 @@
+import{t as e}from"./index-CephFfSK.js";e.registerHyphenationCallback(e=>[e]);
