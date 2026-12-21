@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist marketplace dashboard</title>
+<style>
+/* ---- Tokens (light). Values from the validated reference palette. ---- */
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff;
+  --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --series-late: #ec4647;
+  --seq-1: #cce3fd; --seq-2: #9dc8f7; --seq-3: #6aabf1; --seq-4: #338ced;
+  --seq-5: #2370cd; --seq-6: #1757ac; --seq-7: #0e3d7e;
+  --good-text: #006c10;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --series-late: #eb6263;
+    --seq-1: #0e3d7e; --seq-2: #1757ac; --seq-3: #2370cd; --seq-4: #338ced;
+    --seq-5: #6aabf1; --seq-6: #9dc8f7; --seq-7: #cce3fd;
+    --good-text: #53c556;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --series-late: #eb6263;
+  --seq-1: #0e3d7e; --seq-2: #1757ac; --seq-3: #2370cd; --seq-4: #338ced;
+  --seq-5: #6aabf1; --seq-6: #9dc8f7; --seq-7: #cce3fd;
+  --good-text: #53c556;
+}
+
+/* ---- Layout ---- */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.viz-root {
+  background: var(--page); color: var(--text-primary);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1240px; margin: 0 auto; padding: 28px 20px 40px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.lede { color: var(--text-secondary); margin: 0; max-width: 760px; }
+button.theme {
+  font: inherit; font-size: 13px; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--ring); border-radius: 8px; padding: 6px 12px; cursor: pointer; white-space: nowrap;
+}
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile, .card { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 12px; }
+.tile { padding: 14px 16px; }
+.tile .label { color: var(--text-secondary); font-size: 13px; }
+.tile .value { font-size: 26px; font-weight: 600; margin: 2px 0; }
+.tile .note { color: var(--text-secondary); font-size: 12px; }
+.tile .note .up { color: var(--good-text); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } header { flex-direction: column; } }
+.card { padding: 18px 20px 14px; min-width: 0; }
+.card h2 { font-size: 16px; font-weight: 600; margin: 0 0 2px; }
+.card .sub { color: var(--text-secondary); font-size: 13px; margin: 0 0 10px; }
+.chart { width: 100%; position: relative; }
+.chart svg { display: block; overflow: visible; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--text-secondary); font-size: 12px; margin: 4px 0 2px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.note { color: var(--text-secondary); font-size: 12px; margin: 6px 0 0; }
+details { margin-top: 8px; font-size: 13px; }
+summary { color: var(--text-secondary); cursor: pointer; }
+table { border-collapse: collapse; margin-top: 8px; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 600; }
+footer { color: var(--text-secondary); font-size: 12px; margin-top: 20px; }
+
+/* ---- SVG chart chrome ---- */
+.tick { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.val  { fill: var(--text-primary); font-size: 12px; font-weight: 600; }
+.lbl  { fill: var(--text-primary); font-size: 13px; }
+.lbl2 { fill: var(--text-secondary); font-size: 12px; }
+line.grid { stroke: var(--grid); stroke-width: 1; }
+line.axis { stroke: var(--axis); stroke-width: 1; }
+line.cross { stroke: var(--text-secondary); stroke-width: 1; }
+.hit { fill: transparent; cursor: default; outline: none; }
+.mark { transition: opacity .12s; }
+.mark.hot { opacity: .72; }
+.hit:focus-visible { stroke: var(--text-primary); stroke-width: 1.5; }
+
+/* ---- Tooltip ---- */
+#tip {
+  position: fixed; z-index: 10; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12); max-width: 260px;
+}
+#tip strong { display: block; font-size: 14px; }
+#tip span { color: var(--text-secondary); display: block; }
+
+/* ---- Screenshot mode: #only=<chart id> shows a single card ---- */
+html.only header, html.only .tiles, html.only footer, html.only details,
+html.only .card:not(.shown) { display: none; }
+html.only main { max-width: none; padding: 12px; }
+html.only .grid { display: block; }
+html.only button.theme { display: none; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <header>
+    <div>
+      <h1>Olist marketplace: growth, loyalty and delivery</h1>
+      <p class="lede">Brazilian e-commerce marketplace, Jan 2017 – Aug 2018. Every number comes from the
+        <code>analytics</code> views of a PostgreSQL star schema (raw → staging → warehouse → analytics).</p>
+    </div>
+    <button class="theme" type="button" id="themeBtn">Switch to dark</button>
+  </header>
+
+  <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+  <section class="grid">
+    <article class="card" data-id="revenue">
+      <h2>Revenue grew fast through 2017, then levelled off</h2>
+      <p class="sub">Monthly revenue (item price + freight), completed sales only</p>
+      <div class="chart" id="c-revenue"></div>
+      <details><summary>Show data table</summary><div id="t-revenue"></div></details>
+    </article>
+
+    <article class="card" data-id="delivery">
+      <h2>Missing the promised date costs about two stars</h2>
+      <p class="sub">Average review score by delivery date vs the date promised to the customer</p>
+      <div class="legend" id="l-delivery"></div>
+      <div class="chart" id="c-delivery"></div>
+      <details><summary>Show data table</summary><div id="t-delivery"></div></details>
+    </article>
+
+    <article class="card" data-id="retention">
+      <h2>Almost nobody comes back</h2>
+      <p class="sub">% of a monthly cohort that orders again N months after its first order (average of cohorts old enough to reach month N)</p>
+      <div class="chart" id="c-retention"></div>
+      <details><summary>Show data table</summary><div id="t-retention"></div></details>
+    </article>
+
+    <article class="card" data-id="cohorts">
+      <h2>…and the pattern repeats in every cohort</h2>
+      <p class="sub">% of each first-purchase cohort ordering again in months 1–6</p>
+      <div class="chart" id="c-cohorts"></div>
+      <div class="legend" id="l-cohorts"></div>
+      <p class="note">Blank cells: the cohort is too recent to have reached that month.</p>
+      <details><summary>Show data table</summary><div id="t-cohorts"></div></details>
+    </article>
+
+    <article class="card" data-id="rfm">
+      <h2>One-time big spenders hold over half of revenue</h2>
+      <p class="sub">RFM segments as of Sept 2018: share of customers vs share of revenue</p>
+      <div class="legend" id="l-rfm"></div>
+      <div class="chart" id="c-rfm"></div>
+      <details><summary>Show data table</summary><div id="t-rfm"></div></details>
+    </article>
+
+    <article class="card" data-id="sellers">
+      <h2>Sellers who ship late collect more bad reviews</h2>
+      <p class="sub">% of reviews rated 1–2★, grouped by how often the seller missed its shipping deadline (sellers with 50+ orders)</p>
+      <div class="chart" id="c-sellers"></div>
+      <details><summary>Show data table</summary><div id="t-sellers"></div></details>
+    </article>
+
+    <article class="card" data-id="freight">
+      <h2>Freight weighs most on the North and Northeast</h2>
+      <p class="sub">Median freight as a % of the item price, by customer region</p>
+      <div class="chart" id="c-freight"></div>
+      <details><summary>Show data table</summary><div id="t-freight"></div></details>
+    </article>
+
+    <article class="card" data-id="categories">
+      <h2>Top categories, Jan–Aug 2018</h2>
+      <p class="sub">Revenue by product category; growth vs Jan–Aug 2017 next to each name</p>
+      <div class="chart" id="c-categories"></div>
+      <details><summary>Show data table</summary><div id="t-categories"></div></details>
+    </article>
+  </section>
+
+  <footer>
+    Data: Olist Brazilian E-Commerce Public Dataset (Kaggle). Built by <code>dashboard/build_dashboard.py</code>
+    from the PostgreSQL warehouse · generated <span id="gen"></span>.
+  </footer>
+</main>
+<div id="tip" hidden role="status"></div>
+
+<script>
+const DATA = {"tiles": {"revenue": 15683706.74, "orders": 97910, "avg_order_value": 160.18, "yoy_growth_pct": 140.0, "repeat_rate_pct": 3.1, "late_pct": 6.8, "avg_review": 4.09}, "monthly": [{"year_month": "2017-01", "revenue": 136943.46, "orders": 787, "avg_order_value": 174.01}, {"year_month": "2017-02", "revenue": 283561.69, "orders": 1718, "avg_order_value": 165.05}, {"year_month": "2017-03", "revenue": 425617.96, "orders": 2617, "avg_order_value": 162.64}, {"year_month": "2017-04", "revenue": 405848.61, "orders": 2377, "avg_order_value": 170.74}, {"year_month": "2017-05", "revenue": 582710.83, "orders": 3640, "avg_order_value": 160.09}, {"year_month": "2017-06", "revenue": 499652.24, "orders": 3205, "avg_order_value": 155.9}, {"year_month": "2017-07", "revenue": 578753.73, "orders": 3946, "avg_order_value": 146.67}, {"year_month": "2017-08", "revenue": 661903.52, "orders": 4272, "avg_order_value": 154.94}, {"year_month": "2017-09", "revenue": 717102.72, "orders": 4227, "avg_order_value": 169.65}, {"year_month": "2017-10", "revenue": 764756.03, "orders": 4547, "avg_order_value": 168.19}, {"year_month": "2017-11", "revenue": 1172191.68, "orders": 7423, "avg_order_value": 157.91}, {"year_month": "2017-12", "revenue": 861526.77, "orders": 5620, "avg_order_value": 153.3}, {"year_month": "2018-01", "revenue": 1101920.01, "orders": 7187, "avg_order_value": 153.32}, {"year_month": "2018-02", "revenue": 979486.16, "orders": 6625, "avg_order_value": 147.85}, {"year_month": "2018-03", "revenue": 1152656.99, "orders": 7168, "avg_order_value": 160.81}, {"year_month": "2018-04", "revenue": 1156248.89, "orders": 6919, "avg_order_value": 167.11}, {"year_month": "2018-05", "revenue": 1145686.46, "orders": 6833, "avg_order_value": 167.67}, {"year_month": "2018-06", "revenue": 1020381.9, "orders": 6145, "avg_order_value": 166.05}, {"year_month": "2018-07", "revenue": 1039783.58, "orders": 6233, "avg_order_value": 166.82}, {"year_month": "2018-08", "revenue": 996973.51, "orders": 6421, "avg_order_value": 155.27}], "delivery": [{"sort_key": 1, "bucket": "15+ early", "is_late": false, "orders": 34771, "avg_score": 4.32, "pct_bad": 9.0}, {"sort_key": 2, "bucket": "8–14 early", "is_late": false, "orders": 36158, "avg_score": 4.31, "pct_bad": 8.9}, {"sort_key": 3, "bucket": "1–7 early", "is_late": false, "orders": 17234, "avg_score": 4.2, "pct_bad": 10.2}, {"sort_key": 4, "bucket": "On the day", "is_late": false, "orders": 1280, "avg_score": 4.03, "pct_bad": 12.4}, {"sort_key": 5, "bucket": "1–3 late", "is_late": true, "orders": 1852, "avg_score": 3.29, "pct_bad": 32.1}, {"sort_key": 6, "bucket": "4–7 late", "is_late": true, "orders": 1748, "avg_score": 2.1, "pct_bad": 67.7}, {"sort_key": 7, "bucket": "8–14 late", "is_late": true, "orders": 1446, "avg_score": 1.67, "pct_bad": 80.2}, {"sort_key": 8, "bucket": "15+ late", "is_late": true, "orders": 1335, "avg_score": 1.72, "pct_bad": 78.4}], "retention_curve": [{"month": 1, "eligible_customers": 89493.0, "retention_pct": 0.51}, {"month": 2, "eligible_customers": 83422.0, "retention_pct": 0.34}, {"month": 3, "eligible_customers": 77482.0, "retention_pct": 0.26}, {"month": 4, "eligible_customers": 70860.0, "retention_pct": 0.26}, {"month": 5, "eligible_customers": 64149.0, "retention_pct": 0.22}, {"month": 6, "eligible_customers": 57184.0, "retention_pct": 0.23}, {"month": 7, "eligible_customers": 50733.0, "retention_pct": 0.21}, {"month": 8, "eligible_customers": 43708.0, "retention_pct": 0.21}, {"month": 9, "eligible_customers": 38221.0, "retention_pct": 0.17}, {"month": 10, "eligible_customers": 30917.0, "retention_pct": 0.26}, {"month": 11, "eligible_customers": 26447.0, "retention_pct": 0.22}, {"month": 12, "eligible_customers": 22317.0, "retention_pct": 0.18}], "cohorts": [{"cohort": "2017-01", "size": 764, "m1": 0.39, "m2": 0.26, "m3": 0.13, "m4": 0.39, "m5": 0.13, "m6": 0.52}, {"cohort": "2017-02", "size": 1752, "m1": 0.23, "m2": 0.29, "m3": 0.11, "m4": 0.4, "m5": 0.11, "m6": 0.23}, {"cohort": "2017-03", "size": 2636, "m1": 0.49, "m2": 0.38, "m3": 0.38, "m4": 0.34, "m5": 0.15, "m6": 0.15}, {"cohort": "2017-04", "size": 2352, "m1": 0.6, "m2": 0.21, "m3": 0.17, "m4": 0.34, "m5": 0.26, "m6": 0.34}, {"cohort": "2017-05", "size": 3596, "m1": 0.5, "m2": 0.5, "m3": 0.39, "m4": 0.31, "m5": 0.33, "m6": 0.42}, {"cohort": "2017-06", "size": 3139, "m1": 0.48, "m2": 0.35, "m3": 0.41, "m4": 0.25, "m5": 0.38, "m6": 0.38}, {"cohort": "2017-07", "size": 3894, "m1": 0.51, "m2": 0.36, "m3": 0.26, "m4": 0.28, "m5": 0.21, "m6": 0.31}, {"cohort": "2017-08", "size": 4184, "m1": 0.69, "m2": 0.33, "m3": 0.26, "m4": 0.36, "m5": 0.53, "m6": 0.29}, {"cohort": "2017-09", "size": 4130, "m1": 0.68, "m2": 0.53, "m3": 0.29, "m4": 0.46, "m5": 0.22, "m6": 0.22}, {"cohort": "2017-10", "size": 4470, "m1": 0.69, "m2": 0.25, "m3": 0.09, "m4": 0.22, "m5": 0.2, "m6": 0.22}, {"cohort": "2017-11", "size": 7304, "m1": 0.55, "m2": 0.38, "m3": 0.18, "m4": 0.19, "m5": 0.18, "m6": 0.11}, {"cohort": "2017-12", "size": 5487, "m1": 0.26, "m2": 0.27, "m3": 0.35, "m4": 0.27, "m5": 0.2, "m6": 0.16}, {"cohort": "2018-01", "size": 7025, "m1": 0.34, "m2": 0.38, "m3": 0.28, "m4": 0.28, "m5": 0.16, "m6": 0.17}, {"cohort": "2018-02", "size": 6451, "m1": 0.39, "m2": 0.39, "m3": 0.29, "m4": 0.26, "m5": 0.22, "m6": 0.2}, {"cohort": "2018-03", "size": 6965, "m1": 0.46, "m2": 0.32, "m3": 0.29, "m4": 0.13, "m5": 0.13, "m6": null}, {"cohort": "2018-04", "size": 6711, "m1": 0.58, "m2": 0.31, "m3": 0.24, "m4": 0.13, "m5": null, "m6": null}, {"cohort": "2018-05", "size": 6622, "m1": 0.53, "m2": 0.27, "m3": 0.21, "m4": null, "m5": null, "m6": null}, {"cohort": "2018-06", "size": 5940, "m1": 0.42, "m2": 0.29, "m3": null, "m4": null, "m5": null, "m6": null}, {"cohort": "2018-07", "size": 6071, "m1": 0.72, "m2": null, "m3": null, "m4": null, "m5": null, "m6": null}], "rfm": [{"segment": "1. Champions", "customers": 1858, "pct_customers": 2.0, "pct_revenue": 3.7, "avg_spent": 316.64}, {"segment": "2. Loyal, lapsing", "customers": 1029, "pct_customers": 1.1, "pct_revenue": 1.9, "avg_spent": 293.11}, {"segment": "3. New, high value", "customers": 14607, "pct_customers": 15.4, "pct_revenue": 28.1, "avg_spent": 303.01}, {"segment": "4. New", "customers": 22155, "pct_customers": 23.3, "pct_revenue": 10.3, "avg_spent": 73.08}, {"segment": "5. High value at risk", "customers": 14170, "pct_customers": 14.9, "pct_revenue": 26.6, "avg_spent": 295.09}, {"segment": "6. Hibernating", "customers": 22629, "pct_customers": 23.8, "pct_revenue": 10.4, "avg_spent": 72.5}, {"segment": "7. Lost", "customers": 18542, "pct_customers": 19.5, "pct_revenue": 18.9, "avg_spent": 160.63}], "seller_lateness": [{"sort_key": 1, "bucket": "Under 5%", "sellers": 214, "avg_score": 4.22, "pct_bad": 12.4}, {"sort_key": 2, "bucket": "5–15%", "sellers": 126, "avg_score": 4.1, "pct_bad": 14.4}, {"sort_key": 3, "bucket": "15% or more", "sellers": 88, "avg_score": 3.85, "pct_bad": 20.0}], "freight": [{"region": "North", "items": 2060, "avg_freight": 36.85, "median_pct": 36.0}, {"region": "Northeast", "items": 10377, "avg_freight": 32.22, "median_pct": 32.2}, {"region": "South", "items": 16091, "avg_freight": 21.22, "median_pct": 25.9}, {"region": "Center-West", "items": 6592, "avg_freight": 23.05, "median_pct": 25.7}, {"region": "Southeast", "items": 76981, "avg_freight": 17.37, "median_pct": 21.3}], "categories": [{"category": "health_beauty", "rev_2017": 282648.35, "rev_2018": 882622.55, "growth_pct": 212.0}, {"category": "watches_gifts", "rev_2017": 220542.18, "rev_2018": 771337.03, "growth_pct": 250.0}, {"category": "bed_bath_table", "rev_2017": 305780.61, "rev_2018": 650081.16, "growth_pct": 113.0}, {"category": "sports_leisure", "rev_2017": 265204.14, "rev_2018": 619197.75, "growth_pct": 133.0}, {"category": "computers_accessories", "rev_2017": 249587.56, "rev_2018": 591325.29, "growth_pct": 137.0}, {"category": "housewares", "rev_2017": 161356.8, "rev_2018": 488822.89, "growth_pct": 203.0}, {"category": "furniture_decor", "rev_2017": 224565.68, "rev_2018": 474747.98, "growth_pct": 111.0}, {"category": "auto", "rev_2017": 146242.72, "rev_2018": 403028.7, "growth_pct": 176.0}], "generated_at": "2026-12-21"};
+
+/* ================= helpers ================= */
+const NS = 'http://www.w3.org/2000/svg';
+function s(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, str, attrs) {
+  const t = s('text', Object.assign({ x, y }, attrs || {}), parent);
+  t.textContent = str;
+  return t;
+}
+function h(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+const css = name => getComputedStyle(document.body).getPropertyValue(name).trim();
+
+const fmt = {
+  int: v => Math.round(v).toLocaleString('en-US'),
+  brl: v => 'R$ ' + (Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + 'M'
+                   : Math.abs(v) >= 1e3 ? Math.round(v / 1e3) + 'K' : Math.round(v)),
+  brlAxis: v => v === 0 ? '0' : (v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : Math.round(v / 1e3) + 'K'),
+  pct: (v, d = 1) => v.toFixed(d) + '%',
+  pctAxis: v => (Number.isInteger(v) ? v : v.toFixed(1)) + '%',
+  score: v => v.toFixed(2),
+  month: ym => { const [y, m] = ym.split('-'); return new Date(+y, +m - 1, 1).toLocaleString('en-US', { month: 'short' }) + ' ' + y.slice(2); },
+  cat: c => c.replace(/_/g, ' '),
+};
+
+function niceTicks(max, n = 4) {
+  if (max <= 0) return [0, 1];
+  const raw = max / n, mag = 10 ** Math.floor(Math.log10(raw)), norm = raw / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+  const top = Math.ceil(max / step - 1e-9) * step, out = [];
+  for (let v = 0; v <= top + step / 1e6; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function colPath(x, y, w, hgt) {            // vertical bar: 4px rounded data-end, square baseline
+  const r = Math.min(4, w / 2, hgt), y0 = y + hgt;
+  return `M${x},${y0}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y0}Z`;
+}
+function barPath(x, y, w, hgt) {            // horizontal bar: rounded right end
+  const r = Math.min(4, hgt / 2, w);
+  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + hgt - r}Q${x + w},${y + hgt} ${x + w - r},${y + hgt}H${x}Z`;
+}
+
+/* ---- tooltip: values lead, labels follow; textContent only ---- */
+const tip = document.getElementById('tip');
+function showTip(x, y, lines) {
+  tip.replaceChildren();
+  lines.forEach((line, i) => tip.appendChild(h(i === 0 ? 'strong' : 'span', null, line)));
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  let left = x + 14, top = y + 14;
+  if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+  if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+const hideTip = () => { tip.hidden = true; };
+function bindTip(hit, mark, lines) {
+  hit.setAttribute('tabindex', '0');
+  hit.setAttribute('role', 'img');
+  hit.setAttribute('aria-label', lines.join(', '));
+  const on = (x, y) => { mark && mark.classList.add('hot'); showTip(x, y, lines); };
+  const off = () => { mark && mark.classList.remove('hot'); hideTip(); };
+  hit.addEventListener('pointermove', e => on(e.clientX, e.clientY));
+  hit.addEventListener('pointerleave', off);
+  hit.addEventListener('focus', () => { const b = hit.getBoundingClientRect(); on(b.right, b.top); });
+  hit.addEventListener('blur', off);
+}
+
+/* ---- legend + table view ---- */
+function legend(el, items) {
+  el.replaceChildren();
+  items.forEach(([label, color]) => {
+    const sp = h('span'); const sw = h('i'); sw.style.background = color;
+    sp.append(sw, document.createTextNode(label)); el.appendChild(sp);
+  });
+}
+function table(el, headers, rows) {
+  const t = h('table'), thead = h('thead'), tr = h('tr');
+  headers.forEach(x => tr.appendChild(h('th', null, x)));
+  thead.appendChild(tr); t.appendChild(thead);
+  const tb = h('tbody');
+  rows.forEach(r => { const row = h('tr'); r.forEach(c => row.appendChild(h('td', null, c))); tb.appendChild(row); });
+  t.appendChild(tb); el.replaceChildren(t);
+}
+
+/* ================= chart types ================= */
+
+// Vertical columns, one value per category (colors per bar allowed for a 2-group split)
+function columnChart(el, o) {
+  el.replaceChildren();
+  const W = el.clientWidth, H = o.height || 300;
+  const m = { t: 22, r: 8, b: o.xTitle ? 50 : 30, l: 44 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria }, el);
+  const ticks = o.ticks || niceTicks(o.yMax ?? Math.max(...o.vals), 4), top = ticks[ticks.length - 1];
+  const y = v => m.t + ih - (v / top) * ih;
+  ticks.forEach(t => {
+    s('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? 'axis' : 'grid' }, svg);
+    txt(svg, m.l - 8, y(t) + 4, o.fmtAxis(t), { class: 'tick', 'text-anchor': 'end' });
+  });
+  const band = iw / o.cats.length, bw = Math.min(24, band * 0.55);
+  o.cats.forEach((c, i) => {
+    const v = o.vals[i], cx = m.l + band * i + band / 2, x = cx - bw / 2;
+    const hgt = y(0) - y(v);
+    const mark = s('path', { d: colPath(x, y(v), bw, hgt), fill: o.colors ? o.colors[i] : css('--series-1'), class: 'mark' }, svg);
+    if (!o.labelIdx || o.labelIdx.includes(i)) txt(svg, cx, y(v) - 6, o.fmtVal(v), { class: 'val', 'text-anchor': 'middle' });
+    txt(svg, cx, y(0) + 18, c, { class: 'tick', 'text-anchor': 'middle' });
+    const hit = s('rect', { x: m.l + band * i, y: m.t, width: band, height: ih, class: 'hit' }, svg);
+    bindTip(hit, mark, o.tip(i));
+  });
+  if (o.xTitle) txt(svg, m.l + iw / 2, H - 6, o.xTitle, { class: 'lbl2', 'text-anchor': 'middle' });
+}
+
+// Line + area wash with crosshair, end label and optional annotation
+function lineChart(el, o) {
+  el.replaceChildren();
+  const W = el.clientWidth, H = o.height || 300;
+  const m = { t: 26, r: 70, b: 30, l: 44 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, n = o.vals.length;
+  const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria }, el);
+  const ticks = niceTicks(Math.max(...o.vals), 4), top = ticks[ticks.length - 1];
+  const x = i => m.l + (i / (n - 1)) * iw, y = v => m.t + ih - (v / top) * ih;
+  ticks.forEach(t => {
+    s('line', { x1: m.l, x2: m.l + iw, y1: y(t), y2: y(t), class: t === 0 ? 'axis' : 'grid' }, svg);
+    txt(svg, m.l - 8, y(t) + 4, o.fmtAxis(t), { class: 'tick', 'text-anchor': 'end' });
+  });
+  // label every xEvery-th point, plus the last one unless it would collide with its neighbour
+  o.xs.forEach((lab, i) => {
+    const regular = i % o.xEvery === 0, last = i === n - 1 && (n - 1) % o.xEvery >= o.xEvery / 2 + 1;
+    if (regular || last) txt(svg, x(i), y(0) + 18, lab, { class: 'tick', 'text-anchor': 'middle' });
+  });
+  const color = css('--series-1');
+  const pts = o.vals.map((v, i) => `${x(i)},${y(v)}`).join(' L');
+  s('path', { d: `M${x(0)},${y(0)} L${pts} L${x(n - 1)},${y(0)}Z`, fill: color, 'fill-opacity': 0.1 }, svg);
+  s('path', { d: `M${pts}`, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+  const dot = (i) => s('circle', { cx: x(i), cy: y(o.vals[i]), r: 4, fill: color, stroke: css('--surface-1'), 'stroke-width': 2 }, svg);
+  dot(n - 1);
+  txt(svg, x(n - 1) + 8, y(o.vals[n - 1]) + 4, o.fmtVal(o.vals[n - 1]), { class: 'val' });
+  (o.annotate || []).forEach(a => {
+    dot(a.i);
+    txt(svg, x(a.i), y(o.vals[a.i]) - 12, a.text, { class: 'val', 'text-anchor': 'middle' });
+  });
+  // crosshair: snaps to the nearest month; one tooltip with the values at that X
+  const cross = s('line', { y1: m.t, y2: m.t + ih, class: 'cross', visibility: 'hidden' }, svg);
+  const hl = s('circle', { r: 4, fill: color, stroke: css('--surface-1'), 'stroke-width': 2, visibility: 'hidden' }, svg);
+  const overlay = s('rect', { x: m.l, y: m.t, width: iw, height: ih, class: 'hit' }, svg);
+  overlay.setAttribute('tabindex', '0');
+  overlay.setAttribute('aria-label', o.aria + '. Use left and right arrow keys to read values.');
+  let cur = n - 1;
+  const show = (i, cx, cy) => {
+    cur = i;
+    cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+    hl.setAttribute('cx', x(i)); hl.setAttribute('cy', y(o.vals[i])); hl.setAttribute('visibility', 'visible');
+    showTip(cx, cy, o.tip(i));
+  };
+  const hide = () => { cross.setAttribute('visibility', 'hidden'); hl.setAttribute('visibility', 'hidden'); hideTip(); };
+  overlay.addEventListener('pointermove', e => {
+    const b = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - b.left - m.l) / iw) * (n - 1))));
+    show(i, e.clientX, e.clientY);
+  });
+  overlay.addEventListener('pointerleave', hide);
+  overlay.addEventListener('blur', hide);
+  overlay.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const i = Math.max(0, Math.min(n - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+    const b = svg.getBoundingClientRect();
+    show(i, b.left + x(i), b.top + y(o.vals[i]));
+  });
+  overlay.addEventListener('focus', () => { const b = svg.getBoundingClientRect(); show(cur, b.left + x(cur), b.top + y(o.vals[cur])); });
+}
+
+// Horizontal bars, one or more series per row (grouped), value at each tip
+function hbarChart(el, o) {
+  el.replaceChildren();
+  const W = el.clientWidth, ns = o.series.length;
+  const bh = ns > 1 ? 12 : 18, gap = 2, rowH = ns * bh + (ns - 1) * gap + 16;
+  const m = { t: 6, r: 64, b: 26, l: o.labelW || 170 };
+  const H = m.t + rowH * o.cats.length + m.b;
+  const iw = W - m.l - m.r;
+  const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria }, el);
+  const max = Math.max(...o.series.flatMap(sr => sr.vals));
+  const ticks = niceTicks(max, 4), top = ticks[ticks.length - 1];
+  const x = v => m.l + (v / top) * iw;
+  ticks.forEach(t => {
+    s('line', { x1: x(t), x2: x(t), y1: m.t, y2: H - m.b, class: t === 0 ? 'axis' : 'grid' }, svg);
+    txt(svg, x(t), H - m.b + 18, o.fmtAxis(t), { class: 'tick', 'text-anchor': 'middle' });
+  });
+  o.cats.forEach((c, r) => {
+    const y0 = m.t + rowH * r + 8;
+    const label = txt(svg, m.l - 10, y0 + (rowH - 16) / 2 + (o.sublabels ? -1 : 4), c, { class: 'lbl', 'text-anchor': 'end' });
+    if (o.sublabels) txt(svg, m.l - 10, y0 + (rowH - 16) / 2 + 14, o.sublabels[r], { class: 'lbl2', 'text-anchor': 'end' });
+    o.series.forEach((sr, k) => {
+      const v = sr.vals[r], yy = y0 + k * (bh + gap);
+      const mark = s('path', { d: barPath(x(0), yy, Math.max(0, x(v) - x(0)), bh), fill: sr.color, class: 'mark' }, svg);
+      txt(svg, x(v) + 6, yy + bh / 2 + 4, o.fmtVal(v), { class: 'val' });
+      const hit = s('rect', { x: m.l, y: yy - 1, width: iw, height: bh + 2, class: 'hit' }, svg);
+      bindTip(hit, mark, o.tip(r, k));
+    });
+  });
+}
+
+// Heatmap with a binned single-hue sequential scale
+function heatmap(el, legendEl, o) {
+  el.replaceChildren();
+  const W = el.clientWidth, cellH = o.cellH || 18, gap = 2;
+  const m = { t: 22, r: 4, b: 4, l: 64 };
+  const H = m.t + o.rows.length * (cellH + gap) + m.b;
+  const cw = (W - m.l - m.r) / o.cols.length;
+  const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria }, el);
+  const colors = [1, 2, 3, 4, 5, 6, 7].map(k => css(`--seq-${k}`));
+  const bin = v => o.thresholds.findIndex(t => v < t) === -1 ? colors.length - 1 : o.thresholds.findIndex(t => v < t);
+  o.cols.forEach((c, j) => txt(svg, m.l + cw * j + cw / 2, 14, c, { class: 'tick', 'text-anchor': 'middle' }));
+  o.rows.forEach((r, i) => {
+    const yy = m.t + i * (cellH + gap);
+    txt(svg, m.l - 8, yy + cellH / 2 + 4, r, { class: 'tick', 'text-anchor': 'end' });
+    o.cols.forEach((c, j) => {
+      const v = o.get(i, j);
+      if (v == null) return;
+      const rect = s('rect', { x: m.l + cw * j + gap / 2, y: yy, width: cw - gap, height: cellH, rx: 3, fill: colors[bin(v)], class: 'mark' }, svg);
+      bindTip(rect, rect, o.tip(i, j));
+    });
+  });
+  legend(legendEl, colors.map((col, k) => [k === 0 ? `< ${o.thresholds[0]}%`
+      : k === colors.length - 1 ? `≥ ${o.thresholds[k - 1]}%` : `${o.thresholds[k - 1]}–${o.thresholds[k]}%`, col]));
+}
+
+/* ================= the dashboard ================= */
+function renderTiles() {
+  const t = DATA.tiles, el = document.getElementById('tiles');
+  const tiles = [
+    ['Revenue, Jan 2017 – Aug 2018', fmt.brl(t.revenue), null],
+    ['Revenue growth, Jan–Aug 2018 vs 2017', '+' + t.yoy_growth_pct + '%', 'same months, sales only'],
+    ['Orders', fmt.int(t.orders), 'avg order ' + fmt.brl(t.avg_order_value)],
+    ['Customers who reorder', fmt.pct(t.repeat_rate_pct), 'of 96,096 customers'],
+    ['Deliveries after the promised date', fmt.pct(t.late_pct), 'of delivered orders'],
+    ['Average review score', t.avg_review.toFixed(2) + ' ★', 'out of 5'],
+  ];
+  el.replaceChildren();
+  tiles.forEach(([label, value, note]) => {
+    const d = h('div', 'tile');
+    d.append(h('div', 'label', label), h('div', 'value', value));
+    if (note) d.appendChild(h('div', 'note', note));
+    el.appendChild(d);
+  });
+}
+
+function renderAll() {
+  renderTiles();
+
+  // 1. Revenue trend
+  const mo = DATA.monthly, peak = mo.reduce((b, r, i) => r.revenue > mo[b].revenue ? i : b, 0);
+  lineChart(document.getElementById('c-revenue'), {
+    aria: 'Monthly revenue, January 2017 to August 2018',
+    xs: mo.map(r => fmt.month(r.year_month)), vals: mo.map(r => r.revenue), xEvery: 3,
+    fmtAxis: fmt.brlAxis, fmtVal: fmt.brl, height: 300,
+    annotate: [{ i: peak, text: 'Black Friday month: ' + fmt.brl(mo[peak].revenue) }],
+    tip: i => [fmt.brl(mo[i].revenue), fmt.month(mo[i].year_month) + ' · ' + fmt.int(mo[i].orders) + ' orders'],
+  });
+  table(document.getElementById('t-revenue'), ['Month', 'Revenue', 'Orders', 'Avg order'],
+    mo.map(r => [r.year_month, fmt.brl(r.revenue), fmt.int(r.orders), fmt.brl(r.avg_order_value)]));
+
+  // 2. Delivery vs reviews
+  const dv = DATA.delivery, early = css('--series-1'), late = css('--series-late');
+  legend(document.getElementById('l-delivery'), [['On time or early', early], ['Late', late]]);
+  columnChart(document.getElementById('c-delivery'), {
+    aria: 'Average review score by delivery timing',
+    cats: dv.map(r => r.bucket), vals: dv.map(r => r.avg_score), colors: dv.map(r => r.is_late ? late : early),
+    ticks: [0, 1, 2, 3, 4, 5], fmtAxis: v => v.toFixed(0) + ' ★', fmtVal: fmt.score, height: 300,
+    xTitle: 'Delivered vs promised date (days)',
+    tip: i => [fmt.score(dv[i].avg_score) + ' ★ average', dv[i].bucket + ' · ' + fmt.int(dv[i].orders) + ' orders · ' + fmt.pct(dv[i].pct_bad) + ' rated 1–2★'],
+  });
+  table(document.getElementById('t-delivery'), ['Delivered', 'Orders', 'Avg score', '% 1–2★'],
+    dv.map(r => [r.bucket, fmt.int(r.orders), fmt.score(r.avg_score), fmt.pct(r.pct_bad)]));
+
+  // 3. Retention curve
+  const rc = DATA.retention_curve;
+  columnChart(document.getElementById('c-retention'), {
+    aria: 'Average cohort retention by month since first order',
+    cats: rc.map(r => 'M' + r.month), vals: rc.map(r => r.retention_pct),
+    fmtAxis: fmt.pctAxis, fmtVal: v => fmt.pct(v, 2), height: 300, labelIdx: [0, rc.length - 1],
+    xTitle: 'Months after first order',
+    tip: i => [fmt.pct(rc[i].retention_pct, 2) + ' ordered again', 'Month ' + rc[i].month + ' · ' + fmt.int(rc[i].eligible_customers) + ' customers eligible'],
+  });
+  table(document.getElementById('t-retention'), ['Month', 'Retention', 'Customers eligible'],
+    rc.map(r => ['M' + r.month, fmt.pct(r.retention_pct, 2), fmt.int(r.eligible_customers)]));
+
+  // 4. Cohort heatmap
+  const co = DATA.cohorts, cols = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+  heatmap(document.getElementById('c-cohorts'), document.getElementById('l-cohorts'), {
+    aria: 'Retention heatmap by cohort and month',
+    rows: co.map(r => r.cohort), cols: cols.map(c => c.toUpperCase()),
+    get: (i, j) => co[i][cols[j]], thresholds: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6], cellH: 18,
+    tip: (i, j) => [fmt.pct(co[i][cols[j]], 2) + ' ordered again', 'Cohort ' + co[i].cohort + ' · month ' + (j + 1) + ' · ' + fmt.int(co[i].size) + ' customers'],
+  });
+  table(document.getElementById('t-cohorts'), ['Cohort', 'Size', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6'],
+    co.map(r => [r.cohort, fmt.int(r.size), ...cols.map(c => r[c] == null ? '–' : fmt.pct(r[c], 2))]));
+
+  // 5. RFM
+  const rf = DATA.rfm, s1 = css('--series-1'), s2 = css('--series-2');
+  legend(document.getElementById('l-rfm'), [['% of customers', s1], ['% of revenue', s2]]);
+  hbarChart(document.getElementById('c-rfm'), {
+    aria: 'RFM segments, share of customers and revenue',
+    cats: rf.map(r => r.segment.replace(/^\d\.\s*/, '')),
+    series: [{ name: '% of customers', vals: rf.map(r => r.pct_customers), color: s1 },
+             { name: '% of revenue', vals: rf.map(r => r.pct_revenue), color: s2 }],
+    fmtAxis: fmt.pctAxis, fmtVal: v => fmt.pct(v), labelW: 150,
+    tip: (r, k) => [fmt.pct(k ? rf[r].pct_revenue : rf[r].pct_customers) + (k ? ' of revenue' : ' of customers'),
+                    rf[r].segment.replace(/^\d\.\s*/, '') + ' · ' + fmt.int(rf[r].customers) + ' customers · avg ' + fmt.brl(rf[r].avg_spent)],
+  });
+  table(document.getElementById('t-rfm'), ['Segment', 'Customers', '% customers', '% revenue', 'Avg spent'],
+    rf.map(r => [r.segment, fmt.int(r.customers), fmt.pct(r.pct_customers), fmt.pct(r.pct_revenue), fmt.brl(r.avg_spent)]));
+
+  // 6. Seller lateness
+  const sl = DATA.seller_lateness;
+  columnChart(document.getElementById('c-sellers'), {
+    aria: 'Bad review rate by seller late-shipping rate',
+    cats: sl.map(r => r.bucket), vals: sl.map(r => r.pct_bad),
+    fmtAxis: fmt.pctAxis, fmtVal: v => fmt.pct(v), height: 300,
+    xTitle: 'Share of orders the seller shipped after its deadline',
+    tip: i => [fmt.pct(sl[i].pct_bad) + ' bad reviews', sl[i].bucket + ' shipped late · ' + fmt.int(sl[i].sellers) + ' sellers · avg ' + fmt.score(sl[i].avg_score) + ' ★'],
+  });
+  table(document.getElementById('t-sellers'), ['Shipped late', 'Sellers', '% 1–2★', 'Avg score'],
+    sl.map(r => [r.bucket, fmt.int(r.sellers), fmt.pct(r.pct_bad), fmt.score(r.avg_score)]));
+
+  // 7. Freight by region
+  const fr = DATA.freight;
+  hbarChart(document.getElementById('c-freight'), {
+    aria: 'Median freight as percent of price by region',
+    cats: fr.map(r => r.region), series: [{ name: 'Median freight %', vals: fr.map(r => r.median_pct), color: css('--series-1') }],
+    fmtAxis: fmt.pctAxis, fmtVal: v => fmt.pct(v), labelW: 110,
+    tip: r => [fmt.pct(fr[r].median_pct) + ' of item price', fr[r].region + ' · avg freight ' + fmt.brl(fr[r].avg_freight) + ' · ' + fmt.int(fr[r].items) + ' items'],
+  });
+  table(document.getElementById('t-freight'), ['Region', 'Items', 'Avg freight', 'Median freight % of price'],
+    fr.map(r => [r.region, fmt.int(r.items), 'R$ ' + r.avg_freight.toFixed(2), fmt.pct(r.median_pct)]));
+
+  // 8. Top categories
+  const ca = DATA.categories;
+  hbarChart(document.getElementById('c-categories'), {
+    aria: 'Top categories by revenue, January to August 2018',
+    cats: ca.map(r => fmt.cat(r.category)), sublabels: ca.map(r => (r.growth_pct >= 0 ? '+' : '') + r.growth_pct + '% vs 2017'),
+    series: [{ name: 'Revenue', vals: ca.map(r => r.rev_2018), color: css('--series-1') }],
+    fmtAxis: fmt.brlAxis, fmtVal: fmt.brl, labelW: 170,
+    tip: r => [fmt.brl(ca[r].rev_2018), fmt.cat(ca[r].category) + ' · ' + fmt.brl(ca[r].rev_2017) + ' in Jan–Aug 2017'],
+  });
+  table(document.getElementById('t-categories'), ['Category', 'Jan–Aug 2017', 'Jan–Aug 2018', 'Growth'],
+    ca.map(r => [fmt.cat(r.category), fmt.brl(r.rev_2017), fmt.brl(r.rev_2018), (r.growth_pct >= 0 ? '+' : '') + r.growth_pct + '%']));
+
+  document.getElementById('gen').textContent = DATA.generated_at;
+}
+
+/* ---- theme toggle (follows the OS until the viewer chooses) ---- */
+const btn = document.getElementById('themeBtn');
+const isDark = () => document.documentElement.dataset.theme
+  ? document.documentElement.dataset.theme === 'dark'
+  : matchMedia('(prefers-color-scheme: dark)').matches;
+const syncBtn = () => { btn.textContent = isDark() ? 'Switch to light' : 'Switch to dark'; };
+btn.addEventListener('click', () => { document.documentElement.dataset.theme = isDark() ? 'light' : 'dark'; syncBtn(); renderAll(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { syncBtn(); renderAll(); });
+
+/* ---- screenshot mode: #only=<card id>&theme=light|dark ---- */
+const forced = (location.hash.match(/theme=(light|dark)/) || [])[1];
+if (forced) document.documentElement.dataset.theme = forced;
+const only = (location.hash.match(/only=([\w-]+)/) || [])[1];
+if (only) {
+  document.documentElement.classList.add('only');
+  document.querySelector(`.card[data-id="${only}"]`)?.classList.add('shown');
+}
+
+syncBtn();
+renderAll();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderAll, 120); });
+</script>
+</body>
+</html>
