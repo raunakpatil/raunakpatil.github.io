@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist Warehouse Explorer · how a raw CSV becomes a business decision</title>
+<meta name="description" content="An interactive 3D guide to an end-to-end SQL data warehouse project: ingestion, data quality, cleaning, star schema, analysis, performance, dbt and pipelines, built on 100k real e-commerce orders.">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/",
+    "cannon-es": "./vendor/cannon-es.js"
+} }
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">Olist <span>Warehouse Explorer</span></a>
+  <nav class="steps" id="steps" aria-label="Chapters">
+    <a href="#load"><b>1</b> Load</a>
+    <a href="#map"><b>2</b> The map</a>
+    <a href="#quality"><b>3</b> Check</a>
+    <a href="#clean"><b>4</b> Clean</a>
+    <a href="#model"><b>5</b> Model</a>
+    <a href="#analyse"><b>6</b> Analyse</a>
+    <a href="#speed"><b>7</b> Speed up</a>
+    <a href="#dbt"><b>8</b> dbt</a>
+    <a href="#pipelines"><b>9</b> Pipelines</a>
+    <a href="#secure"><b>10</b> Secure</a>
+    <a href="#build"><b>11</b> Build it</a>
+  </nav>
+  <a class="repo" href="https://github.com/raunakpatil/olist-ecommerce-data-warehouse" target="_blank" rel="noopener">GitHub ↗</a>
+</header>
+
+<main id="top">
+
+<!-- =============================== 1. LOAD =============================== -->
+<section class="chapter" id="load">
+  <div class="hero">
+    <div>
+      <div class="kicker"><i style="background:var(--raw)"></i>An interactive guide · 100k real orders</div>
+      <h1>How a raw CSV becomes a business decision.</h1>
+      <p class="lede">This is a complete SQL data warehouse, built on 9 CSV files from Olist, a Brazilian online
+        marketplace. Play with every step: load the data, catch its errors, clean it, model it, ask it questions,
+        make it fast, and automate it. Every number on this page comes from the real database.</p>
+      <p class="muted"><b>Step 1: ingestion.</b> Grab a crate (each one is a CSV file) and <b>toss it onto the
+        database</b>. Postgres loads it with <code>COPY</code>, the fastest way to bulk-load a file.</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="hero-auto">Load them all for me</button>
+        <button class="btn" id="hero-reset">Reset</button>
+        <a class="btn" href="#map">Skip to the map ↓</a>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin:8px 0 12px">
+        <div class="counter" id="hero-count">0</div><div class="muted">rows loaded into <code>raw</code></div>
+      </div>
+      <div class="loadlist" id="hero-list"></div>
+    </div>
+    <div class="stage" id="hero-stage">
+      <div class="hint">Drag a crate and throw it onto the database</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Why load everything as TEXT?</h4><p class="muted small">The raw layer copies each file exactly. If a
+      column were a date and one row said "N/A", the whole load would fail. With TEXT the load always succeeds, and
+      bad values are found and fixed on purpose later.</p></div>
+    <div class="card"><h4>Why <code>COPY</code>, not <code>INSERT</code>?</h4><p class="muted small">COPY streams a whole file
+      in one command: 1.55 million rows in about 2 seconds. Row-by-row INSERTs would be 10–100× slower.</p></div>
+    <div class="card"><h4>Run it twice, same result</h4><p class="muted small">The load runs in one transaction that empties
+      the tables first. Re-running it never doubles the data. That property is called <b>idempotency</b>, and every
+      step of this project has it.</p></div>
+  </div>
+  <div class="quiz" data-quiz="load"></div>
+</section>
+
+<!-- =============================== 2. MAP =============================== -->
+<section class="chapter" id="map">
+  <div class="kicker"><i style="background:var(--ink)"></i>The big picture</div>
+  <h2>Four layers, each with one job.</h2>
+  <p class="lede">Data flows left to right. <b>Hover any table</b> to light up where its data comes from and where it
+    goes. <b>Click</b> to jump to that chapter.</p>
+  <div class="pipeline" id="pipeline"></div>
+  <div class="cards">
+    <div class="card"><h4 style="color:var(--raw)">raw</h4><p class="muted small">Exact copies of the files. Never edited.</p></div>
+    <div class="card"><h4 style="color:var(--staging)">staging</h4><p class="muted small">Typed, cleaned, deduplicated, with constraints that fail loudly.</p></div>
+    <div class="card"><h4 style="color:var(--warehouse)">warehouse</h4><p class="muted small">A star schema: facts (events) surrounded by dimensions (who, what, where, when).</p></div>
+    <div class="card"><h4 style="color:var(--analytics)">analytics</h4><p class="muted small">Views that answer business questions. Dashboards read only this.</p></div>
+  </div>
+</section>
+
+<!-- =============================== 3. QUALITY =============================== -->
+<section class="chapter" id="quality">
+  <div class="kicker"><i style="background:var(--audit)"></i>Step 2 · Data quality</div>
+  <h2>Don't trust data. Test it.</h2>
+  <p class="lede">Each tile is one automated check: a SQL query that returns the rows breaking a rule. No rows back
+    means it passes. Height shows how many rows failed. Raw data has 29 warnings; after cleaning, staging and
+    warehouse checks are all green.</p>
+  <div class="lab">
+    <div class="stage" id="dq-stage">
+      <div class="tools-left" id="dq-filters"></div>
+      <div class="hint">Drag to orbit · click a tile</div>
+    </div>
+    <aside class="panel" id="dq-panel"></aside>
+  </div>
+  <div class="quiz" data-quiz="quality"></div>
+</section>
+
+<!-- =============================== 4. CLEAN =============================== -->
+<section class="chapter" id="clean">
+  <div class="kicker"><i style="background:var(--staging)"></i>Step 3 · Cleaning (staging)</div>
+  <h2>Clean it, and say exactly what changed.</h2>
+  <p class="lede">Sellers typed their own city names: <code>sp / sp</code>, <code>sao paluo</code>, even an email address.
+    The cleaning rule is a single function, so you can try it yourself.</p>
+  <div class="lab">
+    <div class="panel">
+      <h3>The city cleaner</h3>
+      <div class="chips" id="city-examples"></div>
+      <div style="display:grid;grid-template-columns:1fr 110px;gap:8px">
+        <label class="field">Typed city<input type="text" id="city-input" value="Sao Paulo / SP" autocomplete="off"></label>
+        <label class="field">Zip prefix<input type="text" id="zip-input" value="03363" maxlength="5" autocomplete="off"></label>
+      </div>
+      <div class="trace" id="city-trace"></div>
+    </div>
+    <aside class="panel">
+      <div id="city-result"></div>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="city-why">Why it works</button><button role="tab" data-tab="city-sql">The SQL</button></div>
+      <div class="tabpanel" id="city-why"><p class="small muted">If the cleaned text isn't a city that exists anywhere in the
+        geolocation data, it's junk, so we trust the <b>zip code</b> instead (it was validated by the system, the city
+        wasn't). That one rule also fixes typos like <code>sao paluo</code>. Building this revealed a new problem:
+        <b>35 sellers had the wrong state</b>, almost always "SP", most likely a signup form that defaulted to São Paulo.</p></div>
+      <div class="tabpanel" id="city-sql" hidden><pre class="sql" id="city-sql-code"></pre></div>
+    </aside>
+  </div>
+
+  <h3 style="margin-top:36px">One million GPS points → one per zip code</h3>
+  <p class="muted" style="max-width:780px">The geolocation file has 1,000,163 rows: about 53 GPS points per zip prefix,
+    26% exact duplicates, and a few points outside Brazil. Below is a real sample of raw points. Press
+    <b>Collapse</b> to watch every point snap to its zip's <b>median</b>, which a single stray point can't drag away.</p>
+  <div class="lab">
+    <div class="stage" id="geo-stage" style="min-height:560px">
+      <div class="tools-left">
+        <button class="btn primary" id="geo-collapse">Collapse to medians</button>
+        <button class="btn" id="geo-all">Show all 19,010 zips</button>
+        <button class="btn" id="geo-reset">Raw sample</button>
+      </div>
+      <div class="hint">Drag to rotate · Ctrl + scroll to zoom</div>
+    </div>
+    <aside class="panel">
+      <div class="readouts" id="geo-readouts"></div>
+      <div class="legend" id="geo-legend"></div>
+      <p class="small muted" id="geo-note">Red points are outside Brazil's bounding box. One São Paulo zip is plotted
+        in the Canary Islands, off the coast of Africa. They are dropped before computing each median.</p>
+    </aside>
+  </div>
+  <div class="quiz" data-quiz="clean"></div>
+</section>
+
+<!-- =============================== 5. MODEL =============================== -->
+<section class="chapter" id="model">
+  <div class="kicker"><i style="background:var(--warehouse)"></i>Step 4 · The star schema</div>
+  <h2>Facts in the middle, dimensions around them.</h2>
+  <p class="lede">A <b>fact</b> is an event you measure (an order, an item line, a payment). A <b>dimension</b>
+    describes it: who, what, where, when. <b>Click a table</b> to see its grain and columns, or <b>trace a real
+    order</b> through every table it touches.</p>
+  <div class="lab">
+    <div class="stage" id="star-stage" style="min-height:580px">
+      <div class="tools-left"><button class="btn primary" id="star-trace">Trace a real order</button></div>
+      <div class="hint">Drag to orbit · click a table</div>
+    </div>
+    <aside class="panel" id="star-panel"></aside>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>The trap: <code>customer_id</code> isn't a customer</h4><p class="muted small">Olist creates a new
+      customer_id for <b>every order</b>. 99,441 ids belong to only 96,096 people. Counting ids would make the repeat-purchase
+      rate look like 0%. So <code>dim_customer</code> has one row per real person.</p></div>
+    <div class="card"><h4>Why no seller on an order?</h4><p class="muted small">1,278 orders contain items from several
+      sellers, so "seller" isn't a property of an order. It lives on the item lines. Getting the <b>grain</b> right
+      prevents double counting.</p></div>
+    <div class="card"><h4>Revenue in = revenue out</h4><p class="muted small">R$ 15,843,553.24 in the raw files equals the
+      item facts, equals the order facts, <b>to the cent</b>. That reconciliation runs on every build.</p></div>
+  </div>
+  <div class="quiz" data-quiz="model"></div>
+</section>
+
+<!-- =============================== 6. ANALYSE =============================== -->
+<section class="chapter" id="analyse">
+  <div class="kicker"><i style="background:var(--analytics)"></i>Step 5 · Analysis</div>
+  <h2>Ask the data a question.</h2>
+  <p class="lede">The warehouse answers business questions with SQL. Here are three of them, live.</p>
+
+  <h3>Does a late delivery hurt the review?</h3>
+  <div class="lab">
+    <div class="panel" style="gap:16px">
+      <label class="field">Delivered vs the promised date: <b id="dl-label" style="color:var(--ink);font-size:16px"></b>
+        <input type="range" id="dl-slider" min="-30" max="30" value="0" step="1"></label>
+      <div class="minichart" id="dl-chart"></div>
+    </div>
+    <aside class="panel">
+      <div class="stars" id="dl-stars"></div>
+      <div class="readouts" id="dl-readouts"></div>
+      <p class="small muted">Arriving two weeks early scores almost the same as one day early, but a few days late
+        turns most reviews bad. <b>The promise matters more than the speed.</b></p>
+    </aside>
+  </div>
+
+  <h3 style="margin-top:32px">Who are the customers? (RFM in 3D)</h3>
+  <div class="lab">
+    <div class="stage" id="rfm-stage" style="min-height:540px">
+      <div class="hint">Drag to orbit · each dot is a real customer (4,000 sampled)</div>
+    </div>
+    <aside class="panel" id="rfm-panel"></aside>
+  </div>
+
+  <h3 style="margin-top:32px">Do customers come back? (cohort retention)</h3>
+  <div class="lab">
+    <div class="stage" id="cohort-stage" style="min-height:500px"><div class="hint">Drag to orbit · hover a bar</div></div>
+    <aside class="panel">
+      <div class="readouts">
+        <div class="readout"><div class="k">ever reorder</div><div class="v big">3.1%</div></div>
+        <div class="readout"><div class="k">month-1 return</div><div class="v big">0.5%</div></div>
+      </div>
+      <p class="small muted">Each row of bars is a <b>cohort</b>: the customers whose first order fell in that month. Bar height
+        is the % who ordered again 1–6 months later. Every cohort looks the same: almost nobody comes back. And 30% of
+        "second orders" were placed the same day as the first.</p>
+      <div id="ml-card"></div>
+    </aside>
+  </div>
+  <div class="quiz" data-quiz="analyse"></div>
+</section>
+
+<!-- =============================== 7. SPEED =============================== -->
+<section class="chapter" id="speed">
+  <div class="kicker"><i style="background:var(--ink)"></i>Step 6 · Performance</div>
+  <h2>Why an index is 700× faster.</h2>
+  <p class="lede">Each cube is one 8 KB page of the <code>fact_orders</code> table. The query asks for one customer's
+    orders. Run it with and without an index and watch how many pages the database must read.</p>
+  <div class="lab">
+    <div class="stage" id="perf-stage" style="min-height:540px">
+      <div class="tools-left">
+        <button class="btn" id="perf-mode-seq" aria-pressed="true">No index</button>
+        <button class="btn" id="perf-mode-idx" aria-pressed="false">Covering index</button>
+        <button class="btn primary" id="perf-run">▶ Run query</button>
+      </div>
+      <div class="hint">Drag to orbit</div>
+    </div>
+    <aside class="panel" id="perf-panel"></aside>
+  </div>
+  <div class="cards" id="perf-cards"></div>
+  <div class="quiz" data-quiz="speed"></div>
+</section>
+
+<!-- =============================== 8. DBT =============================== -->
+<section class="chapter" id="dbt">
+  <div class="kicker"><i style="background:var(--dbt)"></i>Step 7 · dbt</div>
+  <h2>The same pipeline, as a graph dbt builds for you.</h2>
+  <p class="lede">In dbt you write <code>SELECT</code> statements and reference other models with <code>ref()</code>.
+    dbt works out the build order from those references. <b>Click a model</b> to see what it depends on, or press
+    <b>Build</b>.</p>
+  <div class="lab wide">
+    <div class="panel" style="gap:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn primary" id="dbt-build">▶ dbt build</button>
+        <span class="small muted" id="dbt-status">20 models · 87 data tests · 1 unit test · 1 seed</span>
+      </div>
+      <div class="dag" id="dag"></div>
+      <div id="dbt-detail" class="small muted">Click any box.</div>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="dbt"></div>
+</section>
+
+<!-- =============================== 9. PIPELINES =============================== -->
+<section class="chapter" id="pipelines">
+  <div class="kicker"><i style="background:var(--staging)"></i>Step 8 · Real pipelines</div>
+  <h2>Data arrives one day at a time.</h2>
+  <p class="lede">A real pipeline can't rebuild years of history every night. It loads each day's changes: new orders,
+    plus old orders that were shipped, delivered or reviewed that day. <b>Scrub through 788 days</b> and watch the
+    watermark move.</p>
+  <div class="lab">
+    <div class="panel" style="gap:14px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn primary" id="inc-play">▶ Play</button>
+        <input type="range" id="inc-slider" min="0" max="787" value="0" style="flex:1">
+      </div>
+      <div class="minichart" id="inc-chart"></div>
+      <h3 style="margin-top:6px">One order's life</h3>
+      <div class="minichart" id="inc-life"></div>
+    </div>
+    <aside class="panel">
+      <div class="readouts" id="inc-readouts"></div>
+      <p class="small muted">Each day's rows and its <b>watermark</b> (the last day loaded) are saved together. If the
+        job crashes, the next run resumes exactly there. Re-running a finished day changes nothing, thanks to a guard
+        that stops an older day from overwriting newer data. That guard fixed a real bug the tests caught.</p>
+      <button class="btn" id="inc-rerun">Re-run 15 March 2017</button>
+      <div class="small" id="inc-rerun-out"></div>
+    </aside>
+  </div>
+
+  <h3 style="margin-top:32px">History that remembers: a seller moves (SCD Type 2)</h3>
+  <div class="lab">
+    <div class="panel" style="gap:14px">
+      <label class="field">Date of a sale: <b id="scd-date" style="color:var(--ink);font-size:16px"></b>
+        <input type="range" id="scd-slider" min="0" max="0" value="0"></label>
+      <div class="minichart" id="scd-chart"></div>
+    </div>
+    <aside class="panel" id="scd-panel"></aside>
+  </div>
+  <div class="quiz" data-quiz="pipelines"></div>
+</section>
+
+<!-- =============================== 10. SECURE =============================== -->
+<section class="chapter" id="secure">
+  <div class="kicker"><i style="background:var(--crit)"></i>Step 9 · Security</div>
+  <h2>Everyone sees only what their job needs.</h2>
+  <p class="lede">Pick a role. These results come from real tests run as each role against the database.</p>
+  <div class="lab">
+    <div class="panel" style="gap:14px">
+      <div class="chips" id="sec-roles"></div>
+      <div class="schemas" id="sec-schemas"></div>
+      <div id="sec-seller" hidden>
+        <label class="field" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="sec-setting" checked>
+          The app sets <code>app.seller_id</code> for the logged-in seller</label>
+        <div class="readouts" id="sec-seller-out" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <aside class="panel" id="sec-panel"></aside>
+  </div>
+  <div class="quiz" data-quiz="secure"></div>
+</section>
+
+<!-- =============================== 11. BUILD =============================== -->
+<section class="chapter" id="build">
+  <div class="kicker"><i style="background:var(--good)"></i>Your turn</div>
+  <h2>Build the whole thing yourself.</h2>
+  <p class="lede">Every step runs on a laptop with free tools. Tick each step as you go; your progress is saved in this
+    browser.</p>
+  <div class="progress"><div id="guide-progress"></div></div>
+  <div class="guide" id="guide"></div>
+</section>
+</main>
+
+<footer>
+  Built from the <a href="https://github.com/raunakpatil/olist-ecommerce-data-warehouse">olist-ecommerce-data-warehouse</a>
+  project. Data: Olist Brazilian E-Commerce Public Dataset (Kaggle). Every number is exported from the PostgreSQL warehouse
+  by <code>site/build_data.py</code> · data generated <span id="gen"></span>.
+</footer>
+
+<div id="tip" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
