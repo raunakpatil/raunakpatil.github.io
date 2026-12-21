@@ -1,4 +1,4 @@
-import{c as e}from"./index-CephFfSK.js";var t=new URL(`pdf.worker.min-CIqJB0yW.mjs`,import.meta.url).href;function n(e){let t=``,n=null;for(let r of e){if(typeof r.str!=`string`)continue;let e=r.transform[4],i=r.transform[5],a=Math.max(Math.abs(r.transform[3])||0,r.height||0,1);n&&(Math.abs(i-n.y)>a*.4?t.endsWith(`
+import{c as e}from"./index-BWVOhaho.js";var t=new URL(`pdf.worker.min-CIqJB0yW.mjs`,import.meta.url).href;function n(e){let t=``,n=null;for(let r of e){if(typeof r.str!=`string`)continue;let e=r.transform[4],i=r.transform[5],a=Math.max(Math.abs(r.transform[3])||0,r.height||0,1);n&&(Math.abs(i-n.y)>a*.4?t.endsWith(`
 `)||(t+=`
 `):e-(n.x+n.width)>a*.15&&!/\s$/.test(t)&&!/^\s/.test(r.str)&&(t+=` `)),t+=r.str,r.hasEOL&&!t.endsWith(`
 `)&&(t+=`

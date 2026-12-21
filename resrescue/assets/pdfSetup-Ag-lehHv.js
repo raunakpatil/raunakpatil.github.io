@@ -1,0 +1,1 @@
+import{t as e}from"./index-BWVOhaho.js";e.registerHyphenationCallback(e=>[e]);
