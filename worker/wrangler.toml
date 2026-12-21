@@ -1,5 +1,8 @@
 # Ronie's chat worker — deploy with:  cd worker && npx wrangler deploy
 name = "ronie-chat"
+# (the Cloudflare account Ronie lives in: Raunakpatil15@gmail.com's Account, where his FEED store and database are;
+# pinned so a login that can see more than one account never deploys him to the wrong one)
+account_id = "ca80e5ae6b4058a87c68c6c8521b09e0"
 main = "src/index.js"
 compatibility_date = "2025-09-01"
 workers_dev = true
