@@ -29,7 +29,7 @@ const SEE = { customer_id: 'customers', product_id: 'products', seller_id: 'sell
 const isId = (v) => typeof v === 'string' && /^[0-9a-f]{32}$/.test(v), short = (v) => (isId(v) ? `${v.slice(0, 6)}…` : v);
 
 const icon = (k) => {
-  const s = svg('svg', { viewBox: '0 0 34 34', width: 34, height: 34, 'aria-hidden': 'true' }), I = { fill: 'none', stroke: '#111a22', 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+  const s = svg('svg', { viewBox: '0 0 34 34', width: 34, height: 34, 'aria-hidden': 'true' }), I = { fill: 'none', stroke: '#0d0b2e', 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
   const d = { orders: 'M5 10h24v18H5zM5 10l4-5h16l4 5M14 10v7h6v-7', customers: 'M17 16a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM6 29a11 9 0 0 1 22 0z', order_items: 'M4 14h12v13H4zM18 6h12v21H18zM4 20h12M18 13h12', order_payments: 'M4 8h26v18H4zM4 14h26M8 21h7', order_reviews: 'M17 4l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z', products: 'M17 4l12 6v14l-12 6-12-6V10zM5 10l12 6 12-6M17 16v14', sellers: 'M5 14v15h24V14M3 14l4-9h20l4 9zM13 29v-9h8v9', geolocation: 'M17 30s10-10 10-17a10 10 0 0 0-20 0c0 7 10 17 10 17zM17 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z', product_category_translation: 'M4 6h16v12H4zM14 18h16v11H14zM8 12h8M18 24h8' }[k];
   svg('path', { d, ...I }, s); return s;
 };
@@ -52,7 +52,7 @@ export function explorer(files) {
     const body = raw ? h('div', { class: 'scroller', tabindex: 0, role: 'region', 'aria-label': 'Raw file' }, h('pre', { class: 'rawfile' }, [cols, ...rows].map((r, i) => h('div', { class: i === 1 ? 'hot' : null, text: r.map((v) => v ?? '').join(',') }))))
       : h('div', { class: 'scroller', tabindex: 0, role: 'region', 'aria-label': name }, h('table', { class: 'data pickable', style: '--c:var(--raw)' }, h('thead', {}, h('tr', {}, cols.map((c) => h('th', { 'data-c': c }, h('button', { type: 'button', text: c, onclick: () => pick(c) }))))), h('tbody', {}, rows.map((r, ri) => h('tr', { class: ri === 0 ? 'hot' : null }, r.map((v, i) => h('td', { 'data-c': cols[i], class: v == null ? 'none' : null, text: v == null ? 'empty' : short(v), onclick: () => pick(cols[i]) })))))));
     view.replaceChildren(h('div', { style: 'display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center' }, h('div', {}, h('h3', { text: name }), h('span', { class: 'mono small muted', text: file })), h('div', { class: 'row' }, sw)), P(what), body,
-      h('p', { class: 'small muted', text: `${rows.length} real lines out of ${fmt.int(rows_total)}. ${cur === 'geolocation' || cur === 'product_category_translation' ? 'Yellow belongs to our late order.' : 'Yellow is our late order.'}${raw ? ' Commas separate the columns. Two commas in a row mean nothing was filled in.' : ''}` }));
+      h('p', { class: 'small muted', text: `${rows.length} real lines out of ${fmt.int(rows_total)}. ${cur === 'geolocation' || cur === 'product_category_translation' ? 'Lime belongs to our late order.' : 'Lime is our late order.'}${raw ? ' Commas separate the columns. Two commas in a row mean nothing was filled in.' : ''}` }));
     if (!raw) { view.append(note); if (col) pick(col); else note.replaceChildren(h('p', { text: 'Tap any column to find out what it means.' })); }
   }
   draw();

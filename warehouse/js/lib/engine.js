@@ -22,7 +22,7 @@ export function engine(ctx) {
 export function friendly(msg) {
   let m;
   if ((m = msg.match(/no such column: (.+)/))) return `There’s no column called “${m[1]}”. Check the spelling, or put quotes around text, like 'SP'.`;
-  if ((m = msg.match(/no such table: (.+)/))) return `There’s no table called “${m[1]}”. You have orders, items and sellers.`;
+  if ((m = msg.match(/no such table: (.+)/))) return `There’s no table called “${m[1]}”. You have orders, items, sellers, visits and reviews.`;
   if ((m = msg.match(/no such function: (.+)/))) return `There’s no function called “${m[1]}”. Maybe a typo? You know count, sum, avg, min and max.`;
   if (/incomplete input/.test(msg)) return 'The query stops too early. Something is missing at the end.';
   if ((m = msg.match(/near "(.+?)": syntax error/))) return `The database got lost at “${m[1]}”. SQL has a fixed order: SELECT, FROM, JOIN, WHERE, GROUP BY, ORDER BY, LIMIT.`;

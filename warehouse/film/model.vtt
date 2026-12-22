@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:02.229
+The data is clean now.
+
+00:00:02.229 --> 00:00:03.760
+But it's still one big heap.
+
+00:00:03.960 --> 00:00:05.366
+So we build shelves.
+
+00:00:05.366 --> 00:00:06.195
+Two kinds.
+
+00:00:06.395 --> 00:00:08.249
+Facts are numbers you can add up.
+
+00:00:08.249 --> 00:00:09.155
+A price.
+
+00:00:09.155 --> 00:00:10.202
+A delivery fee.
+
+00:00:10.402 --> 00:00:12.463
+Dimensions are the words around them.
+
+00:00:12.463 --> 00:00:14.993
+Who bought it, what it was, where, and when.
+
+00:00:15.193 --> 00:00:19.228
+Put the facts in the middle and the dimensions around them, and you get a star.
+
+00:00:19.428 --> 00:00:21.441
+But be careful when you join.
+
+00:00:21.441 --> 00:00:25.799
+Two items and two payments make four rows, and the money is counted twice.
+
+00:00:25.999 --> 00:00:27.868
+So add up first, then join.
+
+00:00:27.868 --> 00:00:29.206
+One order, one row.

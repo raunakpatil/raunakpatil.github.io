@@ -86,12 +86,12 @@ export function svg(tag, attrs = {}, parent) {
   return el;
 }
 export function svgText(parent, x, y, text, attrs = {}) {
-  const t = svg('text', { x, y, 'font-size': 14, fill: '#47535d', ...attrs }, parent);
+  const t = svg('text', { x, y, 'font-size': 14, fill: '#4f4b70', ...attrs }, parent);
   t.textContent = text;
   return t;
 }
-export const COLORS = { raw: 0x257de0, staging: 0x00a383, warehouse: 0x6a4ce2, analytics: 0xf47230, ink: 0x111a22, tape: 0xffc517, good: 0x0aac23, warn: 0xfbb315, info: 0x8f98a3, crit: 0xdc3c3d, floor: 0xcfd6d9, label: 0xffffff };
-export const HEX = { raw: '#257de0', staging: '#00a383', warehouse: '#6a4ce2', analytics: '#f47230', late: '#d93a3b', ink: '#111a22', tape: '#ffc517' };
+export const COLORS = { raw: 0xff8358, staging: 0x5fdcc0, warehouse: 0xa897ff, analytics: 0xff9de6, ink: 0x0d0b2e, tape: 0xc8fb5b, good: 0x5fdcc0, warn: 0xff8358, info: 0x9a95c4, crit: 0xff4d5e, go: 0x5546f5, night: 0x1a1160, floor: 0xe9e7f7, label: 0xffffff };
+export const HEX = { raw: '#ff8358', staging: '#5fdcc0', warehouse: '#a897ff', analytics: '#ff9de6', late: '#ff6a3d', go: '#5546f5', ink: '#0d0b2e', tape: '#c8fb5b' };
 export const legend = (items) => h('div', { class: 'legend' }, items.map(([label, color]) => h('span', {}, h('i', { style: `background:${color}` }), label)));
 export const facts = (items) => h('div', { class: 'facts' }, items.map(([k, v]) => h('div', {}, h('b', { text: v }), k)));
 

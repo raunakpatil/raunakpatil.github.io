@@ -1,38 +1,51 @@
 // The problem: one angry customer, 100,000 orders, and why reading them by eye is hopeless.
-import { h, P, H2, block, btn, fmt, sql, shuffle, legend, jump } from '../lib/ui.js';
+import { h, P, block, btn, fmt, sql, svg, shuffle, jump } from '../lib/ui.js';
+import { letters, reveal, SPRING } from '../lib/motion.js';
 import { game, line } from '../lib/game.js';
 import { progress } from '../lib/progress.js';
 import { explorer, whichFile } from '../games/files.js';
 
 export async function build(root, ctx) {
   const [play, files] = await Promise.all([ctx.play(), ctx.sample()]), s = play.story;
-  root.append(h('div', { class: 'two', style: 'align-items:center;gap:28px;padding-top:10px' },
-    h('div', { class: 'stack' }, h('h1', { text: '“My order still hasn’t arrived.” One customer, or a pattern?' }),
+  const title = h('h1', { text: '“My order still hasn’t arrived.”' }), hero = h('div', { class: 'hero' },
+    h('div', { class: 'stack' }, title, h('p', { class: 'ask', text: 'One angry customer? Or is it a pattern?' }),
       P('Olist is an online marketplace in Brazil. Thousands of small shops sell on it, a bit like eBay. It has **100,000 orders** on file, and some of its customers are angry. Why? The answer is hidden in nine messy files.'),
-      P('**The project:** put those nine files into one tidy place, where anyone can ask a question and **trust the answer**. That place is called a [[data warehouse]]. You’re going to build one, step by step, and find out what went wrong with this order.'),
-      h('div', { class: 'row' }, btn('Start: see the data', () => jump(document.getElementById('data')), 'go'), h('a', { class: 'btn', href: '#sql', text: 'Skip to SQL' })),
-      P('You don’t need to know anything yet. 24 small games will teach you, and your progress is saved in this browser.', 'small muted')),
-    complaint(s)));
+      P('**The project:** put those nine files into one tidy place, where anyone can ask a question and **trust the answer**. That place is called a [[data warehouse]]. You’re going to build one, step by step.'),
+      h('div', { class: 'row' }, btn('Start: see the data', () => jump(document.getElementById('data')), 'go big'), h('a', { class: 'btn big', href: '#sql', text: 'Skip to SQL' })),
+      P('You don’t need to know anything yet. Short films and 26 small games will teach you, and your progress is saved in this browser.', 'small muted')),
+    tickets(s, play.weeks));
+  root.append(hero); letters(title, { swoosh: true, delay: 520 });
 
-  const data = block('This is the data', 'Everything the shop knows is in these nine files. **Tap one to open it.** These are real lines, and the yellow one is always our angry customer’s order.', explorer(files)); data.id = 'data';
+  const data = block('This is the data', 'Everything the shop knows is in these nine files. **Tap one to open it.** These are real lines, and the lime green one is always our angry customer’s order.', explorer(files)); data.id = 'data';
   root.append(data, h('section', { class: 'block' }, whichFile()));
   root.append(h('section', { class: 'block' }, spot(play)));
 
   root.append(block('Why not just add it all up?', 'Between the files and the answer there are ten steps. Is each one really needed? **Take one out** and see what goes wrong.', skipLab(ctx.stations)));
 
   const map = h('div', { class: 'stage', style: 'height:min(560px,72vh)' }, h('div', { class: 'hint', text: 'Drag to look around. Tap a station to walk in.' }));
-  root.append(block('Your route through the warehouse', 'Ten stations, one job each. You’ll follow the parcel along the yellow line. Every station has games to play, pictures, and three quick questions.', h('figure', {}, map)));
+  root.append(block('Your route through the warehouse', 'Ten stations, one job each. You’ll follow the parcel along the lime green line. Every station has games to play, pictures, and three quick questions.', h('figure', {}, map)));
   const { floor } = await import('../lib/floor.js');
   floor(map, ctx.stations, { go: (id) => { location.hash = id; }, done: (id) => Object.keys(progress.get().stamps).some((k) => k.split('-')[0] === id) });
 }
 
-function complaint(s) {
-  const r = s.raw, row = (k, v, cls) => h('div', { style: 'display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--hair);padding:6px 0' }, h('span', { class: 'muted', text: k }), h('b', { class: 'mono', style: cls ? `color:var(--${cls})` : null, text: v }));
-  return h('div', { class: 'panel', style: 'border-width:2.5px' },
-    h('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px' }, h('h3', { text: 'Order 4190' }), h('span', { role: 'img', 'aria-label': '1 star out of 5', style: 'font-size:26px;letter-spacing:2px;color:var(--bad)', text: '★☆☆☆☆' })),
-    h('p', { style: 'font:600 25px/1.2 var(--display);margin-bottom:8px', text: '“My purchase still hasn’t arrived. They don’t respect the delivery deadline, they don’t answer me. A total lack of respect.”' }),
-    h('p', { class: 'small muted', style: 'margin-bottom:12px', text: 'A real review, translated from Portuguese. Customer in Trancoso, Bahia.' }),
-    row('Ordered', fmt.date(r.order_purchase_timestamp)), row('Promised by', fmt.date(r.order_estimated_delivery_date)), row('Arrived', fmt.date(r.order_delivered_customer_date), 'bad'), row('Late by', `${s.fact.days_late} days`, 'bad'));
+// Order 4190 as a ticket. The coil on it is the whole shop: one ring per week. Turn the ticket over for the review.
+function tickets(s, weeks) {
+  const r = s.raw, day = (v) => fmt.date(v).replace(/ \d{4}$/, ''), pit = h('div', { class: 'pit' });
+  const bars = () => { const b = svg('svg', { viewBox: '0 0 136 40', class: 'bars-code', 'aria-hidden': 'true', preserveAspectRatio: 'none' }); let x = 0; for (const c of r.order_id + '4190ab') { const w = 1 + parseInt(c, 16) % 4; if (x < 134) svg('rect', { x, y: 0, width: w, height: 40, fill: '#0d0b2e' }, b); x += w + 1.6; } return b; };
+  const pair = (k, v) => h('div', {}, h('small', { text: k }), h('b', { text: v }));
+  const front = h('div', { class: 'tk front' }, h('div', { class: 'tk-top' }, h('b', { text: 'Order 4190' }), h('span', { text: 'Trancoso, Bahia' })), pit,
+    h('div', { class: 'tk-row' }, pair('Ordered', day(r.order_purchase_timestamp)), pair('Promised', day(r.order_estimated_delivery_date)), pair('Arrived', day(r.order_delivered_customer_date))),
+    h('div', { class: 'stub' }, bars(), h('b', { text: `${s.fact.days_late} days late` })));
+  const rear = h('div', { class: 'tk rear', 'aria-hidden': 'true' }, h('span', { class: 'one', role: 'img', 'aria-label': '1 star out of 5', text: '★☆☆☆☆' }), h('p', { text: '“My purchase still hasn’t arrived. They don’t respect the delivery deadline, they don’t answer me. A total lack of respect.”' }), h('small', { text: 'A real review, translated from Portuguese' }));
+  const card = h('div', { class: 'flip' }, front, rear), turn = btn('Read the review', () => { const on = card.classList.toggle('over'); turn.textContent = on ? 'Back to the order' : 'Read the review'; front.setAttribute('aria-hidden', String(on)); rear.setAttribute('aria-hidden', String(!on)); }, 'slim');
+  const tix = h('div', { class: 'tix' }, h('div', { class: 'tk back a' }, h('b', { text: 'Order 3995' }), h('div', { class: 'stub' }, bars())), h('div', { class: 'tk back b' }, h('b', { text: 'Order 4114' }), h('div', { class: 'stub' }, bars())), card);
+  import('../scenes/coil.js').then((m) => m.coil(pit, weeks)).catch((e) => console.error('coil', e));
+  reveal(tix, () => {
+    const E = 'cubic-bezier(.2,.9,.15,1)';
+    card.animate([{ transform: 'translate(-34%,6%) rotate(-34deg) scale(3.3)' }, { transform: 'rotate(-5deg)' }], { duration: 1150, easing: E, fill: 'backwards' });
+    [['a', 'rotate(-5deg)'], ['b', 'rotate(-5deg)']].forEach(([k, from], i) => tix.querySelector(`.${k}`).animate([{ transform: `${from} scale(.9)`, opacity: 0 }, { opacity: 1, offset: 0.2 }, {}], { duration: 760, delay: 620 + i * 90, easing: SPRING, fill: 'backwards' }));
+  });
+  return h('div', { class: 'show' }, tix, h('div', { class: 'cap' }, P('**Each ring is one week of the shop’s orders.** Wide rings are busy weeks. In orange weeks, many parcels came late. Drag it, or tap a ring.', 'small'), turn));
 }
 
 function spot(play) {

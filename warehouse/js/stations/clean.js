@@ -53,7 +53,7 @@ export async function build(root, ctx) {
 }
 
 function own(isCity) {
-  const input = h('input', { type: 'text', value: '  SÃO PAULO / SP', 'aria-label': 'A city, badly typed', autocomplete: 'off', style: 'width:100%;font:400 18px var(--mono);padding:12px;border:2px solid var(--line);border-radius:var(--r)' }), out = h('p', { role: 'status', style: 'font-size:19px' });
+  const input = h('input', { type: 'text', value: '  SÃO PAULO / SP', 'aria-label': 'A city, badly typed', autocomplete: 'off', style: 'width:100%;font:400 18px var(--mono);padding:12px;border:2px solid var(--line);border-radius:14px' }), out = h('p', { role: 'status', style: 'font-size:19px' });
   const go = () => { const c = cleanCity(input.value); out.replaceChildren(h('code', { text: c || '(nothing left)' }), isCity(c) ? ' is a real city. We keep it.' : ' isn’t a city we know, so the zip code would decide.'); }; input.addEventListener('input', go); go();
   return h('div', { class: 'panel two' }, h('div', { class: 'stack' }, input, out, P('Nothing is hidden: a column called `is_city_from_geolocation` marks every row where the zip code won.', 'small muted')),
     sql("c := lower(unaccent(c));                 -- São Paulo\nc := regexp_replace(c, '\\s*\\(.*$', '');   -- (porto seguro)\nc := regexp_replace(c, '\\s*[/\\\\,].*$', ''); -- / sp\nc := btrim(regexp_replace(c, '\\s+', ' ', 'g'));\n\n-- unknown name? trust the zip code\nCASE WHEN known.city IS NULL\n     THEN zip.city ELSE c END"));
@@ -62,10 +62,10 @@ function own(isCity) {
 function medianDemo() {
   const W = innerWidth < 640 ? 380 : 720, H = 260, base = [[92, 120], [118, 96], [126, 146], [146, 122], [160, 92], [172, 140]], out = h('p', { role: 'status', style: 'font-weight:600' });
   const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, style: 'width:100%;height:auto;display:block;background:var(--floor);border-radius:4px', role: 'img', 'aria-label': 'Seven points. The average follows the red one, the median stays.' });
-  base.forEach(([x, y]) => svg('circle', { cx: x, cy: y, r: 8, fill: '#00806a' }, s));
+  base.forEach(([x, y]) => svg('circle', { cx: x, cy: y, r: 8, fill: '#5fdcc0' }, s));
   const mark = (color, name, dy) => { const g = svg('g', {}, s); svg('path', { d: 'M-13,0H13M0,-13V13', stroke: color, 'stroke-width': 5 }, g); svgText(g, 0, dy, name, { 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 600, fill: color }); return g; };
-  const med = mark('#111a22', 'median', -58), avg = mark('#c22a2b', 'average', 72); let p = [200, 116];
-  const d = svg('circle', { r: 19, fill: '#c22a2b', stroke: '#ffc517', 'stroke-width': 6, style: 'cursor:grab;touch-action:none', tabindex: 0, role: 'slider', 'aria-label': 'The stray point. Use arrow keys.' }, s);
+  const med = mark('#0d0b2e', 'median', -58), avg = mark('#d92b45', 'average', 72); let p = [200, 116];
+  const d = svg('circle', { r: 19, fill: '#d92b45', stroke: '#c8fb5b', 'stroke-width': 6, style: 'cursor:grab;touch-action:none', tabindex: 0, role: 'slider', 'aria-label': 'The stray point. Use arrow keys.' }, s);
   const mid = (a) => [...a].sort((x, y) => x - y)[3], mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
   const draw = () => { const all = [...base, p], xs = all.map((q) => q[0]), ys = all.map((q) => q[1]), m = [mid(xs), mid(ys)], a = [mean(xs), mean(ys)]; d.setAttribute('cx', p[0]); d.setAttribute('cy', p[1]); med.setAttribute('transform', `translate(${m})`); avg.setAttribute('transform', `translate(${a})`); const off = Math.hypot(a[0] - 135, a[1] - 119); out.textContent = off > 24 ? 'The average has left town. The median hasn’t moved.' : 'All together: both methods agree. Now drag the red point to the far right.'; };
   const at = (e) => { const r = s.getBoundingClientRect(); p = [Math.max(20, Math.min(W - 20, (e.clientX - r.left) / r.width * W)), Math.max(20, Math.min(H - 20, (e.clientY - r.top) / r.height * H))]; draw(); };

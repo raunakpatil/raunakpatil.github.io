@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.260
+While everyone's asleep, the shop goes on.
+
+00:00:03.260 --> 00:00:05.752
+New orders come in, and old ones change.
+
+00:00:05.952 --> 00:00:07.606
+So a job runs every night.
+
+00:00:07.606 --> 00:00:08.531
+A new order?
+
+00:00:08.531 --> 00:00:09.407
+Add a row.
+
+00:00:09.407 --> 00:00:10.333
+One we know?
+
+00:00:10.333 --> 00:00:11.455
+Update its row.
+
+00:00:11.455 --> 00:00:12.632
+That's called an upsert.
+
+00:00:12.832 --> 00:00:15.763
+A bookmark remembers the last day that was finished.
+
+00:00:15.763 --> 00:00:17.168
+It's called a watermark.
+
+00:00:17.368 --> 00:00:21.036
+If the job crashes, it simply starts again from the bookmark.
+
+00:00:21.236 --> 00:00:23.729
+And if somebody runs the same night twice?
+
+00:00:23.729 --> 00:00:25.076
+Nothing changes.
+
+00:00:25.076 --> 00:00:26.108
+That's on purpose.
+
+00:00:26.308 --> 00:00:28.464
+By morning, the numbers are fresh.
+
+00:00:28.464 --> 00:00:30.200
+And nothing was counted twice.

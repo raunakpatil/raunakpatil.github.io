@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.689
+A customer in Brazil orders something online.
+
+00:00:03.689 --> 00:00:05.055
+The shop promises:
+
+00:00:05.055 --> 00:00:07.782
+it will be there by the eleventh of January.
+
+00:00:07.982 --> 00:00:09.274
+The eleventh comes.
+
+00:00:09.274 --> 00:00:10.451
+The parcel doesn't.
+
+00:00:10.651 --> 00:00:12.582
+It arrives twenty days late.
+
+00:00:12.582 --> 00:00:14.356
+The customer gives it one star.
+
+00:00:14.556 --> 00:00:16.225
+Was that just bad luck?
+
+00:00:16.225 --> 00:00:18.905
+Or do late parcels cost this shop its good name?
+
+00:00:19.105 --> 00:00:23.838
+The answer is hiding in nine messy files, with one and a half million lines.
+
+00:00:24.038 --> 00:00:27.454
+In this project we load them, clean them, and ask.
+
+00:00:27.454 --> 00:00:30.566
+Follow order forty-one ninety, and learn how it's done.

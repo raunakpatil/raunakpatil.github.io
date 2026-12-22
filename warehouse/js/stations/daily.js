@@ -36,7 +36,7 @@ export async function build(root, ctx) {
   root.append(h('section', { class: 'block' }, game({ id: 'daily', title: 'Survive the night shift', how: 'Six things happen tonight. Decide what the nightly job should do. The bar shows how far people can **trust the numbers** tomorrow morning.',
     start({ body, finish }) {
       let i = 0, trust = 100; const bar = h('div', { style: 'height:16px;background:var(--good);width:100%;transition:width .5s, background .5s' }), pct = h('b', { text: '100%' }), clock = h('b', { text: '22:00' }), area = h('div', {});
-      body.append(h('div', { class: 'hud' }, h('span', {}, clock, ''), h('span', {}, pct, 'trust')), h('div', { style: 'border:2px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px;background:#fff' }, bar), area);
+      body.append(h('div', { class: 'hud' }, h('span', {}, clock, ''), h('span', {}, pct, 'trust')), h('div', { style: 'border-radius:9px;overflow:hidden;margin-bottom:16px;background:var(--floor-2)' }, bar), area);
       const next = () => {
         const n = NIGHTS[i], msg = h('p', { class: 'say-line', role: 'status' }), more = h('div', { style: 'margin-top:10px' }); clock.textContent = n.t;
         const bs = shuffle(n.o).map(([t, cost, why]) => { const b = btn(t, () => {
@@ -49,7 +49,7 @@ export async function build(root, ctx) {
       next();
     } })));
   root.append(h('section', { class: 'block' }, upsertGame()));
-  root.append(block('Replay 789 real nights', 'Press play, or drag the line. **Blue** counts brand new orders. **Orange** counts orders we already had, where something changed.', timeline(site, play.story)));
+  root.append(block('Replay 789 real nights', 'Press play, or drag the line. **Violet** counts brand new orders. **Orange** counts orders we already had, where something changed.', timeline(site, play.story)));
   root.append(block('The seller who moved', 'Pick a month. Which address counts for the sales in it?', moved(site.scd2)));
   root.append(block('The line that saves the night', 'From the project’s real nightly job, shortened.', h('div', { class: 'panel two' }, sql('INSERT INTO orders_daily AS f (...)\nSELECT ... FROM orders_of(this_day)\nON CONFLICT (order_id) DO UPDATE   -- known? update it\nSET status = EXCLUDED.status,\n    versions = f.versions + 1\nWHERE f.last_changed_on <= this_day  -- never go back in time'), h('div', { class: 'stack' }, P('`ON CONFLICT` turns “insert” into “insert, or update if it’s already here”.'), P('The last line is the guard. Without it, re-running an old day dragged **278 orders** back into the past.'), P('Each night is saved together with its [[watermark]], in one [[transaction]]. Either both are there or neither is.')))));
 }
@@ -60,12 +60,12 @@ function timeline(site, s) {
   const cum = [0, 0], tot = log.map(([, a, b]) => { cum[0] += a; cum[1] += b; return [...cum]; });
   const x = (i) => m.l + i / (N - 1) * (W - m.l - m.r), y = (v) => m.t + (1 - v / max) * (H - m.t - m.b);
   const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'draw', style: 'cursor:ew-resize', role: 'img', 'aria-label': 'New and changed orders per day, September 2016 to October 2018' });
-  [0, 200, 400, 600, 800].filter((v) => v <= max).forEach((v) => { svg('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: '#c3cbcf' }, g); svgText(g, m.l - 6, y(v) + 5, v, { 'text-anchor': 'end' }); });
-  const path = (a, c) => svg('path', { d: a.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(''), fill: 'none', stroke: c, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g); path(ins, HEX.raw); path(upd, HEX.analytics);
+  [0, 200, 400, 600, 800].filter((v) => v <= max).forEach((v) => { svg('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: '#dcd9ec' }, g); svgText(g, m.l - 6, y(v) + 5, v, { 'text-anchor': 'end' }); });
+  const path = (a, c) => svg('path', { d: a.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(''), fill: 'none', stroke: c, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g); path(ins, HEX.go); path(upd, HEX.raw);
   ['2017-01-01', '2018-01-01'].forEach((d) => { const i = log.findIndex((r) => r[0] === d); if (i >= 0) svgText(g, x(i), H - 8, d.slice(0, 4), { 'text-anchor': 'middle' }); });
-  const shade = svg('rect', { y: m.t, height: H - m.t - m.b, fill: '#fff', opacity: 0.72 }, g), cur = svg('line', { y1: m.t - 6, y2: H - m.b, stroke: '#111a22', 'stroke-width': 3 }, g), knob = svg('circle', { cy: m.t - 8, r: 9, fill: '#ffc517', stroke: '#111a22', 'stroke-width': 2.5 }, g);
+  const shade = svg('rect', { y: m.t, height: H - m.t - m.b, fill: '#fff', opacity: 0.72 }, g), cur = svg('line', { y1: m.t - 6, y2: H - m.b, stroke: '#0d0b2e', 'stroke-width': 3 }, g), knob = svg('circle', { cy: m.t - 8, r: 9, fill: '#c8fb5b', stroke: '#0d0b2e', 'stroke-width': 2.5 }, g);
   const steps = [['bought', s.raw.order_purchase_timestamp], ['payment approved', s.raw.order_approved_at], ['handed to the courier', s.raw.order_delivered_carrier_date], ['reviewed, 1 star', s.review.answered_at], ['delivered', s.raw.order_delivered_customer_date]].map(([n, t]) => [n, t.slice(0, 10)]);
-  const out = h('div', { class: 'stack' }), at = (d) => log.findIndex((r) => r[0] === d), range = h('input', { type: 'range', min: 0, max: N - 1, 'aria-label': 'Which night', style: 'width:100%;height:36px;accent-color:#111a22' });
+  const out = h('div', { class: 'stack' }), at = (d) => log.findIndex((r) => r[0] === d), range = h('input', { type: 'range', min: 0, max: N - 1, 'aria-label': 'Which night', style: 'width:100%;height:36px;accent-color:#5546f5' });
   let timer = 0;
   const set = (i) => {
     i = Math.max(0, Math.min(N - 1, i)); range.value = i; const X = x(i); cur.setAttribute('x1', X); cur.setAttribute('x2', X); knob.setAttribute('cx', X); shade.setAttribute('x', X); shade.setAttribute('width', Math.max(0, W - m.r - X)); const day = log[i][0], done = steps.filter(([, d]) => d <= day);
@@ -77,7 +77,7 @@ function timeline(site, s) {
   const move = (e) => { const r = g.getBoundingClientRect(); set(Math.round(((e.clientX - r.left) / r.width * W - m.l) / (W - m.l - m.r) * (N - 1))); };
   g.style.touchAction = 'pan-y'; g.addEventListener('pointerdown', (e) => { stop(); try { g.setPointerCapture(e.pointerId); } catch { /* fine */ } move(e); g.onpointermove = move; }); ['pointerup', 'pointercancel'].forEach((t) => g.addEventListener(t, () => { g.onpointermove = null; }));
   set(at(steps[0][1]));
-  return h('div', { class: 'panel stack' }, g, range, h('div', { class: 'row' }, play, legend([['new orders a day', HEX.raw], ['known orders that changed', HEX.analytics]])), out);
+  return h('div', { class: 'panel stack' }, g, range, h('div', { class: 'row' }, play, legend([['new orders a day', HEX.go], ['known orders that changed', HEX.raw]])), out);
 }
 
 function moved({ versions, sales_by_month: sales, relocated }) {
@@ -85,7 +85,7 @@ function moved({ versions, sales_by_month: sales, relocated }) {
   const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, style: 'width:100%;height:auto;display:block', role: 'img', 'aria-label': 'Sales of one seller per month, before and after the move' }), side = h('div', { class: 'stack' });
   const cap = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase()).replace('Sao ', 'São ');
   const bars = sales.map((r, i) => { const hh = r.revenue / max * (b0 - 30), hit = svg('rect', { x: 5 + i * bw, y: 0, width: bw, height: H, fill: 'transparent', style: 'cursor:pointer', tabindex: 0, role: 'button', 'aria-label': r.month }, g), b = svg('rect', { x: 5 + i * bw + 2, y: b0 - hh, width: bw - 4, height: hh, fill: C[ver(r.month)], style: 'pointer-events:none' }, g); hit.addEventListener('click', () => pick(i)); hit.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(i); }); return b; });
-  const cut = sales.findIndex((r) => ver(r.month)), cx = 5 + cut * bw; svg('line', { x1: cx, x2: cx, y1: 0, y2: b0, stroke: '#111a22', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, g); svgText(g, cx - 7, 15, 'moved', { 'text-anchor': 'end', 'font-weight': 600 });
+  const cut = sales.findIndex((r) => ver(r.month)), cx = 5 + cut * bw; svg('line', { x1: cx, x2: cx, y1: 0, y2: b0, stroke: '#0d0b2e', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, g); svgText(g, cx - 7, 15, 'moved', { 'text-anchor': 'end', 'font-weight': 600 });
   svgText(g, 6, H - 8, sales[0].month); svgText(g, W - 6, H - 8, sales.at(-1).month, { 'text-anchor': 'end' });
   const pick = (i) => { bars.forEach((b, j) => b.setAttribute('opacity', j === i ? 1 : 0.38)); const r = sales[i], v = versions[ver(r.month)]; side.replaceChildren(facts([[`sold in ${r.month}`, fmt.money(r.revenue)], ['counts for', `${cap(v.city)}, ${v.state}`]]), table(['city', 'from', 'until'], versions.map((q) => [cap(q.city), q.valid_from, q.valid_to.startsWith('9999') ? 'now' : q.valid_to]), { color: 'var(--warehouse)', hot: (_, j) => j === ver(r.month) })); };
   pick(cut - 1);

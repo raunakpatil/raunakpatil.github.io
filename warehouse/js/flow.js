@@ -25,29 +25,29 @@ export const FLOW = {
     ['You get a list to fix', mini('A list with one bad row', R(20, 26, 160, 56), no(44, 54), T(66, 50, 'Shipped before', { s: 14 }), T(66, 68, 'it was bought', { s: 14 }))],
   ],
   clean: [
-    ['The same city, three ways', mini('Three spellings of São Paulo', ['sao paluo', 'SP / sp', 'São  Paulo'].map((t, i) => R(28, 10 + i * 34, 144, 28, { f: '#fbe3e3' }) + T(100, 29 + i * 34, t, { a: 'middle', m: 1 })))],
-    ['Wash it with simple rules', mini('Soap bubbles over a label', R(34, 46, 132, 32), T(100, 67, 'sao paluo', { a: 'middle', m: 1 }), [[40, 40, 13], [66, 28, 10], [92, 38, 15], [126, 26, 12], [152, 40, 14], [56, 84, 12], [90, 90, 9], [118, 84, 14], [150, 88, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#d9f2ec" fill-opacity=".88" stroke="${C.stg}" stroke-width="2"/>`))],
-    ['One city, one name', mini('One clean label', R(28, 42, 144, 34, { f: '#dff3e2' }), T(100, 64, 'sao paulo', { a: 'middle', m: 1, s: 17 }), ok(170, 42))],
+    ['The same city, three ways', mini('Three spellings of São Paulo', ['sao paluo', 'SP / sp', 'São  Paulo'].map((t, i) => R(28, 10 + i * 34, 144, 28, { f: '#ffe3e0' }) + T(100, 29 + i * 34, t, { a: 'middle', m: 1 })))],
+    ['Wash it with simple rules', mini('Soap bubbles over a label', R(34, 46, 132, 32), T(100, 67, 'sao paluo', { a: 'middle', m: 1 }), [[40, 40, 13], [66, 28, 10], [92, 38, 15], [126, 26, 12], [152, 40, 14], [56, 84, 12], [90, 90, 9], [118, 84, 14], [150, 88, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#d8f8ef" fill-opacity=".88" stroke="${C.stg}" stroke-width="2"/>`))],
+    ['One city, one name', mini('One clean label', R(28, 42, 144, 34, { f: '#dcf9ec' }), T(100, 64, 'sao paulo', { a: 'middle', m: 1, s: 17 }), ok(170, 42))],
   ],
   model: [
     ['Everything in one heap', mini('A heap of boxes', L('M10,104H190', { sw: 3 }), box(24, 72, 40), box(70, 70, 42), box(122, 74, 38), box(44, 40, 40), box(94, 40, 38), box(70, 10, 38))],
-    ['Sort: numbers, or words?', mini('A box with two arrows, one to numbers and one to words', box(78, 8, 44), A(88, 50, 54, 74, { sw: 3.5 }), A(112, 50, 146, 74, { sw: 3.5 }), R(10, 78, 82, 30, { f: '#eae5fd', k: C.wh }), T(51, 98, 'R$ 172.50', { a: 'middle', s: 14, w: 600 }), R(108, 78, 82, 30, { f: '#eae5fd', k: C.wh }), T(149, 98, 'Trancoso', { a: 'middle', s: 14, w: 600 }))],
+    ['Sort: numbers, or words?', mini('A box with two arrows, one to numbers and one to words', box(78, 8, 44), A(88, 50, 54, 74, { sw: 3.5 }), A(112, 50, 146, 74, { sw: 3.5 }), R(10, 78, 82, 30, { f: '#ece8ff', k: C.wh }), T(51, 98, 'R$ 172.50', { a: 'middle', s: 14, w: 600 }), R(108, 78, 82, 30, { f: '#ece8ff', k: C.wh }), T(149, 98, 'Trancoso', { a: 'middle', s: 14, w: 600 }))],
     ['Two tidy kinds of shelf', mini('Two shelves, facts and dimensions', shelf(12, C.wh, 'facts'), shelf(110, '#a894f2', 'dimensions'))],
   ],
   ask: [
-    ['The question', mini('Do late parcels get fewer stars', box(20, 38, 56), T(92, 58, 'late?', { s: 22, w: 600 }), T(92, 84, '★ ★ ★ ?', { s: 18, f: C.an }))],
+    ['The question', mini('Do late parcels get fewer stars', box(20, 38, 56), T(92, 58, 'late?', { s: 22, w: 600 }), T(92, 84, '★ ★ ★ ?', { s: 18, f: C.go }))],
     ['One short query', mini('A short SQL query', code('SELECT is_late,', '  avg(stars)', 'GROUP BY is_late'))],
-    ['The answer', mini('4.29 stars on time, 2.27 stars when late', L('M16,96H184', { sw: 2.5 }), R(32, 20, 52, 76, { f: C.raw }), R(116, 56, 52, 40, { f: C.bad }), T(58, 44, '4.29★', { a: 'middle', f: '#fff', w: 600 }), T(142, 80, '2.27★', { a: 'middle', f: '#fff', w: 600 }), T(58, 112, 'on time', { a: 'middle', s: 14 }), T(142, 112, 'late', { a: 'middle', s: 14 }))],
+    ['The answer', mini('4.29 stars on time, 2.27 stars when late', L('M16,96H184', { sw: 2.5 }), R(32, 20, 52, 76, { f: C.go }), R(116, 56, 52, 40, { f: C.bad }), T(58, 44, '4.29★', { a: 'middle', f: '#fff', w: 600 }), T(142, 80, '2.27★', { a: 'middle', f: '#fff', w: 600 }), T(58, 112, 'on time', { a: 'middle', s: 14 }), T(142, 112, 'late', { a: 'middle', s: 14 }))],
   ],
   speed: [
-    ['No signs: look everywhere', mini('Twenty boxes, all opened', range(20, (i) => R(16 + (i % 5) * 35, 8 + Math.floor(i / 5) * 26, 29, 21, { f: '#ffe28a' }) + T(30 + (i % 5) * 35, 24 + Math.floor(i / 5) * 26, '?', { a: 'middle', s: 14 })))],
+    ['No signs: look everywhere', mini('Twenty boxes, all opened', range(20, (i) => R(16 + (i % 5) * 35, 8 + Math.floor(i / 5) * 26, 29, 21, { f: '#e6ffb0' }) + T(30 + (i % 5) * 35, 24 + Math.floor(i / 5) * 26, '?', { a: 'middle', s: 14 })))],
     ['Put up a sign', mini('A signpost pointing the way', L('M100,18V108', { sw: 6 }), L('M44,24h104l16,14l-16,14h-104z', { f: C.tape }), T(98, 43, 'customer 9460', { a: 'middle', s: 14, w: 600 }), L('M60,108H140', { sw: 4 }))],
-    ['Go straight there', mini('Twenty boxes, only one opened', range(20, (i) => R(16 + (i % 5) * 35, 8 + Math.floor(i / 5) * 26, 29, 21, { f: i === 13 ? '#ffc517' : '#fff', k: i === 13 ? C.ink : C.hair })), ok(148, 70))],
+    ['Go straight there', mini('Twenty boxes, only one opened', range(20, (i) => R(16 + (i % 5) * 35, 8 + Math.floor(i / 5) * 26, 29, 21, { f: i === 13 ? '#c8fb5b' : '#fff', k: i === 13 ? C.ink : C.hair })), ok(148, 70))],
   ],
   dbt: [
     ['A recipe for each table', mini('Three recipe cards', [0, 1, 2].map((i) => R(16 + i * 60, 22, 50, 70) + `<rect x="${16 + i * 60}" y="22" width="50" height="12" fill="${[C.stg, C.wh, C.an][i]}"/>` + L(`M${24 + i * 60},48h34M${24 + i * 60},60h34M${24 + i * 60},72h22`, { sw: 2.4, k: C.ink2 })))],
     ['dbt works out the order', mini('Three boxes joined by arrows, numbered one to three', [[14, 44], [78, 44], [142, 44]].map(([x, y], i) => R(x, y, 44, 32, { f: C.tape }) + T(x + 22, y + 22, i + 1, { a: 'middle', s: 18, w: 600 })), A(60, 60, 76, 60, { sw: 3 }), A(124, 60, 140, 60, { sw: 3 }))],
-    ['Built, and tested', mini('Three finished tables with green ticks', [0, 1, 2].map((i) => R(16 + i * 60, 34, 50, 46, { f: '#dff3e2' }) + `<rect x="${16 + i * 60}" y="34" width="50" height="11" fill="${[C.stg, C.wh, C.an][i]}"/>` + ok(41 + i * 60, 64)))],
+    ['Built, and tested', mini('Three finished tables with green ticks', [0, 1, 2].map((i) => R(16 + i * 60, 34, 50, 46, { f: '#dcf9ec' }) + `<rect x="${16 + i * 60}" y="34" width="50" height="11" fill="${[C.stg, C.wh, C.an][i]}"/>` + ok(41 + i * 60, 64)))],
   ],
   daily: [
     ['Today brought changes', mini('Two new parcels and one message', box(18, 48, 44), box(68, 48, 44), T(65, 34, '2 new orders', { a: 'middle', s: 14, w: 600 }), R(126, 42, 62, 44), L('M126,42l31,24l31,-24', { sw: 2 }), T(157, 34, '1 change', { a: 'middle', s: 14, w: 600 }))],
@@ -57,6 +57,6 @@ export const FLOW = {
   lock: [
     ['Different people', mini('Three people in different colours', [C.an, C.stg, C.raw].map((f, i) => man(42 + i * 58, 40, f)), ['analyst', 'night job', 'seller'].map((t, i) => T(42 + i * 58, 98, t, { a: 'middle', s: 14 })))],
     ['Each gets their own keys', mini('Three keys in different colours', key(42, 26, C.an), key(112, 58, C.stg), key(42, 88, C.raw))],
-    ['Everyone sees only their part', mini('A table where only one row is visible', range(5, (i) => R(24, 12 + i * 19, 152, 15, { f: i === 2 ? C.raw : C.hair, k: i === 2 ? C.ink : C.hair })), T(100, 62, 'your sales', { a: 'middle', s: 13, f: '#fff', w: 600 }))],
+    ['Everyone sees only their part', mini('A table where only one row is visible', range(5, (i) => R(24, 12 + i * 19, 152, 15, { f: i === 2 ? C.raw : C.hair, k: i === 2 ? C.ink : C.hair })), T(100, 62, 'your sales', { a: 'middle', s: 13, f: C.ink, w: 600 }))],
   ],
 };

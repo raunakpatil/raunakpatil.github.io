@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:02.470
+São Paulo is one city.
+
+00:00:02.470 --> 00:00:05.058
+The sellers typed it in eleven different ways.
+
+00:00:05.258 --> 00:00:07.791
+A computer thinks those are eleven cities.
+
+00:00:07.991 --> 00:00:09.330
+So we write rules.
+
+00:00:09.330 --> 00:00:10.383
+Small letters.
+
+00:00:10.383 --> 00:00:11.492
+No accents.
+
+00:00:11.492 --> 00:00:12.962
+No extra spaces.
+
+00:00:12.962 --> 00:00:14.971
+The zip code settles the typos.
+
+00:00:14.971 --> 00:00:16.333
+And they all become one.
+
+00:00:16.533 --> 00:00:20.515
+Some values are impossible, like a product that weighs zero grams.
+
+00:00:20.515 --> 00:00:21.315
+We write:
+
+00:00:21.315 --> 00:00:22.195
+unknown.
+
+00:00:22.195 --> 00:00:23.124
+We never guess.
+
+00:00:23.324 --> 00:00:26.515
+And one wild number can drag an average far away.
+
+00:00:26.515 --> 00:00:29.568
+The median, the one in the middle, hardly moves.
+
+00:00:29.768 --> 00:00:31.713
+We do all of this on a copy.
+
+00:00:31.713 --> 00:00:35.236
+The original stays untouched, so every fix can be undone.

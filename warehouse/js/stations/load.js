@@ -5,7 +5,7 @@ import { game, line } from '../lib/game.js';
 export async function build(root, ctx) {
   const site = await ctx.site(), tables = site.raw.map((t) => ({ name: t.name, rows: t.rows })), total = tables.reduce((s, t) => s + t.rows, 0);
 
-  root.append(h('section', { class: 'block' }, game({ id: 'load', title: 'Unload the truck', how: 'Nine crates, one for each file. **Grab one and drop it on the blue drum**. That’s [[postgres|Postgres]], our database. Bigger crates hold more rows.',
+  root.append(h('section', { class: 'block' }, game({ id: 'load', title: 'Unload the truck', how: 'Nine crates, one for each file. **Grab one and drop it on the chrome drum**. That’s [[postgres|Postgres]], our database. Bigger crates hold more rows.',
     start({ body, finish }) {
       const rows = h('b', { text: '0' }), n = h('b', { text: '0/9' }), secs = h('b', { text: '0' }), msg = line();
       const box = h('div', { class: 'stage', style: 'height:min(520px,70vh)' }, h('div', { class: 'hint', text: 'Drag a crate, let go above the drum' }));
@@ -43,7 +43,7 @@ function race(total) {
 
 function plug(tables) {
   let safe = true, run = 0, copies = tables.map(() => 0);
-  const cells = tables.map((t) => h('div', { style: 'border:2px solid var(--line);border-radius:3px;padding:8px 10px;min-height:62px;transition:background .25s;min-width:0' }, h('b', { class: 'mono small', style: 'display:block;overflow:hidden;text-overflow:ellipsis', text: { geolocation: 'map', order_items: 'items', order_payments: 'payments', order_reviews: 'reviews', product_category_translation: 'names' }[t.name] || t.name }), h('span', { class: 'small', text: 'empty' })));
+  const cells = tables.map((t) => h('div', { style: 'border:1.5px solid var(--line);border-radius:13px;padding:8px 10px;min-height:62px;transition:background .25s;min-width:0' }, h('b', { class: 'mono small', style: 'display:block;overflow:hidden;text-overflow:ellipsis', text: { geolocation: 'map', order_items: 'items', order_payments: 'payments', order_reviews: 'reviews', product_category_translation: 'names' }[t.name] || t.name }), h('span', { class: 'small', text: 'empty' })));
   const msg = line(), draw = (tent = false) => cells.forEach((c, i) => { const n = copies[i]; c.lastChild.textContent = !n ? 'empty' : n === 1 ? (tent ? 'not final' : 'loaded') : `${n} times!`; c.style.background = !n ? '' : n > 1 ? 'var(--bad-bg)' : tent ? 'var(--tape-2)' : 'var(--good-bg)'; });
   const go = btn('Start loading', async () => {
     const me = ++run; go.disabled = true; cut.disabled = false; const before = [...copies]; if (safe) copies = tables.map(() => 0);

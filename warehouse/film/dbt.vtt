@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:05.088
+This project has twenty tables, and most of them are made from other tables.
+
+00:00:05.288 --> 00:00:08.611
+Build one too early, and there's nothing for it to stand on.
+
+00:00:08.811 --> 00:00:11.760
+With DBT, each table is one recipe.
+
+00:00:11.760 --> 00:00:15.502
+If it needs another table, the recipe says so, with ref.
+
+00:00:15.702 --> 00:00:20.916
+From those little notes, DBT draws a map, and builds everything in the right order.
+
+00:00:21.116 --> 00:00:22.743
+Then it tests the result.
+
+00:00:22.743 --> 00:00:24.727
+Is every number used only once?
+
+00:00:24.727 --> 00:00:25.850
+Is anything missing?
+
+00:00:26.050 --> 00:00:28.527
+Eighty-eight tests, every single time.
+
+00:00:28.527 --> 00:00:31.560
+So anyone can rebuild it, and get the same answer.

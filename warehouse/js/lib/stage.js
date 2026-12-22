@@ -16,7 +16,7 @@ export function release(root) {
 export function createStage(container, opts = {}) {
   const {
     fov = 38, camera: camPos = [0, 8, 14], target = [0, 0, 0], orbit = true,
-    autoRotate = false, minPolar = 0.15, maxPolar = Math.PI / 2.05, shadows = false,
+    autoRotate = false, minPolar = 0.15, maxPolar = Math.PI / 2.05, shadows = false, night = false,
   } = opts;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -25,6 +25,7 @@ export function createStage(container, opts = {}) {
   renderer.shadowMap.enabled = shadows;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.prepend(renderer.domElement);
+  container.classList.toggle('night', night);
 
   const labels = new CSS2DRenderer();
   Object.assign(labels.domElement.style, { position: 'absolute', inset: '0', pointerEvents: 'none' });
@@ -34,7 +35,7 @@ export function createStage(container, opts = {}) {
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 2000);
   camera.position.set(...camPos);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xc9d2d6, 1.9));
+  scene.add(new THREE.HemisphereLight(0xffffff, night ? 0x6a5cf0 : 0xd8d2ff, 2));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.position.set(6, 12, 8);
   if (shadows) {
@@ -106,7 +107,7 @@ export function createStage(container, opts = {}) {
   function frame(now) {
     raf = 0;
     if (dead) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));      // a frame can carry a time from just before we woke up
     last = now;
     clock.t += dt;
     for (const fn of tickers) fn(dt, clock.t);
@@ -115,7 +116,8 @@ export function createStage(container, opts = {}) {
     labels.render(scene, camera);
     if (visible) raf = requestAnimationFrame(frame);
   }
-  const watcher = new IntersectionObserver(([entry]) => {
+  const watcher = new IntersectionObserver((seen) => {
+    const entry = seen.at(-1);      // several changes can arrive at once: only the newest counts
     visible = entry.isIntersecting;
     if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
   }, { rootMargin: '120px' });

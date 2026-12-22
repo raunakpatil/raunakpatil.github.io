@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.272
+A database keeps its data in tables.
+
+00:00:03.272 --> 00:00:04.790
+Each line is one thing.
+
+00:00:04.790 --> 00:00:05.999
+Here, one order.
+
+00:00:06.199 --> 00:00:08.492
+You ask it questions in SQL.
+
+00:00:08.492 --> 00:00:09.663
+For example:
+
+00:00:09.663 --> 00:00:13.227
+in the state of São Paulo, do late orders get fewer stars?
+
+00:00:13.427 --> 00:00:14.805
+FROM picks the table.
+
+00:00:15.005 --> 00:00:16.786
+WHERE keeps the rows you want.
+
+00:00:16.786 --> 00:00:17.714
+The others leave.
+
+00:00:17.914 --> 00:00:19.384
+GROUP BY makes piles.
+
+00:00:19.384 --> 00:00:20.895
+Late here, on time there.
+
+00:00:21.095 --> 00:00:23.747
+And SELECT turns each pile into one number:
+
+00:00:23.747 --> 00:00:24.685
+its average.
+
+00:00:24.885 --> 00:00:26.352
+That's all there is to it.
+
+00:00:26.352 --> 00:00:27.733
+You say what you want.
+
+00:00:27.733 --> 00:00:29.329
+The database works out how.

@@ -3,25 +3,26 @@
 import * as CANNON from 'cannon-es';
 import { createStage, THREE, ease } from '../lib/stage.js';
 import { fmt, COLORS as K } from '../lib/ui.js';
+import { studio, chrome } from './coil.js';
 
 function face(name, rows) {
   const c = document.createElement('canvas'); c.width = c.height = 512;
   const g = c.getContext('2d');
-  g.fillStyle = '#d9b98a'; g.fillRect(0, 0, 512, 512);
-  g.fillStyle = '#ffc517'; g.fillRect(206, 0, 100, 512);
-  g.fillStyle = '#fff'; g.fillRect(36, 130, 440, 262); g.strokeStyle = '#111a22'; g.lineWidth = 9; g.strokeRect(36, 130, 440, 262);
-  g.fillStyle = '#111a22'; g.font = '700 74px "Barlow Condensed", sans-serif';
+  g.fillStyle = '#ff8358'; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = '#c8fb5b'; g.fillRect(206, 0, 100, 512);
+  g.fillStyle = '#fff'; g.fillRect(36, 130, 440, 262); g.strokeStyle = '#0d0b2e'; g.lineWidth = 9; g.strokeRect(36, 130, 440, 262);
+  g.fillStyle = '#0d0b2e'; g.font = '700 64px "Barlow", sans-serif';
   const w = name.split('_'), lines = name.length > 13 ? [w.slice(0, Math.ceil(w.length / 2)).join('_') + '_', w.slice(Math.ceil(w.length / 2)).join('_')] : [name];
   lines.forEach((t, i) => g.fillText(t, 56, (lines.length > 1 ? 200 : 236) + i * 68, 400));
-  g.fillStyle = '#257de0'; g.fillText(`${fmt.int(rows)} rows`, 56, 366, 400);
+  g.fillStyle = '#5546f5'; g.fillText(`${fmt.int(rows)} rows`, 56, 366, 400);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
 export async function toss(container, tables, { onLoad, onDone }) {
-  await document.fonts.load('700 74px "Barlow Condensed"').catch(() => {});
+  await document.fonts.load('700 64px "Barlow"').catch(() => {});
   const thin = container.clientWidth < 600, M = thin ? { x: 0, z: -2.6, r: 1.7, h: 1.9 } : { x: 5, z: 0, r: 1.65, h: 2.2 };
   const W = thin ? 4 : 9.4, Z = thin ? 6 : 4;
-  const stage = createStage(container, thin ? { orbit: false, camera: [0, 12, 12.6], target: [0, 0.5, 0.9], shadows: true, fov: 40, designAspect: 0.72 } : { orbit: false, camera: [0.4, 7.4, 14.6], target: [0.2, 0.9, 0], shadows: true, fov: 36, designAspect: 1.75 });
+  const stage = createStage(container, thin ? { orbit: false, camera: [0, 12, 12.6], target: [0, 0.5, 0.9], shadows: true, night: true, fov: 40, designAspect: 0.72 } : { orbit: false, camera: [0.4, 7.4, 14.6], target: [0.2, 0.9, 0], shadows: true, night: true, fov: 36, designAspect: 1.75 });
   const { scene, camera, renderer } = stage, el = renderer.domElement;
   el.style.touchAction = 'pan-y';
 
@@ -32,17 +33,17 @@ export async function toss(container, tables, { onLoad, onDone }) {
   const drum = new CANNON.Body({ type: CANNON.Body.STATIC, shape: new CANNON.Cylinder(M.r, M.r, M.h, 24) }); drum.position.set(M.x, M.h / 2, M.z); world.addBody(drum);
 
   const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 });
-  const floor = new THREE.Mesh(new THREE.BoxGeometry(W * 2, 0.2, Z * 2), mat(0xeef1f2)); floor.position.y = -0.1; floor.receiveShadow = true; scene.add(floor);
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(W * 2, 0.2, Z * 2), mat(0x5546f5)); floor.position.y = -0.1; floor.receiveShadow = true; scene.add(floor);
   const tape = new THREE.MeshBasicMaterial({ color: K.tape });
   const ringF = new THREE.Mesh(new THREE.RingGeometry(M.r + 0.35, M.r + 0.6, 48), tape); ringF.rotation.x = -Math.PI / 2; ringF.position.set(M.x, 0.02, M.z); scene.add(ringF);
   const g = new THREE.Group(); g.position.set(M.x, 0, M.z); scene.add(g);
-  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(M.r, M.r, M.h, 48), mat(K.raw)); cyl.position.y = M.h / 2; cyl.castShadow = true; g.add(cyl);
-  [0.33, 0.66].forEach((f) => { const b = new THREE.Mesh(new THREE.TorusGeometry(M.r + 0.01, 0.05, 8, 64), mat(0x1757ac)); b.rotation.x = Math.PI / 2; b.position.y = M.h * f; g.add(b); });
-  const lid = new THREE.Mesh(new THREE.CircleGeometry(M.r - 0.16, 48), new THREE.MeshBasicMaterial({ color: 0x0f3f7a })); lid.rotation.x = -Math.PI / 2; lid.position.y = M.h + 0.012; g.add(lid);
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(M.r, M.r, M.h, 48), chrome(studio(renderer), { roughness: 0.2 })); cyl.position.y = M.h / 2; cyl.castShadow = true; g.add(cyl);
+  [0.33, 0.66].forEach((f) => { const b = new THREE.Mesh(new THREE.TorusGeometry(M.r + 0.01, 0.05, 8, 64), tape); b.rotation.x = Math.PI / 2; b.position.y = M.h * f; g.add(b); });
+  const lid = new THREE.Mesh(new THREE.CircleGeometry(M.r - 0.16, 48), new THREE.MeshBasicMaterial({ color: 0x1a1160 })); lid.rotation.x = -Math.PI / 2; lid.position.y = M.h + 0.012; g.add(lid);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(M.r - 0.08, 0.08, 10, 64), tape); rim.rotation.x = Math.PI / 2; rim.position.y = M.h + 0.02; g.add(rim);
   const lbl = stage.label('Postgres: drop crates in here', { className: 'label3d big now' }); lbl.position.set(0, M.h + (thin ? 0.9 : 1.2), 0); g.add(lbl);
 
-  const N = 400, bits = new THREE.InstancedMesh(new THREE.BoxGeometry(0.13, 0.07, 0.13), new THREE.MeshBasicMaterial({ color: K.raw }), N), parts = Array.from({ length: N }, () => ({ on: false })), m4 = new THREE.Matrix4(), nil = new THREE.Matrix4().makeScale(0, 0, 0), v = new THREE.Vector3();
+  const N = 400, bits = new THREE.InstancedMesh(new THREE.BoxGeometry(0.13, 0.07, 0.13), new THREE.MeshBasicMaterial({ color: K.tape }), N), parts = Array.from({ length: N }, () => ({ on: false })), m4 = new THREE.Matrix4(), nil = new THREE.Matrix4().makeScale(0, 0, 0), v = new THREE.Vector3();
   bits.frustumCulled = false; for (let i = 0; i < N; i++) bits.setMatrixAt(i, nil); scene.add(bits); let np = 0;
   const burst = (n) => { for (let k = 0; k < n; k++) { const p = parts[np = (np + 1) % N], a = Math.random() * 6.28; Object.assign(p, { on: true, t: -k * 0.006, a, r: Math.random() * M.r * 1.5, h: 1 + Math.random() * 2.2 }); } };
 

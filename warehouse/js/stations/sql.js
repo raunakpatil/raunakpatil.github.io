@@ -1,5 +1,6 @@
 // Training room: what a table is, what a query does to it, seven missions, SQL at work, and a playground.
 import { beDatabase } from '../games/bedb.js';
+import { gym } from '../games/gym.js';
 import { h, P, H2, block, btn, table, sql, rich, shuffle, fmt, sleep, calm } from '../lib/ui.js';
 import { game, line, shake } from '../lib/game.js';
 import { engine, friendly } from '../lib/engine.js';
@@ -10,6 +11,7 @@ export async function build(root, ctx) {
   root.append(block('What a query does, one step at a time', 'One question: **do late orders in São Paulo get fewer stars?** Here are ten real orders, chosen to behave like the whole file. Press Next and watch the database work it out.', machine(lab)));
   root.append(h('section', { class: 'block' }, missions(ctx)));
   root.append(h('section', { class: 'block' }, beDatabase(lab)));
+  root.append(h('section', { class: 'block' }, gym(ctx)));
   root.append(block('Where people use this at work', 'Many different jobs use SQL every day. **Pick a person** to see their question, and their query running on 1,500 real orders.', atWork(ctx)));
   root.append(block('Your turn: ask anything', 'This is a real database, running on your own device. Change anything you like. **You can’t break it.**', playground(ctx, lab)));
 }
