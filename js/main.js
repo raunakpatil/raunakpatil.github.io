@@ -223,6 +223,10 @@
       demo.textContent = item.demoText || 'Try it ↗';
       if (inside) { demo.removeAttribute('target'); demo.removeAttribute('rel'); } else { demo.target = '_blank'; demo.rel = 'noopener'; }
     }
+    // and a third, where there's a page on how it was made (more / moreText in data.js)
+    const extra = $('#detail-more');
+    extra.hidden = !item.more;
+    if (item.more) { extra.href = item.more; extra.textContent = item.moreText || 'Learn how it\'s made ↗'; }
     modal.classList.remove('closing');
     modal.classList.toggle('fly', fly);
     modal.showModal();
