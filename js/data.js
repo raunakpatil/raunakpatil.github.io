@@ -139,7 +139,7 @@ window.PORTFOLIO = {
       title: 'Olist E-Commerce Data Warehouse', aka: ['Olist', 'data warehouse'], category: 'Data Engineering', year: 2026, image: 'img/projects/olist-warehouse.webp', imageMobile: 'img/projects/olist-warehouse-mobile.webp', tunnelImage: 'img/tunnel/olist-warehouse.webp', tunnelImageMobile: 'img/tunnel/olist-warehouse-mobile.webp',
       colors: ['#2f80ed', '#e5484d'],
       tags: ['PostgreSQL', 'SQL', 'dbt', 'Dagster', 'Python', 'Docker'],
-      description: 'An end-to-end SQL data warehouse on about 100k real orders from Olist, a Brazilian marketplace: raw CSVs loaded into PostgreSQL, tested by an 80-check data-quality framework, modelled into a star schema that reconciles to the cent, analysed with cohorts, RFM and LTV, tuned with indexes and materialized views (up to about 6,000 times faster), rebuilt in dbt with 110 passing tests, and turned into a dashboard. Its headline finding: a late delivery drops the average review from 4.29 to 2.27 stars.',
+      description: 'An end-to-end SQL data warehouse on about 100k real orders from Olist, a Brazilian marketplace: raw CSVs loaded into PostgreSQL, tested by an 80-check data-quality framework, modelled into a star schema that reconciles to the cent, analysed with cohorts, RFM and LTV, tuned with indexes and materialized views (up to about 6,000 times faster), rebuilt in dbt with 88 passing tests, and turned into a dashboard. Its headline finding: a late delivery drops the average review from 4.29 to 2.27 stars.',
       link: 'https://github.com/raunakpatil/olist-ecommerce-data-warehouse',
       demo: '/projects/olist-dashboard.html', demoText: 'View the dashboard ↗',
     },
