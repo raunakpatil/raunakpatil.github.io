@@ -168,8 +168,9 @@ window.PORTFOLIO = {
     {
       title: 'ResRescue', category: 'App', year: 2026, image: 'img/projects/resrescue.webp', imageMobile: 'img/projects/resrescue-mobile.webp', tunnelImage: 'img/tunnel/resrescue.webp', tunnelImageMobile: 'img/tunnel/resrescue-mobile.webp', colors: ['#7c5cff', '#22d3ee'],
       tags: ['React 18', 'Electron', 'Gemini API', 'Vite', 'Tailwind'],
-      description: 'A free AI-powered desktop app that scrapes jobs, rewrites your resume to beat Applicant Tracking Systems, finds skill gaps, writes cover letters and exports pixel-perfect PDF & DOCX.',
+      description: 'A free AI-powered app, in your browser or on Windows, that rewrites your resume to beat Applicant Tracking Systems, finds skill gaps, writes cover letters and exports pixel-perfect PDF & DOCX. The Windows app also searches job boards.',
       link: 'https://github.com/raunakpatil/Resrescue-ats-resume-optimizer',
+      demo: '/resrescue/', demoText: 'Open the web version ↗',
     },
     {
       title: 'TriviaFlux', category: 'App', year: 2026, image: 'img/projects/triviaflux.webp', imageMobile: 'img/projects/triviaflux-mobile.webp', tunnelImage: 'img/tunnel/triviaflux.webp', tunnelImageMobile: 'img/tunnel/triviaflux-mobile.webp', colors: ['#ff4fd8', '#22d3ee'],
