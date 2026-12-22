@@ -39,7 +39,7 @@ export function createStage(container, opts = {}) {
   sun.position.set(6, 12, 8);
   if (shadows) {
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    const px = container.clientWidth < 600 ? 1024 : 2048; sun.shadow.mapSize.set(px, px); // lighter on phones
     Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 });
   }
   scene.add(sun);

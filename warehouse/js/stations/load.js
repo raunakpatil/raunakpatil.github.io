@@ -20,15 +20,15 @@ export async function build(root, ctx) {
     } })));
 
   root.append(h('section', { class: 'block' }, race(total)));
-  root.append(block('What if the power goes halfway?', 'Start loading, then pull the plug. Try it with and without a [[transaction]].', plug(tables)));
-  root.append(block('The real thing', 'This is how the project loads a file. Notice what isn’t here: no cleaning, no guessing. That comes later, on purpose.', h('div', { class: 'panel two' },
+  root.append(block('What if the power goes halfway?', 'Start loading, then **pull the plug**. A [[transaction]] means “all of it, or none of it”. Try it with one and without one.', plug(tables)));
+  root.append(block('The real thing', 'These six lines load a whole file. The grey notes on the right say what each line does. Nothing gets cleaned here. That comes later, on purpose.', h('div', { class: 'panel two' },
     sql("BEGIN;                     -- all or nothing starts here\nTRUNCATE raw.orders;       -- empty it, so re-running is safe\nCOPY raw.orders\nFROM '/data/raw/olist_orders_dataset.csv'\nWITH (FORMAT csv, HEADER true);\nCOMMIT;                    -- now it counts"),
     h('div', { class: 'stack' }, P('**Every column is loaded as text**, even prices and dates. Text accepts anything, so one odd value can’t stop the load.'), P('**The table is emptied first.** Run this twice and you still have 99,441 orders, not double. That’s called being [[idempotent]].'), P('**Then count.** The file has 99,441 lines and the table has 99,441 rows. All nine match.')))));
 }
 
 function race(total) {
   const SECS = 8;
-  return game({ id: 'load-race', title: 'Can you beat COPY?', how: `One tap inserts one row. You have ${SECS} seconds. Then COPY takes its turn.`,
+  return game({ id: 'load-race', title: 'Can you beat COPY?', how: `Each tap puts **one row** into the database. You have ${SECS} seconds. Then [[copy|COPY]], the database’s own fast loader, takes its turn.`,
     start({ body, finish }) {
       let n = 0, on = false, end = 0;
       const mine = h('div', { style: 'height:26px;background:var(--tape);width:2px;border-radius:2px;transition:width .1s' }), theirs = h('div', { style: 'height:26px;background:var(--raw);width:2px;border-radius:2px;transition:width 2s linear' });

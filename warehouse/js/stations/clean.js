@@ -1,4 +1,5 @@
 // Wash bay: pick the gentlest tool that works, feel why medians beat averages, then clean a million points.
+import { twins } from '../games/twins.js';
 import { h, P, block, btn, sql, svg, svgText, fmt } from '../lib/ui.js';
 import { game, line, shake } from '../lib/game.js';
 
@@ -43,11 +44,12 @@ export async function build(root, ctx) {
       };
       level();
     } })));
-  root.append(block('Why the middle beats the average', 'Seven GPS readings for one zip code. **Drag the red one** far away and watch what each method believes.', medianDemo()));
+  root.append(h('section', { class: 'block' }, twins()));
+  root.append(block('Why the middle beats the average', 'Where is this zip code? We have seven GPS points, and the red one is wrong. **Drag it far away** and see who gets fooled: the [[average]], or the point in the middle, called the [[median]].', medianDemo()));
   const box = h('div', { class: 'stage', style: 'height:540px' }, h('div', { class: 'hint', text: 'Drag to turn the map' })), panel = h('div', { class: 'panel stack' });
   root.append(block('A million points, one per zip code', 'The map file has 1,000,163 GPS readings. A quarter are exact copies, and 42 aren’t even in Brazil: one Brazilian zip code turns up in the Philippines.', h('div', { class: 'two wide' }, box, panel)));
   const geo = await ctx.geo(); (await import('../scenes/brazil.js')).brazil(box, panel, geo);
-  root.append(block('The real rule, and your own mess', 'Type any Brazilian city as badly as you like.', own(isCity)));
+  root.append(block('Make your own mess', 'Type any Brazilian city as badly as you like, and watch the rules clean it up.', own(isCity)));
 }
 
 function own(isCity) {

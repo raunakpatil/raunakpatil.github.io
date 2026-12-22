@@ -1,4 +1,5 @@
 // Night shift: six decisions that keep tomorrow's numbers right, then 789 real nights and a seller who moved.
+import { upsertGame } from '../games/upsert.js';
 import { h, P, block, btn, sql, svg, svgText, fmt, table, facts, legend, shuffle, HEX } from '../lib/ui.js';
 import { game, line, shake } from '../lib/game.js';
 
@@ -47,7 +48,8 @@ export async function build(root, ctx) {
       };
       next();
     } })));
-  root.append(block('Replay 789 real nights', 'Drag the line, or press play. Blue orders are new that day. Orange ones were already known, and something about them changed.', timeline(site, play.story)));
+  root.append(h('section', { class: 'block' }, upsertGame()));
+  root.append(block('Replay 789 real nights', 'Press play, or drag the line. **Blue** counts brand new orders. **Orange** counts orders we already had, where something changed.', timeline(site, play.story)));
   root.append(block('The seller who moved', 'Pick a month. Which address counts for the sales in it?', moved(site.scd2)));
   root.append(block('The line that saves the night', 'From the project’s real nightly job, shortened.', h('div', { class: 'panel two' }, sql('INSERT INTO orders_daily AS f (...)\nSELECT ... FROM orders_of(this_day)\nON CONFLICT (order_id) DO UPDATE   -- known? update it\nSET status = EXCLUDED.status,\n    versions = f.versions + 1\nWHERE f.last_changed_on <= this_day  -- never go back in time'), h('div', { class: 'stack' }, P('`ON CONFLICT` turns “insert” into “insert, or update if it’s already here”.'), P('The last line is the guard. Without it, re-running an old day dragged **278 orders** back into the past.'), P('Each night is saved together with its [[watermark]], in one [[transaction]]. Either both are there or neither is.')))));
 }

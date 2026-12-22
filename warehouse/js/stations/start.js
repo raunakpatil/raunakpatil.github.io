@@ -1,24 +1,27 @@
 // The problem: one angry customer, 100,000 orders, and why reading them by eye is hopeless.
-import { h, P, H2, block, btn, fmt, sql, shuffle, legend } from '../lib/ui.js';
+import { h, P, H2, block, btn, fmt, sql, shuffle, legend, jump } from '../lib/ui.js';
 import { game, line } from '../lib/game.js';
 import { progress } from '../lib/progress.js';
+import { explorer, whichFile } from '../games/files.js';
 
 export async function build(root, ctx) {
-  const play = await ctx.play(), s = play.story;
+  const [play, files] = await Promise.all([ctx.play(), ctx.sample()]), s = play.story;
   root.append(h('div', { class: 'two', style: 'align-items:center;gap:28px;padding-top:10px' },
     h('div', { class: 'stack' }, h('h1', { text: '“My order still hasn’t arrived.” One customer, or a pattern?' }),
-      P('Olist is an online marketplace in Brazil. It has **100,000 orders** on file and customers leaving one-star reviews. The reason is somewhere in that data, spread over nine messy files that no person could ever read.'),
-      P('**The project:** turn those nine files into one place where you can ask a question and trust the answer. That place is called a [[data warehouse]]. You’re about to build one, station by station, and find out what went wrong with this order.'),
-      h('div', { class: 'row' }, h('a', { class: 'btn go', href: '#sql', text: 'Start: learn SQL' }), btn('Try it by eye first', () => document.querySelector('[data-game="start"]').scrollIntoView({ behavior: 'smooth' }))),
-      P('No experience needed. It takes under an hour, and your progress stays in this browser.', 'small muted')),
+      P('Olist is an online marketplace in Brazil. Thousands of small shops sell on it, a bit like eBay. It has **100,000 orders** on file, and some of its customers are angry. Why? The answer is hidden in nine messy files.'),
+      P('**The project:** put those nine files into one tidy place, where anyone can ask a question and **trust the answer**. That place is called a [[data warehouse]]. You’re going to build one, step by step, and find out what went wrong with this order.'),
+      h('div', { class: 'row' }, btn('Start: see the data', () => jump(document.getElementById('data')), 'go'), h('a', { class: 'btn', href: '#sql', text: 'Skip to SQL' })),
+      P('You don’t need to know anything yet. 24 small games will teach you, and your progress is saved in this browser.', 'small muted')),
     complaint(s)));
 
+  const data = block('This is the data', 'Everything the shop knows is in these nine files. **Tap one to open it.** These are real lines, and the yellow one is always our angry customer’s order.', explorer(files)); data.id = 'data';
+  root.append(data, h('section', { class: 'block' }, whichFile()));
   root.append(h('section', { class: 'block' }, spot(play)));
 
-  root.append(block('Take one step out and see what breaks', 'Between nine files and an answer there are ten steps. It’s tempting to skip a few. Remove one and look at the number that would land on the manager’s desk.', skipLab(ctx.stations)));
+  root.append(block('Why not just add it all up?', 'Between the files and the answer there are ten steps. Is each one really needed? **Take one out** and see what goes wrong.', skipLab(ctx.stations)));
 
   const map = h('div', { class: 'stage', style: 'height:min(560px,72vh)' }, h('div', { class: 'hint', text: 'Drag to look around. Tap a station to walk in.' }));
-  root.append(block('The warehouse you’re going to build', 'Each station fixes one thing and hands the parcel on. Every one has a short game, a real look at the data, and picture questions.', h('figure', {}, map)));
+  root.append(block('Your route through the warehouse', 'Ten stations, one job each. You’ll follow the parcel along the yellow line. Every station has games to play, pictures, and three quick questions.', h('figure', {}, map)));
   const { floor } = await import('../lib/floor.js');
   floor(map, ctx.stations, { go: (id) => { location.hash = id; }, done: (id) => Object.keys(progress.get().stamps).some((k) => k.split('-')[0] === id) });
 }
@@ -34,7 +37,7 @@ function complaint(s) {
 
 function spot(play) {
   const rows = play.spot, lateN = rows.filter((r) => r.late).length;
-  return game({ id: 'start', title: 'Find the late parcels, by eye', how: `Here are ${rows.length} real lines from the file. Tap every order that was **delivered after its promised date**. The clock is running.`,
+  return game({ id: 'start', title: 'Find the late parcels, by eye', how: `Here are ${rows.length} real lines from the file. Tap every order that was **delivered after the promised date**. The real file has 96,470 deliveries to check, so be quick.`,
     start({ body, finish }) {
       const go = btn('Start the clock', begin, 'go');
       body.append(h('div', { class: 'row' }, go, h('span', { class: 'muted', text: `${rows.length} lines, some of them late` })));
@@ -70,10 +73,10 @@ function skipLab(stations) {
   function draw() {
     buttons.forEach((b, i) => { const gone = steps[i].id === off; b.setAttribute('aria-pressed', String(gone)); b.style.textDecoration = gone ? 'line-through' : ''; });
     const s = steps.find((x) => x.id === off);
-    out.replaceChildren(...(s ? [h('h3', { text: `Without “${s.name}”` }), h('div', { class: 'row', style: 'gap:18px 44px;margin:12px 0' },
-      h('div', { style: 'font:700 40px/1.05 var(--display);color:var(--bad)' }, h('small', { style: 'display:block;font:600 16px/1.3 var(--body)', text: s.skip[0] }), s.skip[1]),
-      h('div', { style: 'font:700 40px/1.05 var(--display);color:var(--good)' }, h('small', { style: 'display:block;font:600 16px/1.3 var(--body)', text: s.skip[2] }), s.skip[3])), P(s.skip[4]), h('p', { style: 'margin-top:12px' }, h('a', { href: `#${s.id}`, text: `Go to ${s.name}` }))]
-      : [h('h3', { text: 'All steps in place' }), P('Late parcels average 2.27 stars and on-time ones 4.29, counted over 96,470 deliveries. It can be repeated, checked and defended. Now take a step out.')]));
+    out.replaceChildren(...(s ? [h('h3', { text: `Without “${s.name}”: ${s.skip[0]}` }), h('div', { class: 'row', style: 'gap:18px 44px;margin:12px 0' },
+      h('div', { style: 'font:700 40px/1.05 var(--display);color:var(--bad)' }, h('small', { style: 'display:block;font:600 16px/1.3 var(--body)', text: 'If you skip it' }), s.skip[1]),
+      h('div', { style: 'font:700 40px/1.05 var(--display);color:var(--good)' }, h('small', { style: 'display:block;font:600 16px/1.3 var(--body)', text: 'If you do it' }), s.skip[2])), P(s.skip[3]), h('p', { style: 'margin-top:12px' }, h('a', { href: `#${s.id}`, text: `Go to ${s.name}` }))]
+      : [h('h3', { text: 'All steps in place' }), P('The answer is right: parcels on time get **4.29 stars**, late ones **2.27**. That’s from 96,470 real deliveries. Now tap a step to take it out.')]));
   }
   draw();
   return h('div', { class: 'stack', style: 'margin-top:18px' }, h('div', { class: 'five', role: 'group', 'aria-label': 'Steps' }, buttons), out);

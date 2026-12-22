@@ -1,4 +1,5 @@
 // Question desk: guess the curve by drawing it, then see the real one.
+import { promise } from '../games/promise.js';
 import { h, P, block, btn, sql, svg, svgText, fmt, table, legend, showTip, hideTip } from '../lib/ui.js';
 import { game, line } from '../lib/game.js';
 
@@ -7,9 +8,10 @@ export async function build(root, ctx) {
   root.append(h('section', { class: 'block' }, game({ id: 'ask', title: 'Draw your guess', how: 'Left: parcels that came early. Right: parcels that came late. **Drag across the chart** to draw how many stars you think customers gave. Then we’ll show you 96,470 real answers.',
     start({ body, finish }) { drawGame(body, finish, days); } })));
 
-  root.append(block('Is it slowness, or the broken promise?', 'Compare parcels that took about equally long. The difference is whether the shop had said so.', slow()));
+  root.append(block('Is it slowness, or the broken promise?', 'In each pair below, the parcels took equally long. The only difference: did they come by the day the shop **promised**?', slow()));
+  root.append(h('section', { class: 'block' }, promise(play.promise)));
   const L = Object.fromEntries(play.late.groups.map((g) => [g.is_late, g]));
-  root.append(block('The query that answers it', 'You can read every line of this now.', h('div', { class: 'panel two' },
+  root.append(block('The query that answers it', 'You can read this now: make two piles, late and on time, then count each pile and average its stars.', h('div', { class: 'panel two' },
     sql("SELECT is_late,\n       count(*)          AS orders,\n       avg(review_score) AS avg_stars\nFROM fact_orders\nWHERE order_status = 'delivered'\n  AND review_score IS NOT NULL\nGROUP BY is_late"),
     h('div', { class: 'stack' }, table(['is_late', 'orders', 'avg_stars'], [['no', L[false].orders, L[false].avg_score], ['yes', L[true].orders, L[true].avg_score]], { color: 'var(--analytics)', hot: (r) => r[0] === 'yes' }), P(`Two stars lost. More than half of the late orders, **${L[true].pct_one}%**, got the lowest score there is. For orders on time it’s ${L[false].pct_one}%.`), P('`is_late` is a column we built at the shelves, once. Everyone who asks after us gets the same definition of late.', 'small muted')))));
 

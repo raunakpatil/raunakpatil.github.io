@@ -1,26 +1,40 @@
 // The building: one station on screen at a time, a tracking line on top, progress kept in this browser.
 import { STATIONS, QA } from './content.js';
-import { $, h, rich, P, H2 } from './lib/ui.js';
-import { wireGlossary } from './lib/glossary.js';
+import { $, h, rich, P, H2, jump } from './lib/ui.js';
+import { wireGlossary, GLOSSARY } from './lib/glossary.js';
+import { FLOW } from './flow.js';
+import { GAMES } from './lib/games.js';
 import { progress } from './lib/progress.js';
 
 const IDS = STATIONS.map((s) => s.id);
 const OLD = { top: 'start', map: 'start', quality: 'check', analyse: 'ask', pipelines: 'daily', secure: 'lock', build: 'answer' };   // links to the first version
 const app = $('#app');
 const once = (url) => { let p; return () => (p ||= fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); })); };
-export const ctx = { play: once('data/play.json'), site: once('data/site.json'), geo: once('data/geo.json'), lab: once('data/lab.json'), stations: STATIONS, qa: QA };
+export const ctx = { play: once('data/play.json'), site: once('data/site.json'), geo: once('data/geo.json'), lab: once('data/lab.json'), sample: once('data/sample.json'), stations: STATIONS, qa: QA };
 
 const parcel = () => { const s = h('span', {}); s.innerHTML = '<svg width="26" height="21" viewBox="0 0 26 21" aria-hidden="true"><rect x="1" y="1" width="24" height="19" rx="1.5" fill="#d9b98a" stroke="#fff" stroke-width="1.6"/><rect x="10" y="1.5" width="6" height="18" fill="#ffc517"/></svg>'; return s.firstChild; };
 
 function label(s, i) {
-  const [wl, w, rl, r, text] = s.skip;
+  const [ask, wrong, right, text] = s.skip;
   return h('header', {},
     h('div', { class: 'ship', style: s.color ? `--c:${s.color}` : null },
       h('div', { class: 'no' }, h('b', { text: i + 1 }), h('span', { text: s.place })),
       h('div', { class: 'say' }, h('h1', { style: 'font-size:clamp(34px,5vw,54px)', text: s.title }), P(s.lede)),
-      h('div', { class: 'skip' }, h('h3', { text: 'Why bother?' }),
-        h('div', { class: 'nums' }, h('div', { class: 'wrong' }, h('small', { text: wl }), w), h('div', { class: 'right' }, h('small', { text: rl }), r)), P(text))),
+      h('div', { class: 'skip' }, h('p', { class: 'small', style: 'font-weight:600', text: 'Why this step matters' }), h('h3', { text: ask }),
+        h('div', { class: 'nums' }, h('div', { class: 'wrong' }, h('small', { text: 'If you skip it' }), wrong), h('div', { class: 'right' }, h('small', { text: 'If you do it' }), right)), P(text))),
+    flow(FLOW[s.id]),
+    h('p', { class: 'words' }, h('b', { text: 'New words here. Tap one:' }), s.words.map((w) => h('button', { type: 'button', class: 'word term', 'data-term': w, 'aria-label': `${GLOSSARY[w][0]}: what does it mean?`, text: GLOSSARY[w][0] }))),
     h('div', { class: 'order' }, h('div', { class: 'tag' }, parcel(), 'Our order, here'), h('div', { class: 'is' }, rich(s.order))));
+}
+
+function flow(frames) {
+  return h('ol', { class: 'flow', 'aria-label': 'This step in three pictures' }, frames.map(([text, art]) => { const f = h('div', { class: 'art' }); f.innerHTML = art; return h('li', {}, f, h('b', { text })); }));      // our own static drawings from flow.js
+}
+
+// "In this room": jump straight to any game or explainer
+function room(root) {
+  const parts = [...root.querySelectorAll('.block')].map((b) => { const t = b.querySelector('h2'); return t && [t.textContent, b, !!b.querySelector('.game')]; }).filter(Boolean);
+  return h('nav', { class: 'room', 'aria-label': 'In this room' }, h('b', { text: 'In this room' }), h('div', { class: 'room-in' }, parts.map(([t, b, play]) => h('button', { type: 'button', class: play ? 'play' : null, onclick: () => jump(b) }, play && h('i', { 'aria-hidden': 'true', text: '▶' }), t))));
 }
 
 function qaCard(sid, item, n) {
@@ -56,6 +70,7 @@ async function build(id) {
     body.append(h('div', { class: 'panel', style: 'margin-top:20px' }, h('p', { text: 'This station didn’t load. Check your connection and reload the page.' })));
   }
   if (QA[id]) root.append(h('section', { class: 'block' }, H2('Quick questions'), P('Look at the picture, then pick an answer.'), h('div', { class: 'qa' }, QA[id].map((q, n) => qaCard(id, q, n)))));
+  if (s.place) root.querySelector('.ship').after(room(root)); else body.firstElementChild.after(room(root));
   root.append(ending(i) || '');
   return root;
 }
@@ -68,7 +83,9 @@ function drawRoute(now) {
       h('a', { href: `#${s.id}`, 'aria-current': s.id === now ? 'page' : null, 'aria-label': `${i + 1}. ${s.name}${won ? ', played' : ''}` }, h('i', { text: won ? '✓' : '' }), h('span', { text: s.short })));
   }));
   const i = IDS.indexOf(now);
-  $('#here').textContent = `${i + 1} of ${IDS.length} · ${STATIONS[i].short}`;
+  const got = GAMES.reduce((a, g) => a + (stamps[g] || 0), 0);
+  $('#score').replaceChildren(h('i', { 'aria-hidden': 'true', text: '✓' }), `${got}/${GAMES.length * 3}`, h('span', { text: ' stamps' }));
+  $('#here').textContent = `${i + 1}/${IDS.length} ${STATIONS[i].short}`;
 }
 
 let current = '';

@@ -1,4 +1,5 @@
 // Inspection: be the inspector, then see how a query does the same job on a hundred thousand rows.
+import { rush } from '../games/rush.js';
 import { h, P, block, btn, table, sql, shuffle, fmt } from '../lib/ui.js';
 import { game, line } from '../lib/game.js';
 
@@ -37,9 +38,10 @@ export async function build(root, ctx) {
       next();
     } })));
 
-  root.append(block('How a check works', 'A [[check]] is an ordinary query with a twist: it asks for the rows that **break** the rule. An empty answer means a clean bill of health.', oneCheck()));
+  root.append(block('How a check works', 'A [[check]] is a normal query, but it asks for the rows that **break** a rule. If nothing comes back, everything is fine. Pick a rule and run it.', oneCheck()));
+  root.append(h('section', { class: 'block' }, rush()));
   const box = h('div', { class: 'stage', style: 'height:520px' }, h('div', { class: 'hint', text: 'Drag to turn' })), panel = h('div', { class: 'panel stack' });
-  root.append(block('All 80 checks in this project', 'Each tile is one rule, run against the real tables.', h('div', { class: 'two wide' }, box, panel)));
+  root.append(block('All 80 checks in this project', 'Each tile is one rule, tested on the real data. Green is fine. **The taller the tile, the more bad rows it found.**', h('div', { class: 'two wide' }, box, panel)));
   (await import('../scenes/tiles.js')).tiles(box, panel, site.dq);
 }
 

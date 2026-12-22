@@ -94,3 +94,17 @@ export const COLORS = { raw: 0x257de0, staging: 0x00a383, warehouse: 0x6a4ce2, a
 export const HEX = { raw: '#257de0', staging: '#00a383', warehouse: '#6a4ce2', analytics: '#f47230', late: '#d93a3b', ink: '#111a22', tape: '#ffc517' };
 export const legend = (items) => h('div', { class: 'legend' }, items.map(([label, color]) => h('span', {}, h('i', { style: `background:${color}` }), label)));
 export const facts = (items) => h('div', { class: 'facts' }, items.map(([k, v]) => h('div', {}, h('b', { text: v }), k)));
+
+// Our own smooth scroll. The browser's can stall while a 3D scene is busy and then finish late, in the wrong place.
+// This one follows the clock, aims at the target on every frame, and stops as soon as the visitor scrolls.
+export function jump(el) {
+  let mine = true; const from = scrollY, t0 = performance.now(), gap = (document.querySelector('header')?.offsetHeight || 80) + 14, time = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 450;
+  const stop = () => { mine = false; }, ev = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  ev.forEach((e) => addEventListener(e, stop, { once: true, passive: true }));
+  const step = () => {
+    const k = Math.min(1, (performance.now() - t0) / time), to = el.getBoundingClientRect().top + scrollY - gap;
+    if (mine) scrollTo({ top: from + (to - from) * (1 - (1 - k) ** 3), behavior: 'instant' });
+    if (mine && k < 1) requestAnimationFrame(step); else ev.forEach((e) => removeEventListener(e, stop));
+  };
+  requestAnimationFrame(step);
+}

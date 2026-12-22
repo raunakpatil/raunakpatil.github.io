@@ -1,4 +1,5 @@
 // Key cabinet: hand out exactly the right keys, then see one rule hide 110,000 rows.
+import { breakIn } from '../games/breakin.js';
 import { h, P, block, btn, sql, fmt, facts, legend } from '../lib/ui.js';
 import { game, line, shake } from '../lib/game.js';
 
@@ -25,7 +26,8 @@ export async function build(root, ctx) {
       body.append(h('div', { class: 'stack' }, cards), h('div', { class: 'row', style: 'margin-top:14px' }, go), res);
     } })));
   root.append(block('One table, 3,095 sellers', 'All sellers use the same app and the same table. Every square is about 470 sales. Watch what the app can see.', rows(security)));
-  root.append(block('The rule itself', 'It sits on the table, not in the app, so every query from anywhere has to pass it.', h('div', { class: 'panel two' }, sql("ALTER TABLE portal.seller_sales\n  ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY seller_sees_own_rows\n  ON portal.seller_sales\n  FOR SELECT TO seller_portal\n  USING (seller_id =\n         current_setting('app.seller_id', true));"), h('div', { class: 'stack' }, P('Read it as: “when the sellers’ app looks at this table, show a row only if it belongs to the seller who is logged in”. It’s called [[row-level security]].'), P('The last word, `true`, means “if nobody is logged in, treat it as [[null|unknown]]”. Nothing equals unknown, so nothing is shown.'), P('An analyst gets a different kind of protection: a [[view]] that contains only monthly totals, with no key to the tables behind it.')))));
+  root.append(h('section', { class: 'block' }, breakIn(security)));
+  root.append(block('The rule itself', 'The lock is on the table itself, not in the app. So every question, from anywhere, has to pass it.', h('div', { class: 'panel two' }, sql("ALTER TABLE portal.seller_sales\n  ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY seller_sees_own_rows\n  ON portal.seller_sales\n  FOR SELECT TO seller_portal\n  USING (seller_id =\n         current_setting('app.seller_id', true));"), h('div', { class: 'stack' }, P('Read it as: “when the sellers’ app looks at this table, show a row only if it belongs to the seller who is logged in”. It’s called [[row-level security]].'), P('The last word, `true`, means “if nobody is logged in, treat it as [[null|unknown]]”. Nothing equals unknown, so nothing is shown.'), P('An analyst gets a different kind of protection: a [[view]] that contains only monthly totals, with no key to the tables behind it.')))));
 }
 
 function rows({ seller_rows, total_rows }) {

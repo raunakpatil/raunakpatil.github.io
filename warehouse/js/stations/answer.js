@@ -4,8 +4,9 @@ import { game, line, shake } from '../lib/game.js';
 import { progress } from '../lib/progress.js';
 import { engine, friendly } from '../lib/engine.js';
 import { playground } from './sql.js';
+import { GAMES } from '../lib/games.js';
+import { QA } from '../content.js';
 
-const GAMES = ['start', 'sql', 'load', 'load-race', 'check', 'clean', 'model', 'model-2', 'ask', 'speed', 'dbt', 'daily', 'lock', 'answer', 'answer-2'];
 const REPO = 'https://github.com/raunakpatil/olist-ecommerce-data-warehouse';
 
 export async function build(root, ctx) {
@@ -68,6 +69,7 @@ function exam(ctx) {
 // ---- delivery slip: drawn on a canvas so it can be saved as a picture ----
 function slip() {
   const W = 1200, H = 675, c = h('canvas', { width: W, height: H, role: 'img', style: 'width:100%;height:auto;display:block;border-radius:var(--r)' }), g = c.getContext('2d'), todo = h('div', { class: 'stack' });
+  const asked = Object.values(QA).flat().length;
   const draw = async () => {
     await Promise.all(['700 90px "Barlow Condensed"', '400 26px "Barlow"', '600 26px "Barlow"', '400 24px "Overpass Mono"'].map((f) => document.fonts.load(f))).catch(() => {});
     const p = progress.get(), won = GAMES.reduce((a, k) => a + (p.stamps[k] || 0), 0), max = GAMES.length * 3, q = Object.values(p.qa), right = q.reduce((a, b) => a + b, 0), played = GAMES.filter((k) => p.stamps[k]).length, all = played === GAMES.length;
@@ -75,10 +77,10 @@ function slip() {
     const t = (s, x, y, f, col = '#111a22', a = 'left') => { g.font = f; g.fillStyle = col; g.textAlign = a; g.fillText(s, x, y); };
     t('Olist Warehouse Explorer', 110, 122, '600 28px Barlow'); t('order 4190', W - 110, 122, '400 26px "Overpass Mono"', '#47535d', 'right'); g.fillStyle = '#111a22'; g.fillRect(70, 148, W - 140, 5);
     t(all ? 'Delivered' : 'In transit', 106, 262, '700 116px "Barlow Condensed"'); t(all ? 'Learned to turn messy files into an answer you can trust.' : `${played} of ${GAMES.length} games played so far.`, 110, 312, '400 30px Barlow', '#47535d');
-    [[`${won} of ${max}`, 'stamps'], [`${right} of 30`, 'questions right'], [`${played} of ${GAMES.length}`, 'games']].forEach(([a, b], i) => { const x = 110 + i * 330; t(a, x, 432, '700 66px "Barlow Condensed"'); t(b, x, 470, '400 26px Barlow', '#47535d'); });
-    GAMES.forEach((k, i) => { const n = p.stamps[k] || 0, x = 110 + i * 65.5, y = 512; g.fillStyle = n === 3 ? '#ffc517' : n ? '#ffe9a6' : '#fff'; g.fillRect(x, y, 48, 48); g.lineWidth = 3; g.setLineDash(n ? [] : [6, 5]); g.strokeRect(x, y, 48, 48); g.setLineDash([]); if (n) t(n, x + 24, y + 36, '700 34px "Barlow Condensed"', '#111a22', 'center'); });
+    [[`${won} of ${max}`, 'stamps'], [`${right} of ${asked}`, 'questions right'], [`${played} of ${GAMES.length}`, 'games']].forEach(([a, b], i) => { const x = 110 + i * 330; t(a, x, 432, '700 66px "Barlow Condensed"'); t(b, x, 470, '400 26px Barlow', '#47535d'); });
+    GAMES.forEach((k, i) => { const n = p.stamps[k] || 0, x = 110 + i * 41.2, y = 520; g.fillStyle = n === 3 ? '#ffc517' : n ? '#ffe9a6' : '#fff'; g.fillRect(x, y, 32, 32); g.lineWidth = 3; g.setLineDash(n ? [] : [6, 5]); g.strokeRect(x, y, 32, 32); g.setLineDash([]); if (n) t(n, x + 16, y + 25, '700 26px "Barlow Condensed"', '#111a22', 'center'); });
     t('loaded, checked, cleaned, shelved, asked, sped up, rebuilt, run nightly, locked', 110, 596, '400 19px "Overpass Mono"', '#47535d');
-    c.setAttribute('aria-label', `${all ? 'Delivered' : 'In transit'}. ${won} of ${max} stamps, ${right} of 30 questions right, ${played} of ${GAMES.length} games played.`);
+    c.setAttribute('aria-label', `${all ? 'Delivered' : 'In transit'}. ${won} of ${max} stamps, ${right} of ${asked} questions right, ${played} of ${GAMES.length} games played.`);
     const left = GAMES.filter((k) => !p.stamps[k]), st = [...new Set(left.map((k) => k.split('-')[0]))].filter((s) => s !== 'answer'); save.hidden = !played;
     todo.replaceChildren(h('h3', { text: st.length ? 'Still waiting for you' : 'What you can do now' }), st.length ? h('div', { class: 'row' }, st.map((s) => h('a', { class: 'btn slim', href: `#${s}`, text: { start: 'Problem', sql: 'SQL', load: 'Load', check: 'Check', clean: 'Clean', model: 'Model', ask: 'Ask', speed: 'Speed up', dbt: 'Rebuild', daily: 'Run nightly', lock: 'Lock up' }[s] }))) : h('ul', { style: 'margin:0;padding-left:20px' }, ['Read a query, and write a simple one', 'Say what’s wrong with a data file, and how to prove it', 'Tell a fact from a dimension, and spot a double count', 'Explain what an index, a transaction and a watermark are for', 'Take a question from raw files to an answer someone can act on'].map((x) => h('li', { text: x }))));
   };

@@ -1,4 +1,5 @@
 // Blueprints: build tables in an order that works, then watch dbt do all of them.
+import { damage } from '../games/damage.js';
 import { h, P, block, btn, sql, shuffle, svg, svgText, legend, HEX, fmt } from '../lib/ui.js';
 import { game, line, shake } from '../lib/game.js';
 
@@ -17,6 +18,7 @@ export async function build(root, ctx) {
       body.append(h('div', { class: 'hud' }, h('span', {}, n, 'built'), h('span', {}, sl, 'false starts')), h('div', { class: 'stay' }, msg.el), h('div', { class: 'bricks' }, bricks)); msg.set('Look for one that needs only raw files.');
     } })));
   root.append(block('How dbt knows', 'You write a normal query. Instead of a table’s name you write `ref()`. That’s the whole trick.', h('div', { class: 'panel two' }, sql("-- fact_orders.sql\nSELECT o.order_id,\n       c.customer_key,\n       i.total\nFROM {{ ref('stg_orders') }} o\nJOIN {{ ref('dim_customer') }} c USING (customer_id)\nJOIN {{ ref('stg_order_items') }} i USING (order_id)"), h('div', { class: 'stack' }, P('Three `ref()`s, so three arrows into `fact_orders`. From every arrow together, [[dbt]] draws the map below.'), P('**Tests live next to the query.** “`order_id` is never empty and never repeats” is two words in a small file, and it’s checked on every build.'), P('**Anyone can rebuild it.** One command, same result, on any computer.')))));
+  root.append(h('section', { class: 'block' }, damage()));
   root.append(block('The real map', 'Every arrow in this project. **Tap a box** to light up everything it depends on and everything that depends on it.', map(dbt)));
 }
 const KIND = (n) => (n.type === 'source' ? 'raw' : n.type === 'seed' ? 'seed' : n.folder === 'staging' || n.folder === 'intermediate' ? 'clean' : /^agg_/.test(n.name) ? 'reports' : 'shelves');

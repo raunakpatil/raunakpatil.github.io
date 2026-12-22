@@ -1,4 +1,5 @@
 // Express lane: search a wall of boxes by hand, then follow three signs.
+import { highLow } from '../games/highlow.js';
 import { h, P, block, btn, sql, shuffle, fmt } from '../lib/ui.js';
 import { game, line, shake } from '../lib/game.js';
 const WHO = 9460, WALL = 24;
@@ -7,11 +8,12 @@ export async function build(root, ctx) {
   const [site, play] = await Promise.all([ctx.site(), ctx.play()]);
   root.append(h('section', { class: 'block' }, game({ id: 'speed', title: `Find customer ${WHO}`, how: `Somewhere in these ${WALL} boxes are the parcels of customer **${WHO}**. Tap a box to look inside. Press the button when you’re sure you have **all of them**.`,
     start({ body, finish }) { byHand(body, (o, miss) => bySign(body, finish, o, miss)); } })));
+  root.append(h('section', { class: 'block' }, highLow()));
   const box = h('div', { class: 'stage', style: 'height:540px' }, h('div', { class: 'hint', text: 'Drag to turn' })), panel = h('div', { class: 'panel stack' });
-  root.append(block('The same race on the real table', 'Every little block is one [[page]] of the orders table: 8 KB, about 47 orders.', h('div', { class: 'two wide' }, box, panel)));
+  root.append(block('The same race on the real table', 'Every little block is one [[page]] of the orders table, with about 47 orders on it. **Run the query both ways** and count the blocks it touches.', h('div', { class: 'two wide' }, box, panel)));
   (await import('../scenes/pages.js')).pages(box, panel, site, play.heavy_customer);
   const v = (e, k) => Number(site.perf.find((p) => p.experiment.startsWith(e) && p.variant.startsWith(k)).median_ms), CARD = (t, x, a, b, why) => h('div', {}, h('h3', { text: t }), h('span', { class: 'x', text: x }), h('p', { class: 'small', text: `${a} → ${b}` }), P(why, 'small muted'));
-  root.append(block('Four more ways to be fast', 'All measured in this project, before and after.', h('div', { class: 'ba' },
+  root.append(block('Four more ways to be fast', 'All measured in this project, before and after. “ms” means thousandths of a second.', h('div', { class: 'ba' },
     CARD('Save the answer', `${fmt.int(v('03 seller scorecard d', 'A') / v('03 seller scorecard d', 'B'))}× faster`, `${v('03 seller scorecard d', 'A').toFixed(0)} ms`, `${v('03 seller scorecard d', 'B').toFixed(2)} ms`, 'The seller report was worked out again for every visitor. Now it’s stored, and refreshed after each load.'),
     CARD('Split by month', `${(v('04', 'A') / v('04', 'B')).toFixed(0)}× faster`, `${v('04', 'A').toFixed(1)} ms`, `${v('04', 'B').toFixed(1)} ms`, 'One drawer per month. Asking about March opens only the March drawer.'),
     CARD('Look back, don’t start over', `${(v('02', 'B') / v('02', 'C')).toFixed(1)}× faster`, `${v('02', 'B').toFixed(0)} ms`, `${v('02', 'C').toFixed(0)} ms`, '“How long since the previous order?” One pass that remembers the last row, instead of a new search per order.'),

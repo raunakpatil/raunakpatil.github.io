@@ -1,4 +1,5 @@
 // Shelves: sort facts from dimensions, catch the double count, and walk the star schema.
+import { mixer } from '../games/mixer.js';
 import { h, P, block, btn, table, sql, shuffle, fmt } from '../lib/ui.js';
 import { game, line, shake } from '../lib/game.js';
 
@@ -28,10 +29,11 @@ export async function build(root, ctx) {
     } })));
 
   const box = h('div', { class: 'stage', style: 'height:560px' }, h('div', { class: 'hint', text: 'Drag to turn, tap a shelf' })), panel = h('div', { class: 'panel stack' });
-  root.append(block('The shelves', 'Facts in the middle, descriptions around them. From above it looks a bit like a star, which is where the name [[star schema]] comes from.', h('div', { class: 'two wide' }, box, panel)));
+  root.append(block('The shelves', 'Dark shelves hold numbers, light shelves hold words. Lines show which ones belong together. It looks a bit like a star, so people call it a [[star schema]].', h('div', { class: 'two wide' }, box, panel)));
   (await import('../scenes/star.js')).star(box, panel, site.warehouse, play.story);
+  root.append(block('Mix your own question', 'Now see why two kinds of shelf are so handy. **Pick a number, then pick a word**, and you have a question with an answer.', mixer(play.mixer)));
   root.append(h('section', { class: 'block' }, doubled(play.fanout)));
-  root.append(block('How the project avoids it', 'Each table is squeezed to one row per order **before** they meet.', h('div', { class: 'panel two' }, sql('WITH items AS (\n  SELECT order_id, sum(price + freight_value) AS total\n  FROM order_items GROUP BY order_id     -- one row per order\n), paid AS (\n  SELECT order_id, sum(payment_value) AS total\n  FROM payments GROUP BY order_id        -- one row per order\n)\nSELECT * FROM items JOIN paid USING (order_id)'), h('div', { class: 'stack' }, P('What one row stands for is called the [[grain]] of a table. **Say it out loud before you join**: “one row is one item”, “one row is one payment”.'), P('If both sides can have several rows for the same order, they’ll multiply. Add up first, then join.'), P('Done carelessly on the whole shop, this one mistake invents **R$ 723,000** of sales.')))));
+  root.append(block('How the project avoids it', 'Add things up **first**, so each order has just one row on each side. Then join.', h('div', { class: 'panel two' }, sql('WITH items AS (\n  SELECT order_id, sum(price + freight_value) AS total\n  FROM order_items GROUP BY order_id     -- one row per order\n), paid AS (\n  SELECT order_id, sum(payment_value) AS total\n  FROM payments GROUP BY order_id        -- one row per order\n)\nSELECT * FROM items JOIN paid USING (order_id)'), h('div', { class: 'stack' }, P('What one row stands for is called the [[grain]] of a table. **Say it out loud before you join**: “one row is one item”, “one row is one payment”.'), P('If both sides can have several rows for the same order, they’ll multiply. Add up first, then join.'), P('Done carelessly on the whole shop, this one mistake invents **R$ 723,000** of sales.')))));
 }
 
 function doubled(f) {

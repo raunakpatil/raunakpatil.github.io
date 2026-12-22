@@ -1,4 +1,5 @@
 // Training room: what a table is, what a query does to it, seven missions, SQL at work, and a playground.
+import { beDatabase } from '../games/bedb.js';
 import { h, P, H2, block, btn, table, sql, rich, shuffle, fmt, sleep, calm } from '../lib/ui.js';
 import { game, line, shake } from '../lib/game.js';
 import { engine, friendly } from '../lib/engine.js';
@@ -6,10 +7,11 @@ import { engine, friendly } from '../lib/engine.js';
 export async function build(root, ctx) {
   const lab = await ctx.lab();
   root.append(block('First, what’s a table?', 'A [[table]] is a list with rules. Tap a word to see it in five real orders.', anatomy(lab)));
-  root.append(block('What a query does, one step at a time', 'Ten real orders, picked to mirror the whole file, and one question: do late orders get fewer stars in São Paulo? Press next and watch the database work.', machine(lab)));
+  root.append(block('What a query does, one step at a time', 'One question: **do late orders in São Paulo get fewer stars?** Here are ten real orders, chosen to behave like the whole file. Press Next and watch the database work it out.', machine(lab)));
   root.append(h('section', { class: 'block' }, missions(ctx)));
-  root.append(block('Where people use this at work', 'Whoever has the question, the answer usually comes from a query. Pick someone. Their query runs for real, on 1,500 orders in your browser.', atWork(ctx)));
-  root.append(block('Your turn: ask anything', 'This is a real database, running on your device. You can’t break it.', playground(ctx, lab)));
+  root.append(h('section', { class: 'block' }, beDatabase(lab)));
+  root.append(block('Where people use this at work', 'Many different jobs use SQL every day. **Pick a person** to see their question, and their query running on 1,500 real orders.', atWork(ctx)));
+  root.append(block('Your turn: ask anything', 'This is a real database, running on your own device. Change anything you like. **You can’t break it.**', playground(ctx, lab)));
 }
 
 function anatomy(lab) {

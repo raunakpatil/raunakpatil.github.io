@@ -21,7 +21,7 @@ export function game({ id, title, how, start }) {
     finish(stamps, headline, lesson, ...extra) {
       progress.stamp(id, stamps);
       const r = h('div', { class: 'result', role: 'status', tabindex: -1 }, h('h3', { text: headline }),
-        h('div', { class: 'stamps', role: 'img', 'aria-label': `${stamps} of 3 stamps` }, [1, 2, 3].map((i) => stampIcon(i <= stamps))),
+        h('div', { class: 'stamps', role: 'img', 'aria-label': `${stamps} of 3 stamps` }, [1, 2, 3].map((i) => { const s = stampIcon(i <= stamps); if (i <= stamps) { s.classList.add('thump'); s.style.animationDelay = `${i * 0.22}s`; } return s; })),
         P(lesson, 'learned'), extra, btn('Play again', () => run(), 'slim'));
       body.append(r);
       r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
