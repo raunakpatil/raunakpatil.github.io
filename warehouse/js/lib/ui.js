@@ -1,11 +1,12 @@
-// Small DOM helpers shared by every section. Text is always set with textContent.
+// DOM helpers shared by every station. Visitor or data text is always set as text, never as HTML.
+import { GLOSSARY } from './glossary.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
+  for (const [k, v] of Object.entries(attrs || {})) {
     if (v == null || v === false) continue;
     if (k === 'class') el.className = v;
     else if (k === 'text') el.textContent = v;
@@ -13,58 +14,70 @@ export function h(tag, attrs = {}, ...children) {
     else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
     else el.setAttribute(k, v === true ? '' : v);
   }
-  for (const c of children.flat()) if (c != null) el.append(c instanceof Node ? c : document.createTextNode(c));
+  for (const c of children.flat(3)) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(c));
   return el;
 }
+
+// "**bold**, `code` and [[term]] or [[term|shown words]]" -> nodes. Terms open a plain-language definition.
+export function rich(text) {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[\[[^\]]+\]\])/g).filter(Boolean).map((p) => {
+    if (p.startsWith('**')) return h('b', { text: p.slice(2, -2) });
+    if (p.startsWith('`')) return h('code', { text: p.slice(1, -1) });
+    if (p.startsWith('[[')) {
+      const [key, shown] = p.slice(2, -2).split('|');
+      if (!GLOSSARY[key.toLowerCase()]) throw new Error(`no glossary entry: ${key}`);
+      return h('button', { type: 'button', class: 'term', 'data-term': key.toLowerCase(), 'aria-label': `${shown || key}: what does it mean?`, text: shown || key });
+    }
+    return document.createTextNode(p);
+  });
+}
+export const P = (text, cls) => h('p', { class: cls }, rich(text));
+export const H2 = (text) => h('h2', { text });
+export const block = (title, lead, ...kids) => h('section', { class: 'block' }, title && H2(title), lead && P(lead), ...kids);
+export const btn = (text, onclick, cls = '') => h('button', { type: 'button', class: `btn ${cls}`, text, onclick });
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export const fmt = {
   int: (v) => Math.round(v).toLocaleString('en-US'),
   pct: (v, d = 1) => `${Number(v).toFixed(d)}%`,
+  money: (v) => `R$ ${Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
   brl: (v) => (Math.abs(v) >= 1e6 ? `R$ ${(v / 1e6).toFixed(2)}M` : Math.abs(v) >= 1e3 ? `R$ ${Math.round(v / 1e3)}K` : `R$ ${Math.round(v)}`),
   compact: (v) => (v >= 1e6 ? `${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1)}K` : `${v}`),
-  date: (s) => new Date(s + (s.length === 10 ? 'T00:00:00' : '')).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+  date: (s) => new Date(`${s.slice(0, 10)}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+  span: (s) => (s < 90 ? `${Math.round(s)} seconds` : s < 5400 ? `${Math.round(s / 60)} minutes` : s < 172800 ? `${Math.round(s / 3600)} hours` : `${Math.round(s / 86400)} days`),
 };
 
-// ---- tooltip ----
-const tip = () => document.getElementById('tip');
+export function table(cols, rows, { color, hot = () => false, cap } = {}) {
+  const num = cols.map((_, i) => rows.length > 0 && rows.every((r) => r[i] == null || typeof r[i] === 'number'));
+  return h('div', { class: 'scroller', tabindex: 0, role: 'region', 'aria-label': cap || 'Data table' }, h('table', { class: 'data', style: color ? `--c:${color}` : null },
+    h('thead', {}, h('tr', {}, cols.map((c, i) => h('th', { class: num[i] ? 'num' : null, text: c })))),
+    h('tbody', {}, rows.map((r, ri) => h('tr', { class: hot(r, ri) ? 'hot' : null }, r.map((v, i) => h('td', { class: num[i] ? 'num' : null, text: v == null ? 'NULL' : String(v) })))))));
+}
+
+// ---- chart / 3D tooltip ----
 export function showTip(x, y, lines) {
-  const t = tip();
+  const t = $('#tip');
   t.replaceChildren(...lines.map((l, i) => h(i === 0 ? 'strong' : 'span', { text: l })));
   t.hidden = false;
   const r = t.getBoundingClientRect();
-  let left = x + 14, top = y + 14;
-  if (left + r.width > innerWidth - 8) left = x - r.width - 14;
-  if (top + r.height > innerHeight - 8) top = y - r.height - 14;
-  t.style.left = `${left}px`;
-  t.style.top = `${top}px`;
+  t.style.left = `${Math.max(8, x + 14 + r.width > innerWidth - 8 ? x - r.width - 14 : x + 14)}px`;
+  t.style.top = `${Math.max(8, y + 14 + r.height > innerHeight - 8 ? y - r.height - 14 : y + 14)}px`;
 }
-export const hideTip = () => { tip().hidden = true; };
+export const hideTip = () => { $('#tip').hidden = true; };
 
-// ---- tabs inside a panel: buttons with data-tab="<panel id>" ----
-export function wireTabs(root) {
-  const buttons = $$('[role="tab"]', root);
-  buttons.forEach((b) => b.addEventListener('click', () => {
-    buttons.forEach((o) => {
-      o.setAttribute('aria-selected', String(o === b));
-      document.getElementById(o.dataset.tab).hidden = o !== b;
-    });
-  }));
-}
-
-// ---- very small SQL highlighter (keywords, functions, strings, comments) ----
-const KW = /\b(SELECT|FROM|WHERE|JOIN|LEFT|ON|GROUP|BY|ORDER|HAVING|AND|OR|NOT|IN|IS|NULL|AS|WITH|CASE|WHEN|THEN|ELSE|END|DISTINCT|COUNT|SUM|AVG|MIN|MAX|EXISTS|BETWEEN|LIMIT|OVER|PARTITION|INSERT|INTO|VALUES|UPDATE|SET|ON CONFLICT|DO|RETURNING|CREATE|TABLE|VIEW|INDEX|INCLUDE|USING|FILTER|UNION|ALL|DESC|ASC|INTERVAL|TRUE|FALSE)\b/gi;
-export function highlightSQL(sql) {
+// ---- small SQL highlighter ----
+const KW = /\b(SELECT|FROM|WHERE|JOIN|LEFT|ON|GROUP BY|ORDER BY|HAVING|AND|OR|NOT|IN|IS|NULL|AS|WITH|CASE|WHEN|THEN|ELSE|END|DISTINCT|EXISTS|BETWEEN|LIMIT|OVER|PARTITION BY|INSERT|INTO|VALUES|UPDATE|SET|CONFLICT|DO|CREATE|TABLE|INDEX|INCLUDE|USING|FILTER|DESC|ASC|INTERVAL|TRUE|FALSE|COPY|BEGIN|COMMIT|TRUNCATE|GRANT|POLICY|FOR|TO|SCHEMA|WITHIN|HEADER|FORMAT|CSV|REFERENCES|PRIMARY KEY)\b/gi;
+export function sql(text) {
   const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  return sql.split(/('(?:[^']|'')*'|--[^\n]*)/g).map((part) => {
-    if (part.startsWith("'")) return `<span class="str">${esc(part)}</span>`;
-    if (part.startsWith('--')) return `<span class="cm">${esc(part)}</span>`;
-    return esc(part)
-      .replace(KW, (m) => `<span class="kw">${m}</span>`)
-      .replace(/\b([a-z_]+)(?=\()/g, '<span class="fn">$1</span>');
-  }).join('');
+  const pre = h('pre', { class: 'sql' });
+  pre.innerHTML = text.split(/('(?:[^']|'')*'|--[^\n]*)/g).map((p) => (p.startsWith("'") ? `<span class="str">${esc(p)}</span>`
+    : p.startsWith('--') ? `<span class="cm">${esc(p)}</span>`
+    : esc(p).replace(KW, '<span class="kw">$&</span>').replace(/\b(count|sum|avg|round|min|max|lower|unaccent|regexp_replace|mode|percentile_cont|row_number|current_setting|ref|btrim)(?=\s*\()/gi, '<span class="fn">$1</span>'))).join('');
+  return pre;
 }
 
-// ---- tiny SVG helpers ----
 const NS = 'http://www.w3.org/2000/svg';
 export function svg(tag, attrs = {}, parent) {
   const el = document.createElementNS(NS, tag);
@@ -73,14 +86,11 @@ export function svg(tag, attrs = {}, parent) {
   return el;
 }
 export function svgText(parent, x, y, text, attrs = {}) {
-  const t = svg('text', { x, y, ...attrs }, parent);
+  const t = svg('text', { x, y, 'font-size': 14, fill: '#47535d', ...attrs }, parent);
   t.textContent = text;
   return t;
 }
-
-// Colors used by the 3D scenes (match the CSS variables)
-export const COLORS = {
-  raw: 0x257de0, audit: 0xf2a600, staging: 0x00b894, warehouse: 0x6a4ce2, analytics: 0xf47230, dbt: 0xee7fac,
-  good: 0x0aac23, warn: 0xfbb315, info: 0x8f98a3, crit: 0xdc3c3d, ink: 0x191919, paper: 0xf4f2ec,
-};
-export const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+export const COLORS = { raw: 0x257de0, staging: 0x00a383, warehouse: 0x6a4ce2, analytics: 0xf47230, ink: 0x111a22, tape: 0xffc517, good: 0x0aac23, warn: 0xfbb315, info: 0x8f98a3, crit: 0xdc3c3d, floor: 0xcfd6d9, label: 0xffffff };
+export const HEX = { raw: '#257de0', staging: '#00a383', warehouse: '#6a4ce2', analytics: '#f47230', late: '#d93a3b', ink: '#111a22', tape: '#ffc517' };
+export const legend = (items) => h('div', { class: 'legend' }, items.map(([label, color]) => h('span', {}, h('i', { style: `background:${color}` }), label)));
+export const facts = (items) => h('div', { class: 'facts' }, items.map(([k, v]) => h('div', {}, h('b', { text: v }), k)));

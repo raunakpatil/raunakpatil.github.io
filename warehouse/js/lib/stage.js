@@ -7,6 +7,12 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 
 export { THREE };
 
+// Phones allow only about eight 3D canvases at once, so stations that scroll out of memory give theirs back.
+const live = new Set();
+export function release(root) {
+  for (const s of [...live]) if (root.contains(s.container)) { s.stop(); live.delete(s); }
+}
+
 export function createStage(container, opts = {}) {
   const {
     fov = 38, camera: camPos = [0, 8, 14], target = [0, 0, 0], orbit = true,
@@ -28,7 +34,7 @@ export function createStage(container, opts = {}) {
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 2000);
   camera.position.set(...camPos);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xe9e4d8, 1.9));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xc9d2d6, 1.9));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.position.set(6, 12, 8);
   if (shadows) {
@@ -58,6 +64,8 @@ export function createStage(container, opts = {}) {
       const len = dir.length();
       if (len > 2 && len < 400) camera.position.copy(controls.target).add(dir);
     }, { passive: false });
+    // Phones: an up/down swipe still scrolls the page, a sideways swipe turns the scene
+    renderer.domElement.style.touchAction = 'pan-y';
     controls.update();
   } else {
     camera.lookAt(...target);
@@ -88,15 +96,16 @@ export function createStage(container, opts = {}) {
       lastFactor = factor;
     }
   }
-  new ResizeObserver(resize).observe(container);
+  const sizer = new ResizeObserver(resize); sizer.observe(container);
   resize();
 
   // ---- loop: only while visible ----
   const tickers = [];
-  let visible = false, raf = 0, last = performance.now();
+  let visible = false, dead = false, raf = 0, last = performance.now();
   const clock = { t: 0 };
   function frame(now) {
     raf = 0;
+    if (dead) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     clock.t += dt;
@@ -106,10 +115,12 @@ export function createStage(container, opts = {}) {
     labels.render(scene, camera);
     if (visible) raf = requestAnimationFrame(frame);
   }
-  new IntersectionObserver(([entry]) => {
+  const watcher = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
-  }, { rootMargin: '120px' }).observe(container);
+  }, { rootMargin: '120px' });
+  watcher.observe(container);
+  live.add({ container, stop() { dead = true; visible = false; cancelAnimationFrame(raf); sizer.disconnect(); watcher.disconnect(); renderer.dispose(); renderer.forceContextLoss(); } });
 
   // ---- picking ----
   const raycaster = new THREE.Raycaster();
@@ -143,7 +154,7 @@ export function createStage(container, opts = {}) {
     });
   }
 
-  function label(text, { className = 'label3d', html = false } = {}) {
+  function label(text, { className = 'label3d', html = false, x = 0.5 } = {}) {
     const div = document.createElement('div');
     div.className = className;
     if (html) div.innerHTML = text; else div.textContent = text;

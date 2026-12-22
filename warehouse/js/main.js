@@ -1,55 +1,99 @@
-// Entry point: load the exported data, then start each section only when it
-// scrolls near the screen (so 3D scenes don't all start at once).
-import { $, $$ } from './lib/ui.js';
-import { renderQuizzes } from './quizzes.js';
+// The building: one station on screen at a time, a tracking line on top, progress kept in this browser.
+import { STATIONS, QA } from './content.js';
+import { $, h, rich, P, H2 } from './lib/ui.js';
+import { wireGlossary } from './lib/glossary.js';
+import { progress } from './lib/progress.js';
 
-const SECTIONS = {
-  load:      () => import('./sections/hero.js'),
-  map:       () => import('./sections/pipeline.js'),
-  quality:   () => import('./sections/quality.js'),
-  clean:     () => import('./sections/clean.js'),
-  model:     () => import('./sections/star.js'),
-  analyse:   () => import('./sections/analysis.js'),
-  speed:     () => import('./sections/performance.js'),
-  dbt:       () => import('./sections/dbt.js'),
-  pipelines: () => import('./sections/pipelines.js'),
-  secure:    () => import('./sections/security.js'),
-  build:     () => import('./sections/guide.js'),
-};
+const IDS = STATIONS.map((s) => s.id);
+const OLD = { top: 'start', map: 'start', quality: 'check', analyse: 'ask', pipelines: 'daily', secure: 'lock', build: 'answer' };   // links to the first version
+const app = $('#app');
+const once = (url) => { let p; return () => (p ||= fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); })); };
+export const ctx = { play: once('data/play.json'), site: once('data/site.json'), geo: once('data/geo.json'), lab: once('data/lab.json'), stations: STATIONS, qa: QA };
 
-async function boot() {
-  const data = await fetch('data/site.json').then((r) => r.json());
-  $('#gen').textContent = data.generated_at;
-  renderQuizzes();
+const parcel = () => { const s = h('span', {}); s.innerHTML = '<svg width="26" height="21" viewBox="0 0 26 21" aria-hidden="true"><rect x="1" y="1" width="24" height="19" rx="1.5" fill="#d9b98a" stroke="#fff" stroke-width="1.6"/><rect x="10" y="1.5" width="6" height="18" fill="#ffc517"/></svg>'; return s.firstChild; };
 
-  const started = new Set();
-  const start = async (id) => {
-    if (started.has(id)) return;
-    started.add(id);
-    try {
-      const mod = await SECTIONS[id]();
-      await mod.init(document.getElementById(id), data);
-    } catch (err) {
-      console.error(`section ${id} failed`, err);
-    }
-  };
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) start(e.target.id); });
-  }, { rootMargin: '600px 0px' });
-  Object.keys(SECTIONS).forEach((id) => io.observe(document.getElementById(id)));
-
-  // highlight the current chapter in the top bar
-  const links = $$('#steps a');
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
-      const active = links.find((a) => a.classList.contains('active'));
-      active && active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  Object.keys(SECTIONS).forEach((id) => spy.observe(document.getElementById(id)));
+function label(s, i) {
+  const [wl, w, rl, r, text] = s.skip;
+  return h('header', {},
+    h('div', { class: 'ship', style: s.color ? `--c:${s.color}` : null },
+      h('div', { class: 'no' }, h('b', { text: i + 1 }), h('span', { text: s.place })),
+      h('div', { class: 'say' }, h('h1', { style: 'font-size:clamp(34px,5vw,54px)', text: s.title }), P(s.lede)),
+      h('div', { class: 'skip' }, h('h3', { text: 'Why bother?' }),
+        h('div', { class: 'nums' }, h('div', { class: 'wrong' }, h('small', { text: wl }), w), h('div', { class: 'right' }, h('small', { text: rl }), r)), P(text))),
+    h('div', { class: 'order' }, h('div', { class: 'tag' }, parcel(), 'Our order, here'), h('div', { class: 'is' }, rich(s.order))));
 }
 
-boot();
+function qaCard(sid, item, n) {
+  const why = h('div', { class: 'why', role: 'status' });
+  const opts = item.o.map((text, i) => h('button', { type: 'button', class: 'opt', text, onclick: () => {
+    const right = i === item.a;
+    opts.forEach((b, j) => { b.disabled = true; if (j === item.a) b.classList.add('right'); });
+    if (!right) opts[i].classList.add('wrong');
+    why.replaceChildren(h('b', { text: right ? 'Yes. ' : 'Not quite. ' }), ...rich(item.why));
+    progress.answer(`${sid}-${n}`, right);
+  } }));
+  const fig = h('div', { class: 'pic' }); fig.innerHTML = item.pic;      // our own static drawing from content.js
+  return h('article', { class: 'qcard' }, fig, h('div', { class: 'in' }, h('h3', { text: item.q }), h('div', { class: 'opts' }, opts), why));
+}
+
+function ending(i) {
+  const s = STATIONS[i], n = STATIONS[i + 1];
+  return n && h('nav', { class: 'next', 'aria-label': 'Next station' }, h('p', { text: s.next || '' }),
+    h('div', { class: 'row' }, i > 0 && h('a', { class: 'btn', href: `#${STATIONS[i - 1].id}`, text: `Back to ${STATIONS[i - 1].name}` }), h('a', { class: 'btn go', href: `#${n.id}`, text: `Next: ${n.name}` })));
+}
+
+const built = {};
+async function build(id) {
+  const i = IDS.indexOf(id), s = STATIONS[i];
+  const body = h('div', {});
+  const root = h('article', { class: 'station', id: `s-${id}` }, s.place && label(s, i), body);
+  app.append(root);
+  try {
+    const mod = await import(`./stations/${id}.js`);
+    await mod.build(body, ctx);
+  } catch (err) {
+    console.error(`station ${id}`, err);
+    body.append(h('div', { class: 'panel', style: 'margin-top:20px' }, h('p', { text: 'This station didn’t load. Check your connection and reload the page.' })));
+  }
+  if (QA[id]) root.append(h('section', { class: 'block' }, H2('Quick questions'), P('Look at the picture, then pick an answer.'), h('div', { class: 'qa' }, QA[id].map((q, n) => qaCard(id, q, n)))));
+  root.append(ending(i) || '');
+  return root;
+}
+
+function drawRoute(now) {
+  const { seen, stamps } = progress.get();
+  $('#route').replaceChildren(...STATIONS.map((s, i) => {
+    const won = Object.keys(stamps).some((k) => k.split('-')[0] === s.id);
+    return h('li', { class: `${seen[s.id] ? 'seen' : ''} ${won ? 'won' : ''} ${s.id === now ? 'now' : ''}` },
+      h('a', { href: `#${s.id}`, 'aria-current': s.id === now ? 'page' : null, 'aria-label': `${i + 1}. ${s.name}${won ? ', played' : ''}` }, h('i', { text: won ? '✓' : '' }), h('span', { text: s.short })));
+  }));
+  const i = IDS.indexOf(now);
+  $('#here').textContent = `${i + 1} of ${IDS.length} · ${STATIONS[i].short}`;
+}
+
+let current = '';
+const trail = [];                    // stations kept in memory, newest last
+async function show() {
+  let id = location.hash.slice(1); id = OLD[id] || id;
+  if (!IDS.includes(id)) id = 'start';
+  if (id === current) return;
+  current = id;
+  progress.see(id);
+  drawRoute(id);
+  document.title = `${STATIONS[IDS.indexOf(id)].name} · Olist Warehouse Explorer`;
+  Object.values(built).forEach((p) => p.then((r) => { r.hidden = r.id !== `s-${current}`; }));
+  scrollTo(0, 0);
+  const root = await (built[id] ||= build(id));
+  root.hidden = id !== current;
+  if (trail.includes(id)) trail.splice(trail.indexOf(id), 1);
+  trail.push(id);
+  while (trail.length > 3) {
+    const old = trail.shift(), gone = await built[old];
+    delete built[old]; gone.remove();
+    (await import('./lib/stage.js')).release(gone);
+  }
+}
+progress.onChange(() => drawRoute(current));
+addEventListener('hashchange', show);
+wireGlossary();
+show();
