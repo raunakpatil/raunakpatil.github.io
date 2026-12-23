@@ -134,6 +134,7 @@ window.PORTFOLIO = {
       description: 'An AI assistant and image generator that runs entirely on your phone: Gemma 4 on the phone\'s own GPU through llama.cpp and Vulkan, ready in about 5 seconds, with on-device drawing, voice, encrypted memory, reminders and tools, and optional private web search. No account, no cloud, no tracking, and it works in flight mode.',
       link: 'https://github.com/raunakpatil/ronie-pocket-offline-mobile-ai',
       demo: 'https://github.com/raunakpatil/ronie-pocket-offline-mobile-ai/releases/latest', demoText: 'Download the APK ↗',
+      more: '/pocket', moreText: 'Learn how it\'s made ↗',
     },
     {
       title: 'Olist E-Commerce Data Warehouse', aka: ['Olist', 'data warehouse'], category: 'Data Engineering', year: 2026, image: 'img/projects/olist-warehouse.webp', imageMobile: 'img/projects/olist-warehouse-mobile.webp', tunnelImage: 'img/tunnel/olist-warehouse.webp', tunnelImageMobile: 'img/tunnel/olist-warehouse-mobile.webp',
