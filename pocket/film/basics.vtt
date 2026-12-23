@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.970
+A language model doesn't write a whole answer at once.
+
+00:00:04.170 --> 00:00:07.827
+First, your message is cut into small pieces, called tokens.
+
+00:00:08.027 --> 00:00:11.329
+Then the model gives every possible next token a score.
+
+00:00:11.529 --> 00:00:16.308
+After “a determined cat stared”, the word intently scores fifty-three percent.
+
+00:00:16.308 --> 00:00:18.082
+The word at scores forty-one.
+
+00:00:18.282 --> 00:00:20.874
+It picks one, adds it, and does it all again.
+
+00:00:20.874 --> 00:00:22.210
+One token at a time.
+
+00:00:22.410 --> 00:00:25.556
+Temperature decides how adventurous each pick is.
+
+00:00:25.556 --> 00:00:28.112
+Turn it too high, and the words fall apart.

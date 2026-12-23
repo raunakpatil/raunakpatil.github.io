@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.666
+Ronie's brain is four point six billion numbers.
+
+00:00:03.866 --> 00:00:07.378
+At sixteen bits each, that's nine point three gigabytes.
+
+00:00:07.378 --> 00:00:08.065
+Too big.
+
+00:00:08.265 --> 00:00:11.449
+So most numbers are stored in four to six bits instead.
+
+00:00:11.649 --> 00:00:14.247
+The file shrinks to three point one gigabytes.
+
+00:00:14.447 --> 00:00:15.870
+Then it has to run.
+
+00:00:15.870 --> 00:00:18.901
+The CPU is fast, but it heats up and slows down.
+
+00:00:19.101 --> 00:00:22.352
+The GPU stays steady, so that's where Ronie thinks.

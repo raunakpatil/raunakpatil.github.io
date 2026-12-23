@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.228
+A language model can only write text.
+
+00:00:03.228 --> 00:00:05.218
+So how does Ronie set a reminder?
+
+00:00:05.418 --> 00:00:06.752
+He writes a tool call:
+
+00:00:06.752 --> 00:00:09.601
+a name, and the details, in a strict format.
+
+00:00:09.801 --> 00:00:13.442
+The app reads it, and a gate in the code decides what happens.
+
+00:00:13.642 --> 00:00:15.455
+Safe actions just run.
+
+00:00:15.455 --> 00:00:17.599
+Reversible ones get an undo button.
+
+00:00:17.799 --> 00:00:19.819
+Anything permanent asks you first.
+
+00:00:20.019 --> 00:00:24.600
+Better instructions took tool calls from sixty to ninety-three percent right.

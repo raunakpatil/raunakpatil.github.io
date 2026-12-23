@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.811
+Ask Ronie to draw, and a different model takes over.
+
+00:00:04.011 --> 00:00:05.813
+It starts from random noise.
+
+00:00:06.013 --> 00:00:10.035
+Step by step, guided by your words, the noise becomes a picture.
+
+00:00:10.235 --> 00:00:12.444
+The first version took ninety seconds.
+
+00:00:12.644 --> 00:00:16.442
+A tiny decoder, and one step fewer, made it about forty-three.
+
+00:00:16.642 --> 00:00:20.133
+All on the phone's GPU, while the brain waits its turn.

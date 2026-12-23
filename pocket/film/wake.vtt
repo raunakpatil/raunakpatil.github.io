@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.730 --> 00:00:03.370
+When Ronie wakes up, three slow things happen.
+
+00:00:03.570 --> 00:00:05.189
+The brain file loads.
+
+00:00:05.189 --> 00:00:06.984
+His instructions are read.
+
+00:00:06.984 --> 00:00:09.230
+And the GPU builds its programs.
+
+00:00:09.430 --> 00:00:12.446
+At first, that took fifteen seconds, every time.
+
+00:00:12.646 --> 00:00:17.250
+Now his instructions are read once, on a computer, and shipped inside the app.
+
+00:00:17.450 --> 00:00:20.279
+The GPU's programs are saved in a cache.
+
+00:00:20.279 --> 00:00:22.581
+And the chat opens while it warms up.
+
+00:00:22.781 --> 00:00:25.362
+Fifteen seconds became four point six.
