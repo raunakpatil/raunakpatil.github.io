@@ -62,6 +62,7 @@ function ending(i) {
 
 const built = {};
 async function build(id) {
+  if (id === 'home') { const root = h('article', { class: 'station home', id: 's-home' }); app.append(root); try { (await import('./home.js')).build(root, ctx); } catch (err) { console.error('home', err); root.append(P('The route didn’t load. Reload the page.')); } return root; }
   const i = IDS.indexOf(id), s = STATIONS[i];
   const body = h('div', {});
   const root = h('article', { class: 'station', id: `s-${id}` }, s.place && label(s, i), body);
@@ -94,7 +95,7 @@ function drawRoute(now) {
   const i = IDS.indexOf(now);
   const got = GAMES.reduce((a, g) => a + (stamps[g] || 0), 0);
   $('#score').replaceChildren(h('i', { 'aria-hidden': 'true', text: '✓' }), `${got}/${GAMES.length * 3}`, h('span', { text: ' stamps' }));
-  $('#here').textContent = `${i + 1}/${IDS.length} ${STATIONS[i].short}`;
+  $('#here').textContent = i < 0 ? 'The route' : `${i + 1}/${IDS.length} ${STATIONS[i].short}`;
 }
 
 // "#basics/temperature" opens a station and goes straight to one lesson in it (the interview links here)
@@ -107,13 +108,13 @@ let current = '';
 const trail = [];                    // stations kept in memory, newest last
 async function show() {
   let [id, key] = location.hash.slice(1).split('/');
-  if (!IDS.includes(id)) id = 'start';
+  if (!IDS.includes(id)) id = 'home';
   if (id === current) { if (key) learn(await built[id], key); return; }
-  const trip = current ? travel(STATIONS[IDS.indexOf(id)].name, IDS.indexOf(id) + 1) : null;
+  const home = id === 'home', trip = current && !home && current !== 'home' ? travel(STATIONS[IDS.indexOf(id)].name, IDS.indexOf(id) + 1) : null;
   current = id;
-  progress.see(id);
+  if (!home) progress.see(id);
   drawRoute(id);
-  document.title = `${STATIONS[IDS.indexOf(id)].name} · Ronie Pocket, how it’s made`;
+  document.title = home ? 'Ronie Pocket: how an AI runs inside a phone' : `${STATIONS[IDS.indexOf(id)].name} · Ronie Pocket, how it’s made`;
   await trip?.covered;
   if (id !== current) return;      // somebody was faster: the newer trip takes over
   Object.values(built).forEach((p) => p.then((r) => { r.hidden = r.id !== `s-${current}`; }));
@@ -131,6 +132,8 @@ async function show() {
 }
 progress.onChange(() => drawRoute(current));
 addEventListener('hashchange', show);
+// the home page's course bar sticks just under the header, whatever its height
+const topH = () => document.documentElement.style.setProperty('--top-h', `${document.querySelector('header.top')?.offsetHeight || 0}px`); new ResizeObserver(topH).observe(document.querySelector('header.top')); topH();
 wireGlossary();
 $('#score').after(toggle());
 show();

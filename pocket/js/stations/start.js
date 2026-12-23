@@ -4,7 +4,6 @@ import { reveal } from '../lib/motion.js';
 import { game, line } from '../lib/game.js';
 import { dots } from '../lib/dots.js';
 import { GUIDE } from '../content.js';
-import { stationMap } from '../lib/map.js';
 
 export async function build(root, ctx) {
   const d = await ctx.data();
@@ -19,7 +18,6 @@ export async function build(root, ctx) {
       P('You don’t need to know anything yet. Short films and small games teach you as you go, and your progress is saved in this browser.', 'small muted')),
     hero3d(d));
   root.append(hero); reveal(title);
-  root.append(block('Your route through the phone', 'Thirteen stations, one job each, ending with a practice interview. Every station has a short film, games, pictures and three quick questions. **Tap an island to go there.**', stationMap(ctx.stations)));
 
   root.append(h('section', { class: 'block' }, h('h2', { text: 'Follow one message all the way' }),
     P('At every station you’ll see what happens to **one real message**. It started a little earlier, when you told Ronie a fact about your sister. Now you write this:'),
