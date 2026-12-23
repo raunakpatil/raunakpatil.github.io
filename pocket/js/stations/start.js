@@ -4,6 +4,7 @@ import { reveal } from '../lib/motion.js';
 import { game, line } from '../lib/game.js';
 import { dots } from '../lib/dots.js';
 import { GUIDE } from '../content.js';
+import { stationMap } from '../lib/map.js';
 
 export async function build(root, ctx) {
   const d = await ctx.data();
@@ -18,6 +19,7 @@ export async function build(root, ctx) {
       P('You don’t need to know anything yet. Short films and small games teach you as you go, and your progress is saved in this browser.', 'small muted')),
     hero3d(d));
   root.append(hero); reveal(title);
+  root.append(block('Your route through the phone', 'Thirteen stations, one job each, ending with a practice interview. Every station has a short film, games, pictures and three quick questions. **Tap an island to go there.**', stationMap(ctx.stations)));
 
   root.append(h('section', { class: 'block' }, h('h2', { text: 'Follow one message all the way' }),
     P('At every station you’ll see what happens to **one real message**. It started a little earlier, when you told Ronie a fact about your sister. Now you write this:'),
@@ -37,7 +39,6 @@ export async function build(root, ctx) {
   root.append(h('section', { class: 'block' }, whichFile(d)));
   root.append(h('section', { class: 'block' }, flight()));
   root.append(block('Cloud or phone: the honest trade', 'Running the AI on the phone isn’t free. You give some things up to get others. This whole project is about getting the good side without too much of the bad.', trade(d)));
-  root.append(block('Your route', 'Twelve stations, one job each, then a practice interview. Every station has a short film, games, pictures and three quick questions.', route(ctx.stations)));
 }
 
 // ---- the 3D phone: send our message to a cloud app or to Ronie, with flight mode on or off ----
@@ -156,8 +157,3 @@ function trade(d) {
     P('The hard parts of this project come from the right-hand column: **a small brain** that still has to be smart, on **a phone’s chip** that still has to feel quick.', 'small'));
 }
 
-// ---- the route ----
-function route(stations) {
-  return h('div', { class: 'pfiles' }, stations.slice(1).map((s, i) => h('a', { class: 'pfile', href: `#${s.id}`, style: `text-decoration:none;${s.soon ? 'opacity:.55' : ''}` },
-    h('span', { style: 'height:22px;color:var(--brain)' }, dots(String(i + 2).padStart(2, '0'), { color: 'currentColor' })), h('b', { style: 'font:700 18px/1.2 var(--display)', text: s.name }), h('span', { text: s.soon ? 'coming soon' : 'ready' }))));
-}
