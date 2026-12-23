@@ -60,11 +60,11 @@ window.PORTFOLIO = {
       // (from the projects: Ronie, Radar, TriviaFlux and Zeul on serverless; Ronie's and YAAS's voices; the Titanic
       // predictor's SHAP explanations; Ronie's 3D body)
       { name: 'AI Deployment & Serverless', tools: ['Cloudflare Workers', 'Firebase', 'Gemini'] },
-      { name: 'Voice & Speech AI', tools: ['Kokoro TTS', 'Hugging Face'] },
+      { name: 'Voice & Speech AI', tools: ['Paradee TTS', 'Hugging Face'] },
       { name: 'Explainable AI', tools: ['SHAP', 'XGBoost', 'Scikit-learn'] },
       { name: '3D & WebGPU', tools: ['three.js', 'Blender'] },
     ],
-    tools: ['PyTorch', 'TensorFlow', 'Hugging Face', 'LangChain', 'LlamaIndex', 'OpenAI / Azure AI', 'Gemini', 'Scikit-learn', 'MLflow', 'XGBoost', 'SHAP', 'Power BI', 'SQL · R', 'React / Next.js', 'Cloudflare Workers', 'Firebase', 'Kokoro TTS', 'three.js', 'Blender'],
+    tools: ['PyTorch', 'TensorFlow', 'Hugging Face', 'LangChain', 'LlamaIndex', 'OpenAI / Azure AI', 'Gemini', 'Scikit-learn', 'MLflow', 'XGBoost', 'SHAP', 'Power BI', 'SQL · R', 'React / Next.js', 'Cloudflare Workers', 'Firebase', 'Paradee TTS', 'three.js', 'Blender'],
   },
 
   /* Card 4 — 3D tunnel of floating projects (uses the projects list below).
@@ -114,7 +114,7 @@ window.PORTFOLIO = {
   projects: [
     {
       title: 'Ronie: 3D AI Agent', category: 'AI Agents', year: 2026, image: 'img/projects/ronie.webp?v=5', imageMobile: 'img/projects/ronie-mobile.webp?v=2', tunnelImage: 'img/tunnel/ronie.webp?v=2', tunnelImageMobile: 'img/tunnel/ronie-mobile.webp?v=2', colors: ['#ff7a1a', '#7c5cff'],
-      tags: ['three.js', 'WebGPU', 'Kokoro TTS', 'Cloudflare Workers', 'Gemini', 'Blender'],
+      tags: ['three.js', 'WebGPU', 'Paradee TTS', 'Cloudflare Workers', 'Gemini', 'Blender'],
       description: "The 3D AI agent who lives on this website: he answers visitors' questions from real facts only, speaks in a neural voice that runs on their own GPU, reacts with 23 expressions and 23 moves I authored in Blender with Python, and plays a mind-reading game, free to run. Works with any 3D character; the code is an open template.",
       link: 'https://github.com/raunakpatil/ronie-3d-ai-website-agent', linkText: 'See the case study ↗',
       demo: '#assistant', demoText: 'Meet Ronie →',

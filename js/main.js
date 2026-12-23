@@ -1881,25 +1881,6 @@
     </li>`).join('');
   }
 
-  /* ---------- global: Ronie's voice, kept on the computer ---------- */
-  // His natural voice is a 325 MB model, too big for the browser's caches — so it used to come down again on every visit,
-  // and fetching it early meant loading it onto the graphics chip on every landing, next to nothing else yet. Now sw.js
-  // keeps its files in the browser's own database: the first time, on a computer that can run it (WebGPU, not a phone
-  // or tablet) and a decent connection (no data saver, not 2G), they're fetched quietly once this page has loaded — just
-  // stored, nothing on the graphics chip — and from then on his room loads the voice from disk in a few seconds.
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    const ready = navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).catch(() => null);
-    (function warmVoice() {
-      const c = navigator.connection;
-      if (!('gpu' in navigator) || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)
-        || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return;
-      if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
-      const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
-      const start = () => idle(() => ready.then((reg) => reg && reg.active && reg.active.postMessage({ type: 'warm-voice' })), { timeout: 2000 });
-      if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
-    })();
-  }
-
   /* ---------- global: email links open a ready-to-send message ---------- */
   // Plain mailto: links need a mail app set up — on many computers that's just a "pick an app" box. On a computer, an
   // email link opens Gmail in a new tab instead, with a message to Raunak already written (from the visitor's own

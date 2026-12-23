@@ -134,8 +134,6 @@ const TOUCH = matchMedia('(hover: none), (pointer: coarse)');
 const PHONE_UI = matchMedia('(max-width: 760px)');   // the phone layout (css: the same breakpoint)
 // phones, and tablets held upright: the chat along the bottom with Ronie above it (css: the same queries)
 const PORTRAIT_UI = matchMedia('(max-width: 760px), (orientation: portrait)');
-// phones and tablets (an iPad calls itself a Mac; its touch screen gives it away)
-const HANDHELD = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const hovers = (e) => e.pointerType === 'mouse' && !TOUCH.matches;
 
 // no 3D body on this device (or it was lost): the note runs along the top, the conversation carries on
@@ -2134,11 +2132,11 @@ function wake() {
   wakeBtn.hidden = true;
   face.name = 'surprised';
   // waking him is a click, so the browser lets him speak; start fetching the natural voice right away
-  if (soundOn) { audioCtx().resume?.(); loadKokoro(); }
+  if (soundOn) { audioCtx().resume?.(); loadNaturalVoice(); }
   // the tubes flicker on, the room light rises, he lifts his head, leaps to his spot and starts talking
   // (if his natural voice is still loading, he gives it up to 3 more seconds so his first line is spoken in it)
   setTimeout(async () => {
-    if (soundOn) await Promise.race([loadKokoro(), new Promise((r) => setTimeout(r, 3000))]);
+    if (soundOn) await Promise.race([loadNaturalVoice(), new Promise((r) => setTimeout(r, 3000))]);
     panel.hidden = false; go(A.start);
   }, MOTION ? (LEAP_DELAY + LEAP_CROUCH + LEAP_AIR + 0.45) * 1000 : 0);
 }
@@ -2162,15 +2160,14 @@ function buzz() {
   } catch { /* no audio */ }
 }
 /* ======================= voice ======================= */
-// With sound on, Ronie says every line he types. Computers that can run it get Kokoro, a small, natural and
-// expressive voice model that runs in the browser (no server, no quota); it starts loading as soon as his room opens,
-// and a line he says before it's ready waits for it (spoken the moment it's in, if it's still his latest line) — never a
-// different voice for a moment, as the mix sounds like two robots. (A first visit downloads the model, which can take a
-// while: without the wait, his greeting went unspoken.) Phones, and computers where Kokoro can't run or fails to load, get the device's own speech voice
-// (a male English one where available) for the whole visit. No server voice: it would spend the free AI allowance
-// the chat needs.
-const VOICE = { model: 'onnx-community/Kokoro-82M-v1.0-ONNX', voice: 'am_puck', speed: 1.04, ...(A.voice || {}) };
-let kokoroReady = false, kokoroFailed = false, kokoroLoading = null, voiceToken = 0, voiceSrc = null, voiceAnalyser = null, voiceLevel = 0;
+// With sound on, Ronie says every line he types, in Paradee TTS: a small male voice (8.5 MB, plus about 4 MB to run it) that
+// runs in the browser on the processor, on computers and phones alike (no server, no quota). It starts loading as soon as
+// his room opens, and a line he says before it's ready waits for it (spoken the moment it's in, if it's still his latest
+// line), never a different voice for a moment, as the mix sounds like two robots. Where it can't run or load, or the visitor
+// is saving data, he gets the device's own speech voice (a male English one where available) for the whole visit.
+// No server voice: it would spend the free AI allowance the chat needs.
+const VOICE = { model: '/voice/paradee-1.3-int8.onnx', config: '/voice/config.json', voice: 'am_puck', speed: 1.04, ...(A.voice || {}) };
+let naturalReady = false, naturalFailed = false, naturalLoading = null, voiceToken = 0, voiceSrc = null, voiceAnalyser = null, voiceLevel = 0;
 let speechDone = Promise.resolve();               // settles when the line he's saying now is finished
 let pendingLine = null;                           // a line he said before his voice was ready: { text, token, at }
 const WARMING = 'warming up voice…';
@@ -2188,34 +2185,32 @@ function voiceRpc(msg) {
     voiceWorker.postMessage({ ...msg, id });
   });
 }
-function loadKokoro() {
-  if (kokoroLoading) return kokoroLoading;
-  kokoroLoading = (async () => {
-    // only where it runs well: a computer's browser with a GPU (WebGPU) — not a phone or tablet
-    if (!('gpu' in navigator) || HANDHELD) return false;
+function loadNaturalVoice() {
+  if (naturalLoading) return naturalLoading;
+  naturalLoading = (async () => {
+    const net = navigator.connection;
+    if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) return false;
     const onReply = ({ data }) => {
       const w = rpcWaiting.get(data.id);
       if (!w) return;
       rpcWaiting.delete(data.id);
       if (data.ok) w.resolve(data); else w.reject(new Error(data.error));
     };
-    // (its files come from the browser's own database once they've been fetched — sw.js — so after the first visit this
-    // takes a few seconds, and the graphics chip only takes the voice on now, with his room open)
     voiceWorker = new Worker(`js/ronie-voice-worker.js${new URL(import.meta.url).search}`, { type: 'module' });
     voiceWorker.addEventListener('message', onReply);
-    await voiceRpc({ type: 'load', model: VOICE.model });
-    kokoroReady = true;
+    await voiceRpc({ type: 'load', model: new URL(VOICE.model, location.href).href, config: new URL(VOICE.config, location.href).href });
+    naturalReady = true;
     return true;
   })().catch((err) => { console.warn('natural voice unavailable, using the quick one', err); return false; })
     .then((ok) => {
-      if (!ok) kokoroFailed = true;
+      if (!ok) naturalFailed = true;
       // the line he's been waiting to say, if nothing has been said since and it isn't stale
       const p = pendingLine; pendingLine = null;
       if (statusEl && statusEl.textContent === WARMING) setStatus('online');
       if (p && p.token === voiceToken && performance.now() - p.at < 30000) speak(p.text);
       return ok;
     });
-  return kokoroLoading;
+  return naturalLoading;
 }
 
 function stopVoice() {
@@ -2258,7 +2253,7 @@ async function speak(text) {
   const my = voiceToken;
   const said = text.replace(/R\.O\.N\.I\.E\./g, 'Ronie').replace(/\s+/g, ' ').trim();
   try {
-    if (kokoroReady) {
+    if (naturalReady) {
       // sentence by sentence: the next one is generated while this one plays, so he starts talking quickly
       const parts = said.match(/[^.!?…]+[.!?…]+["')\]]*|[^.!?…]+$/g) || [said];
       const make = (s) => voiceRpc({ type: 'speak', text: s.trim(), voice: VOICE.voice, speed: VOICE.speed });
@@ -2273,14 +2268,14 @@ async function speak(text) {
       }
       return;
     }
-    // Kokoro is still on its way: the line waits for it (see loadKokoro) rather than going out in a second voice
-    if (!kokoroFailed) {
+    // his voice is still on its way: the line waits for it (see loadNaturalVoice) rather than going out in a second voice
+    if (!naturalFailed) {
       pendingLine = { text: said, token: my, at: performance.now() };
       if (statusEl && statusEl.textContent === 'online') setStatus(WARMING);   // (so the pause reads as a pause)
-      loadKokoro();
+      loadNaturalVoice();
       return;
     }
-    // phones, and computers that can't run Kokoro: the device's own voice (free, no server, no quota)
+    // where his own voice can't run: the device's (free, no server, no quota)
     await speakDevice(said, my);
   } catch { /* no voice this time, the text is still there */ }
 }
@@ -2324,7 +2319,7 @@ function speakDevice(text, my) {
 }
 
 function blip() {
-  if (!soundOn || kokoroReady || 'speechSynthesis' in window) return;   // when Ronie has a voice, the typing blips step aside
+  if (!soundOn || naturalReady || 'speechSynthesis' in window) return;   // when Ronie has a voice, the typing blips step aside
   try {
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
     const o = audio.createOscillator(), g = audio.createGain();
@@ -3662,13 +3657,13 @@ function init() {
   const saved = store.get('rai-name');
   if (saved) answers.name = saved;
   pickBrain(); // settles which model answers while the room is still loading
-  if (soundOn) loadKokoro();   // and his natural voice starts downloading now, not when he's woken
+  if (soundOn) loadNaturalVoice();   // and his natural voice starts downloading now, not when he's woken
   syncSound();
   soundBtn.addEventListener('click', () => {
     soundOn = !soundOn;
     store.set('rai-sound', soundOn ? 'on' : 'off');
     syncSound();
-    if (soundOn) { audioCtx().resume?.(); loadKokoro(); blip(); } else stopVoice();
+    if (soundOn) { audioCtx().resume?.(); loadNaturalVoice(); blip(); } else stopVoice();
   });
   wakeBtn.addEventListener('click', wake);
   // the project card in his hand opens the project

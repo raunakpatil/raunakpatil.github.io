@@ -172,12 +172,13 @@ Persona, rules and the model live in `worker/src/index.js`. Usage is visible in 
 
 ### Ronie's voice
 With sound on (the default), Ronie speaks every line, using no server and no AI quota:
-- **Kokoro** (`am_puck`) runs in the visitor's browser on computers with WebGPU: natural and expressive. The model
-  (325 MB) is too big for the browser's caches, so `sw.js` (a service worker that touches only these files) keeps it in
-  IndexedDB: on a computer it's fetched quietly after the first landing — stored only, nothing on the graphics chip —
-  and every later visit loads the voice from disk in a few seconds when his room opens.
-- Phones, and the moments before Kokoro has loaded, use the **device's own speech voice** (the most natural male
-  English voice it has).
+- **Paradee TTS** (`am_puck`, a male voice) runs in the visitor's browser, on computers and phones, on the processor: no
+  WebGPU needed. The model (8.5 MB, Apache 2.0) is in `voice/` and the runtime (about 4 MB) comes from jsDelivr; both sit
+  in the browser's normal cache. It loads when his room opens (`js/ronie-voice-worker.js`).
+- Where it can't run or load, or the visitor is saving data, he uses the **device's own speech voice** (the most natural
+  male English voice it has).
+- He used to speak with Kokoro (325 MB, WebGPU computers only). `sw.js` now only deletes that old copy from returning
+  visitors' browsers and removes itself.
 A server voice (Deepgram Aura) was tried and removed: ~150 neurons per line used up the free allowance the chat needs.
 
 ### Model fallback chain (Gemini API free tier)
