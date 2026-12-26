@@ -40,7 +40,7 @@
       d.classList.add(ronie || calm || handed ? 'no-intro' : 'intro-on');
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20261226170058">
+  <link rel="stylesheet" href="css/style.css?v=20261226171311">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -139,16 +139,14 @@
           <div class="tunnel-tag" id="tunnel-tag" aria-hidden="true"></div>
         </article>
 
-        <a class="card card-juke" href="/jukebox/" target="_blank" rel="noopener" aria-label="Night Drive Jukebox: pick a record and watch it come alive (opens in a new tab)">
-          <img src="img/jukebox-tile.webp" width="1200" height="630" alt="" decoding="async">
-          <span class="juke-glow" aria-hidden="true"></span>
+        <a class="card card-juke" id="card-juke" href="/jukebox/" target="_blank" rel="noopener" aria-label="Night Drive Jukebox: pick a record and watch it come alive (opens in a new tab)">
+          <canvas id="juke" aria-hidden="true"></canvas>
           <span class="card-label">
             <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r=".8" fill="currentColor"/></svg>
             <span>Jukebox</span>
           </span>
           <span class="juke-info">
             <span class="juke-t"><b>Night Drive Jukebox</b><small>Pick a record, watch it come alive ↗</small></span>
-            <span class="juke-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </span>
         </a>
 
@@ -447,8 +445,8 @@
     </div>
   </dialog>
 
-  <script src="js/data.js?v=20261226170058"></script>
-  <script src="js/main.js?v=20261226170058" defer></script>
-  <script src="js/track.js?v=20261226170058" defer></script>
+  <script src="js/data.js?v=20261226171311"></script>
+  <script src="js/main.js?v=20261226171311" defer></script>
+  <script src="js/track.js?v=20261226171311" defer></script>
 </body>
 </html>
