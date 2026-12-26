@@ -245,7 +245,7 @@ Since the site now records names, emails and approximate locations, the site sho
 first message or the footer, e.g. "This site keeps anonymous visit statistics and what you tell Ronie").
 
 ### The jukebox tile
-The dashboard's jukebox films (`media/jukebox-tile*.mp4`) were rendered from the real scene in
+The dashboard's jukebox (`data/jukebox/*.bin`, drawn as ASCII by `initJuke` in `js/main.js`) was rendered from the real scene in
 [raunakpatil/jukebox](https://github.com/raunakpatil/jukebox). The panther in *All The Stars* is based on
 [black panther](https://sketchfab.com/3d-models/black-panther-7fca11c89cca4362a525c891a8345112) by kenchoo, itself based on a
 model by NMC BC, both CC BY 4.0, modified.

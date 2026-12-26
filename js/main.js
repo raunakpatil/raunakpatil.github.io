@@ -485,36 +485,91 @@
   }
 
   /* ---------- the jukebox card ---------- */
-  // A silent film of the jukebox itself: the room with its record going round, then a second of each record's world, and
-  // back. The caption names the record while it's up. There's a tall cut and a wide one (for tablets, where the card is as
-  // wide as the page). Fetched only once the card is on screen, played only while it is; with reduced motion or data
-  // saver on, the still picture of the room stays.
+  // The jukebox itself in ASCII, in the same white as Ronie's hologram: the room with its record going round, then a second
+  // of each record's world, and back; the caption names the record while it's up. data/jukebox/room.bin is the film, made
+  // from the jukebox's real scene: a brightness (0 to 15) for every character, 12 pictures a second, each stored as what
+  // changed since the last, two to a byte, gzipped.
   function initJuke() {
-    const v = $('#juke'), cap = $('#juke-t');
-    if (!v) return;
-    const wide = matchMedia('(min-width: 621px) and (max-width: 1180px)');
-    const still = !MOTION || navigator.connection?.saveData || !('IntersectionObserver' in window);
+    const card = $('#card-juke'), canvas = $('#juke'), cap = $('#juke-t');
+    if (!card || !canvas || !('DecompressionStream' in window)) return;
+    const ptr = trackPointer(card);
+    const COLS = 92, ROWS = 79, N = COLS * ROWS, SHAPE = 0.644;   // SHAPE: a character's width for its height
+    const RAMP = ' .:-=+*#%@';
     const ROOM = ['Pick a record', 'and watch it come alive ↗'];
-    const CUTS = [[8.75, 'Nightcall', 'Kavinsky'], [10, 'Let It Happen', 'Tame Impala'], [11.25, 'Veridis Quo', 'Daft Punk x The Weeknd'],
-      [12.5, 'Rumble', 'Skrillex, Fred again.. & Flowdan'], [13.75, 'All The Stars', 'Kendrick Lamar & SZA'], [15, ...ROOM]];
-    let seen = false, shown = ROOM[0], timer = 0;
-    const caption = () => {
-      const [, title, by] = CUTS.findLast((c) => v.currentTime >= c[0]) || [0, ...ROOM];
-      if (title === shown) return;
-      shown = title;
-      cap.firstElementChild.textContent = title; cap.lastElementChild.textContent = by;
-    };
-    const play = () => {
-      clearInterval(timer);
-      if (!seen || still) { v.pause(); return; }
-      if (!v.src) v.src = `media/jukebox-tile${wide.matches ? '-wide' : ''}.mp4`;
-      v.play().catch(() => {});
-      timer = setInterval(caption, 80);
-    };
-    const dress = () => { v.poster = `img/jukebox-tile${wide.matches ? '-wide' : ''}.webp?v=2`; if (v.src) { v.removeAttribute('src'); v.load(); } play(); };
-    if (wide.matches) dress();
-    wide.addEventListener('change', dress);
-    if (!still) new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }, { threshold: 0.1 }).observe(v);
+    const CUTS = [[105, 'Nightcall', 'Kavinsky'], [120, 'Let It Happen', 'Tame Impala'], [135, 'Veridis Quo', 'Daft Punk x The Weeknd'],
+      [150, 'Rumble', 'Skrillex, Fred again.. & Flowdan'], [165, 'All The Stars', 'Kendrick Lamar & SZA'], [180, ...ROOM]];
+    let film = null, asked = false;
+    async function load() {
+      const r = await fetch(`data/jukebox/room.bin${ASSET_V ? `?v=${ASSET_V}` : ''}`);
+      if (!r.ok) return;
+      const raw = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+      const stride = (N + 1) >> 1, count = raw.length / stride, px = new Uint8Array(N * count);
+      for (let i = 0; i < px.length; i++) {
+        const f = (i / N) | 0, k = i - f * N, b = raw[f * stride + (k >> 1)], d = k & 1 ? b & 15 : b >> 4;
+        px[i] = f ? (px[i - N] + d) & 15 : d;
+      }
+      film = { count, px };
+    }
+
+    // the sixteen brightnesses as ready-made pixels, each with its character: thousands are copied into every picture,
+    // which is far quicker than drawing them one by one
+    let stamps = null, sheet = null, key = '';
+    function cut(cw, ch, W, H) {
+      const k = [cw, ch, W, H, fontsIn].join();
+      if (k === key) return;
+      key = k;
+      sheet = new ImageData(W, H); sheet.words = new Uint32Array(sheet.data.buffer);
+      const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.font = `${ch * 1.04}px "JetBrains Mono", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f2f2f2';
+      stamps = Array.from({ length: 16 }, (_, i) => {
+        g.clearRect(0, 0, cw, ch);
+        g.globalAlpha = 0.16 + 0.84 * (i / 15);
+        if (i) g.fillText(RAMP[Math.max(1, Math.round((i / 15) * 9))], cw / 2, ch * 0.54);
+        return new Uint32Array(g.getImageData(0, 0, cw, ch).data.buffer);
+      });
+    }
+    let fontsIn = 0, at = 0, last = -1, drawn = 0, shown = ROOM[0];
+    document.fonts?.ready.then(() => { fontsIn = 1; last = -1; });
+
+    onFrame(card, (now, dt) => {
+      if (!asked) { asked = true; load().catch(() => {}); }
+      if (!film) return;
+      at = (at + dt * 0.012 * MOTION) % film.count;
+      const f = Math.floor(at);
+      const { ctx, w, h, changed } = fit(canvas);
+      if (f === last && !changed && !(ptr.inside && now - drawn > 30)) return;   // nothing new to draw
+      last = f; drawn = now;
+      const W = canvas.width, H = canvas.height, dpr = W / w;
+      // as wide as the card, or (on a wide card) a little taller than it, in the middle; the record sits above the caption
+      const ch = Math.min(Math.max(h / ROWS, w / COLS / SHAPE), (h * 1.12) / ROWS), cw = ch * SHAPE;
+      const ox = (w - COLS * cw) * (w > h * 1.2 ? 0.5 : 0.42), oy = h * 0.925 - ROWS * ch;
+      const gw = Math.ceil(cw * dpr), gh = Math.ceil(ch * dpr), fade = w > COLS * cw + 4 ? 14 : 0;
+      cut(gw, gh, W, H);
+      const out = sheet.words, base = f * N, R2 = 70 * 70;
+      out.fill(0);
+      for (let r = 0; r < ROWS; r++) {
+        const y = oy + r * ch, py = Math.round(y * dpr);
+        if (py < 0 || py + gh > H) continue;
+        for (let c = 0; c < COLS; c++) {
+          let v = film.px[base + r * COLS + c];
+          const x = ox + c * cw, px = Math.round(x * dpr);
+          if (px < 0 || px + gw > W) continue;
+          if (ptr.inside) {   // the light follows the pointer, as it does on Ronie
+            const dx = x - ptr.x, dy = y - ptr.y, d2 = dx * dx + dy * dy;
+            if (d2 < R2) v += (1 - d2 / R2) * (v ? 7 : 2);
+          }
+          if (fade) v *= Math.min(1, (Math.min(c, COLS - 1 - c) + 1) / fade);   // it melts into the card at the sides
+          v = Math.min(15, Math.round(v));
+          if (!v) continue;
+          const st = stamps[v];
+          for (let q = 0, i = 0, o = py * W + px; q < gh; q++, o += W - gw) for (let z = 0; z < gw; z++, i++, o++) if (st[i]) out[o] = st[i];
+        }
+      }
+      ctx.putImageData(sheet, 0, 0);
+      const [, title, by] = CUTS.findLast((k) => f >= k[0]) || [0, ...ROOM];
+      if (title !== shown) { shown = title; cap.firstElementChild.textContent = title; cap.lastElementChild.textContent = by; }
+    });
   }
 
   /* ---------- card 1: hello + Ronie as a hologram ---------- */
