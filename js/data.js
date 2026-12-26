@@ -146,6 +146,14 @@ window.PORTFOLIO = {
       more: '/warehouse', moreText: 'Learn how it\'s made ↗',
     },
     {
+      title: 'Night Drive Jukebox', aka: ['Jukebox'], category: 'Website', year: 2026, image: 'img/projects/jukebox.webp', imageMobile: 'img/projects/jukebox-mobile.webp', tunnelImage: 'img/tunnel/jukebox.webp', tunnelImageMobile: 'img/tunnel/jukebox-mobile.webp',
+      colors: ['#ff3d9a', '#7c5cff'],
+      tags: ['three.js', 'WebGL', 'GLSL', 'JavaScript', 'Web Audio', 'SoundCloud'],
+      description: 'A turntable at night, with everything on screen drawn from text. Pick a record, the needle drops and the vinyl comes alive in time with the song: a city with a car driving home for Nightcall, liquid for Let It Happen, melting chrome for Veridis Quo, a crowd for Rumble and a panther for All The Stars. The music streams from SoundCloud, and the vinyl crackle is made in the browser.',
+      link: 'https://github.com/raunakpatil/jukebox',
+      demo: '/jukebox/', demoText: 'Open the jukebox ↗',
+    },
+    {
       title: 'Radar: Best AI Tools', aka: ['Radar', 'Best AI Tools on the Radar'], category: 'Website', year: 2026, image: 'img/projects/radar.webp', imageMobile: 'img/projects/radar-mobile.webp', tunnelImage: 'img/tunnel/radar.webp', tunnelImageMobile: 'img/tunnel/radar-mobile.webp',
       colors: ['#ff7a1a', '#7cc4ff'],
       tags: ['JavaScript', 'Cloudflare Workers', 'Workers AI', 'GitHub Actions', 'SEO', 'Open data'],
