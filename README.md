@@ -10,7 +10,7 @@ projects and case studies. Values marked *estimate* (hours) are guesses.
 
 - **Real screenshots:** add `image: 'img/resrescue.png'` to a project to replace the generated mock-up.
 - **ASCII portrait:** set `hello.asciiImage` to a portrait on a plain background (e.g. `img/me.png`).
-- **Map region:** `mapBounds` controls which part of the world is shown; delete it for the full map.
+- **Map region:** the map frames itself around the places in `experience`, always at true proportions.
 
 ## Run locally
 Serve the folder over http, because a local portrait image won't render as ASCII from `file://`:
@@ -245,7 +245,5 @@ Since the site now records names, emails and approximate locations, the site sho
 first message or the footer, e.g. "This site keeps anonymous visit statistics and what you tell Ronie").
 
 ### The jukebox tile
-The dashboard's jukebox (`data/jukebox/*.bin`, drawn as ASCII by `initJuke` in `js/main.js`) was rendered from the real scene in
-[raunakpatil/jukebox](https://github.com/raunakpatil/jukebox). The panther in *All The Stars* is based on
-[black panther](https://sketchfab.com/3d-models/black-panther-7fca11c89cca4362a525c891a8345112) by kenchoo, itself based on a
-model by NMC BC, both CC BY 4.0, modified.
+The dashboard's jukebox is a turntable drawn live in dots by `initJuke` in `js/main.js`; it opens
+[raunakpatil/jukebox](https://github.com/raunakpatil/jukebox).

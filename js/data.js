@@ -96,8 +96,7 @@ window.PORTFOLIO = {
   },
 
   /* Card 5 — world map. Pins are placed by lat/lon and cycle in order.
-     mapBounds picks the visible region (degrees); delete it to show the whole world. */
-  mapBounds: { w: -22, e: 100, n: 62, s: 2 },
+     The map frames itself around them. */
   experience: [
     { years: '2015 – 2021', org: 'BE, Electrical, Electronics & Communications Engineering', role: 'GH Raisoni University', place: 'Nagpur, IN', lat: 21.1458, lon: 79.0882 },
     { years: 'Feb 2021 – Jan 2022', org: 'Junior Data Scientist · Zummit Infolabs', role: 'Internship: predictive maintenance ML, TensorFlow, DNNs', place: 'Bengaluru, IN', lat: 12.9716, lon: 77.5946 },

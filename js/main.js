@@ -485,90 +485,125 @@
   }
 
   /* ---------- the jukebox card ---------- */
-  // The jukebox itself in ASCII, in the same white as Ronie's hologram: the room with its record going round, then a second
-  // of each record's world, and back; the caption names the record while it's up. data/jukebox/room.bin is the film, made
-  // from the jukebox's real scene: a brightness (0 to 15) for every character, 12 pictures a second, each stored as what
-  // changed since the last, two to a byte, gzipped.
+  // The jukebox in dots, like the map beside it: a record playing on its turntable, seen from above. It's drawn small, in
+  // greys, and every dot takes the grey under it. The record and the platter turn, the light stays put on the vinyl, the
+  // arm works its way in over a side and goes back, and the meters move with the music.
   function initJuke() {
-    const card = $('#card-juke'), canvas = $('#juke'), cap = $('#juke-t');
-    if (!card || !canvas || !('DecompressionStream' in window)) return;
+    const card = $('#card-juke'), canvas = $('#juke');
+    if (!card || !canvas) return;
     const ptr = trackPointer(card);
-    const COLS = 92, ROWS = 79, N = COLS * ROWS, SHAPE = 0.644;   // SHAPE: a character's width for its height
-    const RAMP = ' .:-=+*#%@';
-    const ROOM = ['Pick a record', 'and watch it come alive ↗'];
-    const CUTS = [[105, 'Nightcall', 'Kavinsky'], [120, 'Let It Happen', 'Tame Impala'], [135, 'Veridis Quo', 'Daft Punk x The Weeknd'],
-      [150, 'Rumble', 'Skrillex, Fred again.. & Flowdan'], [165, 'All The Stars', 'Kendrick Lamar & SZA'], [180, ...ROOM]];
-    let film = null, asked = false;
-    async function load() {
-      const r = await fetch(`data/jukebox/room.bin${ASSET_V ? `?v=${ASSET_V}` : ''}`);
-      if (!r.ok) return;
-      const raw = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-      const stride = (N + 1) >> 1, count = raw.length / stride, px = new Uint8Array(N * count);
-      for (let i = 0; i < px.length; i++) {
-        const f = (i / N) | 0, k = i - f * N, b = raw[f * stride + (k >> 1)], d = k & 1 ? b & 15 : b >> 4;
-        px[i] = f ? (px[i - N] + d) & 15 : d;
+    const PITCH = 3, SS = 3, TILT = 0.93, SIDE = 48;   // SS: the picture's pixels per dot, each way; SIDE: seconds
+    const grey = (v) => { const n = Math.round(clamp(v, 0, 1) * 255); return `rgb(${n},${n},${n})`; };
+    const pic = document.createElement('canvas'), g = pic.getContext('2d', { willReadFrequently: true });
+
+    // shapes, in units of the record's radius, from its middle; PX is one dot
+    let PX = 0.02;
+    const line = (pts, v, wd) => { g.strokeStyle = grey(v); g.lineWidth = wd; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+    const disc = (x, y, r, v) => { g.fillStyle = grey(v); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+    const ring = (x, y, r, v, wd = PX * 1.2, a = 0, b = TAU) => { g.strokeStyle = typeof v === 'number' ? grey(v) : v; g.lineWidth = wd; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+    const box = (x, y, w, h, r, v, wd) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (wd) { g.strokeStyle = grey(v); g.lineWidth = wd; g.stroke(); } else { g.fillStyle = grey(v); g.fill(); } };
+    const GROOVES = Array.from({ length: 11 }, (_, i) => ({ r: 0.41 + i * 0.05, v: [1, 0.7, 0.85, 0.6][i % 4], at: (i * 2.4) % TAU, len: 0.5 + ((i * 0.37) % 1) * 0.9 }));
+
+    function draw(t) {
+      const spin = t * 1.35;
+      // the base: its front edge, its top, a screw in every corner
+      box(-1.16, -1.1, 2.32, 2.5, 0.1, 0.3, PX * 1.2);
+      box(-1.16, -1.1, 2.32, 2.41, 0.1, 0.085); box(-1.16, -1.1, 2.32, 2.41, 0.1, 0.62, PX * 1.3);
+      for (const [x, y] of [[-1.05, -0.99], [-1.05, 1.2], [1.05, 1.2]]) disc(x, y, PX * 0.9, 0.5);
+
+      g.save(); g.scale(1, TILT);
+      // the platter, with the dots round its rim that show it's up to speed
+      disc(0, 0, 1.05, 0); ring(0, 0, 1.04, 0.5);
+      for (let k = 0; k < 60; k++) { const a = spin + (k / 60) * TAU; disc(Math.cos(a) * 0.995, Math.sin(a) * 0.995, PX * 0.62, 0.95); }
+      // the vinyl: grooves that catch the light in two places, and marks in them going round
+      const light = g.createConicGradient(-0.75 - Math.PI / 2, 0, 0);
+      for (let k = 0; k <= 48; k++) { const a = (k / 48) * TAU; light.addColorStop(k / 48, grey(0.13 + 0.5 * Math.abs(Math.sin(a)) ** 9 + 0.12 * Math.abs(Math.sin(a * 2 + 0.6)) ** 6)); }
+      disc(0, 0, 0.955, 0.02); ring(0, 0, 0.945, 0.8, PX * 1.1);
+      for (const q of GROOVES) { ring(0, 0, q.r, light, PX * 1.05); ring(0, 0, q.r, 0.62 * q.v, PX * 1.05, spin + q.at, spin + q.at + q.len); }
+      // the label, going round
+      disc(0, 0, 0.355, 0); disc(0, 0, 0.335, 0.92);
+      g.save(); g.rotate(spin);
+      g.fillStyle = '#000'; g.font = '700 0.15px "JetBrains Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      [...'JUKEBOX'].forEach((c, i) => { g.save(); g.rotate((i - 3) * 0.46); g.translate(0, -0.235); g.fillText(c, 0, 0); g.restore(); });
+      ring(0, 0, 0.235, 0, PX * 1.1, 1.0, 2.14); ring(0, 0, 0.13, 0.25, PX);
+      g.restore();
+      disc(0, 0, 0.06, 0); disc(0, 0, 0.026, 1);
+      g.restore();
+
+      // the arm: from its pivot at the top right to the needle, a little further in as the side plays
+      const px = 0.94, py = -0.82, s = (t / SIDE) % 1, inn = s < 0.95 ? s / 0.95 : (1 - s) / 0.05;
+      disc(px, py, 0.235, 0); disc(px, py, 0.2, 0.2); ring(px, py, 0.2, 0.7); ring(px, py, 0.13, 0.45);
+      g.save(); g.translate(px, py); g.rotate(0.1 + inn * 0.27 + Math.sin(t * 2.7) * 0.003);
+      const tube = (wd, v) => { g.strokeStyle = grey(v); g.lineWidth = wd; g.beginPath(); g.moveTo(0, -0.2); g.lineTo(0, 0.62); g.quadraticCurveTo(0, 0.88, -0.1, 1.04); g.stroke(); };
+      tube(PX * 5.4, 0); tube(PX * 2.2, 0.95);
+      box(-0.085, -0.25, 0.17, 0.17, 0.03, 0); box(-0.065, -0.23, 0.13, 0.13, 0.02, 0.85); line([[-0.065, -0.165], [0.065, -0.165]], 0.1, PX);
+      disc(0, 0, 0.062, 0); disc(0, 0, 0.045, 1);
+      g.translate(-0.1, 1.04); g.rotate(0.55);          // the head, its finger lift and the needle's light
+      box(-0.085, -0.035, 0.17, 0.27, 0.03, 0); box(-0.06, -0.01, 0.12, 0.215, 0.02, 1); line([[-0.03, 0.09], [0.03, 0.09]], 0.1, PX); line([[0.075, 0.12], [0.13, 0.15]], 0.9, PX * 1.2);
+      g.restore();
+
+      // the controls along the front: start, the two speeds, the meters, the pitch slider
+      ring(-0.94, 1.13, 0.085, 0.8); disc(-0.94, 1.13, 0.045, 0.75 + 0.25 * Math.sin(t * 2.2));
+      box(-0.76, 1.09, 0.13, 0.09, 0.02, 0.95); box(-0.58, 1.09, 0.13, 0.09, 0.02, 0.45, PX);
+      for (let c = 0; c < 9; c++) {
+        const lvl = 0.5 + 0.5 * Math.sin(t * (3.1 + (c % 4) * 0.9) + c * 1.7) * Math.cos(t * 1.3 + c);
+        for (let r = 0; r < 4; r++) box(-0.33 + c * PX * 3.2, 1.185 - r * PX * 2.1, PX * 2, PX, 0, r < 1 + lvl * 3 ? 0.95 : 0.2);
       }
-      film = { count, px };
+      line([[0.42, 1.135], [0.92, 1.135]], 0.4, PX);
+      for (let k = 0; k < 6; k++) line([[0.42 + k * 0.1, 1.2], [0.42 + k * 0.1, 1.215]], 0.45, PX * 0.8);
+      box(0.6, 1.07, 0.1, 0.13, 0.02, 0); box(0.62, 1.085, 0.06, 0.1, 0.01, 1);
     }
 
-    // the sixteen brightnesses as ready-made pixels, each with its character: thousands are copied into every picture,
-    // which is far quicker than drawing them one by one
-    let stamps = null, sheet = null, key = '';
-    function cut(cw, ch, W, H) {
-      const k = [cw, ch, W, H, fontsIn].join();
-      if (k === key) return;
-      key = k;
-      sheet = new ImageData(W, H); sheet.words = new Uint32Array(sheet.data.buffer);
-      const c = document.createElement('canvas'); c.width = cw; c.height = ch;
-      const g = c.getContext('2d', { willReadFrequently: true });
-      g.font = `${ch * 1.04}px "JetBrains Mono", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f2f2f2';
-      stamps = Array.from({ length: 16 }, (_, i) => {
-        g.clearRect(0, 0, cw, ch);
-        g.globalAlpha = 0.16 + 0.84 * (i / 15);
-        if (i) g.fillText(RAMP[Math.max(1, Math.round((i / 15) * 9))], cw / 2, ch * 0.54);
-        return new Uint32Array(g.getImageData(0, 0, cw, ch).data.buffer);
+    // a dot for each of 24 brightnesses, as ready-made pixels: far quicker to copy than to draw thousands one by one
+    const LEVELS = 24;
+    let stamps = [], S = 0, sheet = null, words = null, cols = 0, rows = 0, clock = 0, drawn = -99;
+    function setup(W, H, dpr) {
+      S = Math.max(1, Math.round(PITCH * dpr));
+      cols = Math.floor(W / S); rows = Math.floor(H / S);
+      pic.width = cols * SS; pic.height = rows * SS;
+      sheet = new ImageData(W, H); words = new Uint32Array(sheet.data.buffer);
+      const c = document.createElement('canvas'); c.width = c.height = S;
+      const s = c.getContext('2d', { willReadFrequently: true });
+      s.fillStyle = '#f2f2f2';
+      stamps = Array.from({ length: LEVELS }, (_, i) => {
+        const v = i / (LEVELS - 1);
+        s.clearRect(0, 0, S, S); s.globalAlpha = 0.06 + 0.94 * v;
+        s.beginPath(); s.arc(S / 2, S / 2, S * (0.24 + 0.2 * v), 0, TAU); s.fill();
+        return new Uint32Array(s.getImageData(0, 0, S, S).data.buffer);
       });
     }
-    let fontsIn = 0, at = 0, last = -1, drawn = 0, shown = ROOM[0];
-    document.fonts?.ready.then(() => { fontsIn = 1; last = -1; });
 
     onFrame(card, (now, dt) => {
-      if (!asked) { asked = true; load().catch(() => {}); }
-      if (!film) return;
-      at = (at + dt * 0.012 * MOTION) % film.count;
-      const f = Math.floor(at);
+      clock += dt * MOTION;
       const { ctx, w, h, changed } = fit(canvas);
-      if (f === last && !changed && !(ptr.inside && now - drawn > 30)) return;   // nothing new to draw
-      last = f; drawn = now;
-      const W = canvas.width, H = canvas.height, dpr = W / w;
-      // as wide as the card, or (on a wide card) a little taller than it, in the middle; the record sits above the caption
-      const ch = Math.min(Math.max(h / ROWS, w / COLS / SHAPE), (h * 1.12) / ROWS), cw = ch * SHAPE;
-      const ox = (w - COLS * cw) * (w > h * 1.2 ? 0.5 : 0.42), oy = h * 0.925 - ROWS * ch;
-      const gw = Math.ceil(cw * dpr), gh = Math.ceil(ch * dpr), fade = w > COLS * cw + 4 ? 14 : 0;
-      cut(gw, gh, W, H);
-      const out = sheet.words, base = f * N, R2 = 70 * 70;
-      out.fill(0);
-      for (let r = 0; r < ROWS; r++) {
-        const y = oy + r * ch, py = Math.round(y * dpr);
-        if (py < 0 || py + gh > H) continue;
-        for (let c = 0; c < COLS; c++) {
-          let v = film.px[base + r * COLS + c];
-          const x = ox + c * cw, px = Math.round(x * dpr);
-          if (px < 0 || px + gw > W) continue;
-          if (ptr.inside) {   // the light follows the pointer, as it does on Ronie
-            const dx = x - ptr.x, dy = y - ptr.y, d2 = dx * dx + dy * dy;
-            if (d2 < R2) v += (1 - d2 / R2) * (v ? 7 : 2);
-          }
-          if (fade) v *= Math.min(1, (Math.min(c, COLS - 1 - c) + 1) / fade);   // it melts into the card at the sides
-          v = Math.min(15, Math.round(v));
-          if (!v) continue;
-          const st = stamps[v];
-          for (let q = 0, i = 0, o = py * W + px; q < gh; q++, o += W - gw) for (let z = 0; z < gw; z++, i++, o++) if (st[i]) out[o] = st[i];
+      if (w < 8 || h < 8 || (!changed && sheet && now - drawn < 30)) return;      // about 30 pictures a second
+      drawn = now;
+      const W = canvas.width, H = canvas.height;
+      if (changed || !sheet) setup(W, H, W / w);
+
+      // the turntable fills the card between the label and the caption
+      const dot = S / (W / w), R = Math.min((w - 28) / 2.34, (h - 112) / 2.52), k = (R / dot) * SS;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.fillStyle = '#000'; g.fillRect(0, 0, pic.width, pic.height);
+      g.setTransform(k, 0, 0, k, pic.width / 2, (((44 + h - 66) / 2 - R * 0.15) / dot) * SS);
+      g.lineCap = g.lineJoin = 'round'; PX = dot / R;
+      draw(9 + clock / 1000);
+      const src = g.getImageData(0, 0, pic.width, pic.height).data;
+
+      const ox = (W - cols * S) >> 1, oy = (H - rows * S) >> 1, R2 = 70 * 70;
+      words.fill(0);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        let v = 0;
+        for (let y = 0; y < SS; y++) for (let x = 0; x < SS; x++) v += src[((r * SS + y) * pic.width + c * SS + x) * 4];
+        v /= SS * SS * 255;
+        if (ptr.inside) {   // the light follows the pointer, as it does on the map
+          const dx = (c + 0.5) * dot - ptr.x, dy = (r + 0.5) * dot - ptr.y, d2 = dx * dx + dy * dy;
+          if (d2 < R2) v += (1 - d2 / R2) * 0.28;
         }
+        const st = stamps[Math.round(clamp(v, 0, 1) * (LEVELS - 1))];
+        for (let y = 0, q = 0, o = (oy + r * S) * W + ox + c * S; y < S; y++, o += W - S) for (let x = 0; x < S; x++, q++, o++) if (st[q]) words[o] = st[q];
       }
       ctx.putImageData(sheet, 0, 0);
-      const [, title, by] = CUTS.findLast((k) => f >= k[0]) || [0, ...ROOM];
-      if (title !== shown) { shown = title; cap.firstElementChild.textContent = title; cap.lastElementChild.textContent = by; }
     });
   }
 
@@ -1478,24 +1513,24 @@
     const pinsEl = $('.map-pins', card);
     const info = $('.map-info', card);
     const E = D.experience;
-    const B = D.mapBounds || { w: -130, e: 160, n: 74, s: -46 };
     const SP = 5; // dot pitch in px — smaller = more detailed coastline
     const COLORS = ['#c6f432', '#b18cff', '#ff7ab6', '#5eead4', '#ffb547', '#7cc4ff'];
     const colorOf = (i) => COLORS[i % COLORS.length];
 
     let rings = null, dots = [], key = '', W = 0, Hh = 0, base = null;
-    // the region drawn: mapBounds, stretched to the card; on phones (a tall, narrow card, where that squeezes the land)
-    // a region with the same scale both ways — the whole journey across, and as much north and south as the card allows
-    let V = B;
-    const PHONE = matchMedia('(max-width: 760px)');
+    // the region drawn: every stop with room around it, at one scale both ways (Mercator), so the land keeps its true
+    // shape whatever the card's; a wide or tall card just shows more of the world
+    const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (clamp(lat, -84, 84) * Math.PI) / 360)) * (180 / Math.PI);
+    const unmerc = (y) => (Math.atan(Math.exp((y * Math.PI) / 180)) * 360) / Math.PI - 90;
+    let V = null;
     const view = () => {
-      if (!PHONE.matches) return B;
-      const lons = E.map((e) => e.lon), lats = E.map((e) => e.lat);
-      const w = Math.min(...lons) - 14, e = Math.max(...lons) + 14;
-      const span = ((e - w) * Hh) / W, n = Math.min(82, (Math.min(...lats) + Math.max(...lats)) / 2 + span / 2);
-      return { w, e, n, s: n - span };
+      const lons = E.map((e) => e.lon), ys = E.map((e) => merc(e.lat));
+      const w = Math.min(...lons), e = Math.max(...lons), s = Math.min(...ys), n = Math.max(...ys);
+      const per = Math.max((e - w + 32) / W, (n - s + 50) / Hh);      // degrees to a pixel
+      const cx = (w + e) / 2, top = Math.min((n + s) / 2 + (per * Hh) / 2, merc(83));
+      return { w: cx - (per * W) / 2, e: cx + (per * W) / 2, top, per, n: unmerc(top), s: unmerc(top - per * Hh) };
     };
-    const proj = (lat, lon) => ({ x: ((lon - V.w) / (V.e - V.w)) * W, y: ((V.n - lat) / (V.n - V.s)) * Hh });
+    const proj = (lat, lon) => ({ x: (lon - V.w) / V.per, y: (V.top - merc(lat)) / V.per });
     loadLand().then((r) => { if (r) { rings = r; key = ''; } });
 
     // Rasterise the coastline once per size, then test each dot against the pixels.
@@ -1605,7 +1640,7 @@
           const r = { x: x + dx, y: y + dy, w: lw, h: lh };
           let score = Math.hypot(dx + lw / 2, dy + lh / 2) * 0.02; // prefer staying close to the pin
           if (r.x < 6 || r.y < 36 || r.x + lw > W - 6 || r.y + lh > Hh - 80) score += 40;
-          for (const q of placed) if (overlap(r, q)) score += 25;
+          for (const q of placed) if (overlap(r, q)) score += 400;
           score += crossesLine(r) * 3; // keep labels off the journey lines
           if (score < bestScore) { bestScore = score; best = [dx, dy]; }
         }
