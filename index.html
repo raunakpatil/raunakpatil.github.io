@@ -36,7 +36,7 @@
       d.classList.add(ronie || calm || handed ? 'no-intro' : 'intro-on');
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20261226171837">
+  <link rel="stylesheet" href="css/style.css?v=20261226172856">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -135,13 +135,13 @@
         </article>
 
         <a class="card card-juke" id="card-juke" href="/jukebox/" target="_blank" rel="noopener" aria-label="Jukebox: pick a record and watch it come alive (opens in a new tab)">
-          <video id="juke" poster="img/jukebox-tile.webp" data-src="media/jukebox-loop.mp4" width="720" height="848" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+          <video id="juke" poster="img/jukebox-tile.webp?v=2" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
           <span class="card-label">
             <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor"/><circle cx="8" cy="8" r=".8" fill="currentColor"/></svg>
             <span>Jukebox</span>
           </span>
           <span class="juke-info">
-            <span class="juke-t"><b>Pick a record</b><small>and watch it come alive ↗</small></span>
+            <span class="juke-t" id="juke-t"><b>Pick a record</b><small>and watch it come alive ↗</small></span>
           </span>
         </a>
 
@@ -421,8 +421,8 @@
     </div>
   </dialog>
 
-  <script src="js/data.js?v=20261226171837"></script>
-  <script src="js/main.js?v=20261226171837" defer></script>
-  <script src="js/track.js?v=20261226171837" defer></script>
+  <script src="js/data.js?v=20261226172856"></script>
+  <script src="js/main.js?v=20261226172856" defer></script>
+  <script src="js/track.js?v=20261226172856" defer></script>
 </body>
 </html>

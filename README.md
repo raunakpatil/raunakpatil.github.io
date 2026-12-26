@@ -243,3 +243,9 @@ deploying. HQ shows how often each link was followed. The `/ai-tools` pages are 
 The tables create themselves on the first event. Until the database exists the worker simply ignores the beacon.
 Since the site now records names, emails and approximate locations, the site should say so (a line in Ronie's
 first message or the footer, e.g. "This site keeps anonymous visit statistics and what you tell Ronie").
+
+### The jukebox tile
+The dashboard's jukebox films (`media/jukebox-tile*.mp4`) were rendered from the real scene in
+[raunakpatil/jukebox](https://github.com/raunakpatil/jukebox). The panther in *All The Stars* is based on
+[black panther](https://sketchfab.com/3d-models/black-panther-7fca11c89cca4362a525c891a8345112) by kenchoo, itself based on a
+model by NMC BC, both CC BY 4.0, modified.

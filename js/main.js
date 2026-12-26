@@ -485,16 +485,36 @@
   }
 
   /* ---------- the jukebox card ---------- */
-  // A silent loop of the jukebox itself. It's fetched only once the card is on screen, and plays only while it is;
-  // with reduced motion or data saver on, its still picture stays.
+  // A silent film of the jukebox itself: the room with its record going round, then a second of each record's world, and
+  // back. The caption names the record while it's up. There's a tall cut and a wide one (for tablets, where the card is as
+  // wide as the page). Fetched only once the card is on screen, played only while it is; with reduced motion or data
+  // saver on, the still picture of the room stays.
   function initJuke() {
-    const v = $('#juke');
-    if (!v || !MOTION || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) { v.pause(); return; }
-      if (!v.src) v.src = v.dataset.src;
+    const v = $('#juke'), cap = $('#juke-t');
+    if (!v) return;
+    const wide = matchMedia('(min-width: 621px) and (max-width: 1180px)');
+    const still = !MOTION || navigator.connection?.saveData || !('IntersectionObserver' in window);
+    const ROOM = ['Pick a record', 'and watch it come alive ↗'];
+    const CUTS = [[8.75, 'Nightcall', 'Kavinsky'], [10, 'Let It Happen', 'Tame Impala'], [11.25, 'Veridis Quo', 'Daft Punk x The Weeknd'],
+      [12.5, 'Rumble', 'Skrillex, Fred again.. & Flowdan'], [13.75, 'All The Stars', 'Kendrick Lamar & SZA'], [15, ...ROOM]];
+    let seen = false, shown = ROOM[0], timer = 0;
+    const caption = () => {
+      const [, title, by] = CUTS.findLast((c) => v.currentTime >= c[0]) || [0, ...ROOM];
+      if (title === shown) return;
+      shown = title;
+      cap.firstElementChild.textContent = title; cap.lastElementChild.textContent = by;
+    };
+    const play = () => {
+      clearInterval(timer);
+      if (!seen || still) { v.pause(); return; }
+      if (!v.src) v.src = `media/jukebox-tile${wide.matches ? '-wide' : ''}.mp4`;
       v.play().catch(() => {});
-    }, { threshold: 0.1 }).observe(v);
+      timer = setInterval(caption, 80);
+    };
+    const dress = () => { v.poster = `img/jukebox-tile${wide.matches ? '-wide' : ''}.webp?v=2`; if (v.src) { v.removeAttribute('src'); v.load(); } play(); };
+    if (wide.matches) dress();
+    wide.addEventListener('change', dress);
+    if (!still) new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }, { threshold: 0.1 }).observe(v);
   }
 
   /* ---------- card 1: hello + Ronie as a hologram ---------- */
