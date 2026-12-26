@@ -484,103 +484,17 @@
     addEventListener('hashchange', () => setOpen(false));
   }
 
-  /* ---------- the jukebox card: a turntable made of text ---------- */
-  // The Night Drive Jukebox in the dashboard's own greys: a record whose grooves are words, going round, with a small city
-  // standing on it that moves like an equaliser and a car driving home. Hover and the windows light up in colour.
+  /* ---------- the jukebox card ---------- */
+  // A silent loop of the jukebox itself. It's fetched only once the card is on screen, and plays only while it is;
+  // with reduced motion or data saver on, its still picture stays.
   function initJuke() {
-    const card = $('#card-juke'), canvas = $('#juke');
-    if (!card || !canvas) return;
-    const ptr = trackPointer(card);
-    const TILT = 0.68, PINK = '#ff70f3';
-    const WORDS = ['nightcall', 'let it happen', 'veridis quo', 'rumble', 'all the stars', 'night drive', 'needle', 'vinyl', 'home'];
-    const rnd = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-    const city = [];
-    [[0.1, 4], [0.27, 9], [0.44, 13]].forEach(([r, n], ring) => {
-      for (let i = 0; i < n; i++) {
-        const id = ring * 20 + i;
-        city.push({ id, r, a: (i / n) * TAU + ring * 0.4 + rnd(id) * 0.12, w: 0.085 + rnd(id + 50) * 0.035, h: (1.12 - ring * 0.34) * (0.62 + rnd(id + 90) * 0.5), hue: (i / n) * 360 });
-      }
-    });
-    let spin = 0, lit = 0;
-    onFrame(card, (now, dt) => {
-      const { ctx, w, h } = fit(canvas);
-      ctx.clearRect(0, 0, w, h);
-      const t = MOTION * now / 1000;
-      spin += dt * 0.00022 * MOTION;
-      lit += ((ptr.inside ? 1 : 0) - lit) * Math.min(1, dt / 260);
-      const R = Math.min(w * 0.44, h * 0.4), cx = w / 2, cy = h * 0.575;
-      const at = (r, a, z) => [cx + Math.cos(a) * r * R, cy + Math.sin(a) * r * R * TILT - (z || 0) * R];
-      const ring = (r, z) => { ctx.beginPath(); ctx.ellipse(cx, cy + (z || 0), r * R, r * R * TILT, 0, 0, TAU); ctx.stroke(); };
-
-      // the platter: two thin edges, with the strobe dots of a turntable running between them
-      ctx.lineWidth = 1; ctx.strokeStyle = '#f2f2f2';
-      ctx.globalAlpha = 0.4; ring(1.04); ctx.globalAlpha = 0.16; ring(1.04, 9);
-      ctx.fillStyle = '#f2f2f2';
-      for (let i = 0; i < 90; i++) {
-        const a = (i / 90) * TAU + spin;
-        if (Math.sin(a) < 0.02) continue;
-        const [x, y] = at(1.04, a);
-        ctx.globalAlpha = 0.55 * Math.sin(a); ctx.fillRect(x - 1, y + 3, 2, 4);
-      }
-
-      // the grooves: words, brighter where the light catches the vinyl
-      ctx.font = '8px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const rows = Math.max(5, Math.round((R * 0.42) / 8.5));
-      for (let k = 0; k < rows; k++) {
-        const r = 0.56 + (k / (rows - 1)) * 0.42;
-        const n = Math.floor((TAU * r * R) / 6.4);
-        const text = `${WORDS[k % WORDS.length]} · ${WORDS[(k * 2 + 3) % WORDS.length]} ··· `;
-        for (let i = 0; i < n; i++) {
-          const c = text[i % text.length];
-          if (c === ' ') continue;
-          const a = (i / n) * TAU + spin + k * 0.7;
-          const [x, y] = at(r, a);
-          const shine = Math.pow(Math.abs(Math.cos(a - 0.75)), 14);
-          ctx.globalAlpha = 0.17 + shine * 0.65;
-          ctx.fillText(c, x, y);
-        }
-      }
-
-      // the car going home: a pink tail and a white nose
-      for (let i = 12; i >= 0; i--) {
-        const [x, y] = at(0.62, -t * 0.55 + i * 0.045 + 1.2);
-        ctx.globalAlpha = i ? 0.55 * (1 - i / 13) : 1;
-        ctx.fillStyle = i ? PINK : '#fff';
-        ctx.beginPath(); ctx.arc(x, y, i ? 1.3 : 2.2, 0, TAU); ctx.fill();
-      }
-
-      // the city, far side first
-      ctx.font = '7px "JetBrains Mono", monospace';
-      const order = city.map((b) => ({ b, a: b.a + spin })).sort((p, q) => Math.sin(p.a) * p.b.r - Math.sin(q.a) * q.b.r);
-      for (const { b, a } of order) {
-        const [x, y] = at(b.r, a);
-        const beat = 0.8 + 0.2 * Math.sin(t * (2.1 + rnd(b.id) * 2.4) + b.id);
-        const bw = Math.max(11, b.w * R * 1.35), bh = b.h * R * beat, near = 0.55 + 0.45 * (Math.sin(a) * b.r * 2 * 0.5 + 0.5);
-        const x0 = x - bw / 2, y0 = y - bh;
-        ctx.globalAlpha = 1; ctx.fillStyle = '#151515'; ctx.fillRect(x0, y0, bw, bh);
-        ctx.strokeStyle = '#f2f2f2'; ctx.globalAlpha = 0.34 * near; ctx.strokeRect(x0 + 0.5, y0 + 0.5, bw - 1, bh - 1);
-        const cols = Math.max(2, Math.floor((bw - 3) / 5)), step = (bw - 3) / cols;
-        for (let row = 0; row * 7 + 8 < bh; row++) {
-          for (let c = 0; c < cols; c++) {
-            const v = rnd(b.id * 31 + row * 7 + c * 3 + Math.floor(t * 0.4 + rnd(b.id + row + c) * 5));
-            const on = v > 0.45, accent = v > 0.94;
-            ctx.fillStyle = lit > 0.02 && on ? `hsl(${b.hue} ${Math.round(85 * lit)}% ${Math.round(92 - 24 * lit)}%)` : accent ? PINK : '#f2f2f2';
-            ctx.globalAlpha = near * (on ? 0.9 : 0.16);
-            ctx.fillText(on ? '#' : '.', x0 + 1.5 + step * (c + 0.5), y - 5 - row * 7);
-          }
-        }
-      }
-
-      // the tonearm, from its base at the back right to the outer groove
-      const [bx, by] = [cx + R * 0.88, cy - R * 0.95], [nx, ny] = at(0.86, 0.42);
-      ctx.strokeStyle = '#f2f2f2'; ctx.fillStyle = '#151515'; ctx.lineCap = 'round';
-      ctx.globalAlpha = 0.9; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + R * 0.07, cy - R * 0.1, nx, ny); ctx.stroke();
-      ctx.lineWidth = 1;
-      for (const q of [0.13, 0.07]) { ctx.beginPath(); ctx.ellipse(bx, by, R * q, R * q * 0.62, 0, 0, TAU); if (q > 0.1) ctx.fill(); ctx.stroke(); }
-      ctx.fillStyle = PINK; ctx.beginPath(); ctx.arc(nx, ny, 2.6, 0, TAU); ctx.fill();
-      ctx.globalAlpha = 1;
-    });
+    const v = $('#juke');
+    if (!v || !MOTION || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { v.pause(); return; }
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+    }, { threshold: 0.1 }).observe(v);
   }
 
   /* ---------- card 1: hello + Ronie as a hologram ---------- */
