@@ -21,7 +21,8 @@ main{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><h1>Memories</h1><a href="/">raunakpatil.com</a></header>
-<main><a class="memory" href="24-bloomsbury-close/"><img src="img/24.webp?v=4" alt="A brown front door numbered 24, standing alone in the dark" width="880" height="1100"><h2>24 Bloomsbury Close</h2></a></main>
+<main><a class="memory" href="24-bloomsbury-close/"><img src="img/24.webp?v=4" alt="A brown front door numbered 24, standing alone in the dark" width="880" height="1100"><h2>24 Bloomsbury Close</h2></a>
+<a class="memory" href="st-andrews-garden/"><img src="img/st-andrews-garden.webp?v=1" alt="A plain cream door standing alone in the dark" width="880" height="1100"><h2>St Andrews Garden</h2></a></main>
 <script>
 document.querySelectorAll('.memory').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=a.href,480)}));
 addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
