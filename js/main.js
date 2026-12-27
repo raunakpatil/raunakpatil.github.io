@@ -243,7 +243,7 @@
   }
   $('.modal-close').addEventListener('click', closeDetail);
   // (however it closes, a film in it stops)
-  modal.addEventListener('close', () => { $$('#detail-media video').forEach((v) => v.pause()); });
+  modal.addEventListener('close', () => { if (!modal.open) $$('#detail-media video').forEach((v) => v.pause()); });   // (the event can come late, with the next project's film already playing)
   $('#detail-demo').addEventListener('click', (e) => { if (e.currentTarget.getAttribute('href').startsWith('#')) closeDetail(); });
   modal.addEventListener('click', (e) => { if (e.target === modal) closeDetail(); });
   modal.addEventListener('cancel', (e) => { e.preventDefault(); closeDetail(); });

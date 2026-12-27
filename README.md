@@ -247,3 +247,11 @@ first message or the footer, e.g. "This site keeps anonymous visit statistics an
 ### The jukebox tile
 The dashboard's jukebox is a turntable drawn live in dots by `initJuke` in `js/main.js`; it opens
 [raunakpatil/jukebox](https://github.com/raunakpatil/jukebox).
+
+### The project films
+Every project's card plays a short film when it's opened (`video` / `videoPoster` in `js/data.js`, files in `media/films`). They're
+built from the projects' own screens with HyperFrames and GSAP; the sources, scores and render scripts are kept outside this repo.
+The four opening stills (night flight, parcel, resumes, iceberg) were generated with Google Flow; the ship is the app's own 3D model.
+Sound effects: Pixabay (Pixabay Content License). The panther in the Jukebox film is based on
+[black panther](https://sketchfab.com/3d-models/black-panther-7fca11c89cca4362a525c891a8345112) by kenchoo, itself based on a model by
+NMC BC, both CC BY 4.0, modified.

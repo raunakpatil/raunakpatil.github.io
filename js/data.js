@@ -113,6 +113,7 @@ window.PORTFOLIO = {
   projects: [
     {
       title: 'Ronie: 3D AI Agent', category: 'AI Agents', year: 2026, image: 'img/projects/ronie.webp?v=5', imageMobile: 'img/projects/ronie-mobile.webp?v=2', tunnelImage: 'img/tunnel/ronie.webp?v=2', tunnelImageMobile: 'img/tunnel/ronie-mobile.webp?v=2', colors: ['#ff7a1a', '#7c5cff'],
+      video: 'media/films/ronie.mp4', videoPoster: 'media/films/ronie.webp',
       tags: ['three.js', 'WebGPU', 'Paradee TTS', 'Cloudflare Workers', 'Gemini', 'Blender'],
       description: "The 3D AI agent who lives on this website: he answers visitors' questions from real facts only, speaks in a neural voice that runs on their own GPU, reacts with 23 expressions and 23 moves I authored in Blender with Python, and plays a mind-reading game, free to run. Works with any 3D character; the code is an open template.",
       link: 'https://github.com/raunakpatil/ronie-3d-ai-website-agent', linkText: 'See the case study ↗',
@@ -128,6 +129,7 @@ window.PORTFOLIO = {
     },
     {
       title: 'Ronie Pocket: Offline AI on Your Phone', aka: ['Ronie Pocket'], category: 'App', year: 2026, image: 'img/projects/ronie-pocket.webp', imageMobile: 'img/projects/ronie-pocket-mobile.webp', tunnelImage: 'img/tunnel/ronie-pocket.webp', tunnelImageMobile: 'img/tunnel/ronie-pocket-mobile.webp',
+      video: 'media/films/pocket.mp4', videoPoster: 'media/films/pocket.webp',
       colors: ['#8b5cff', '#ff2bd6'],
       tags: ['Kotlin', 'Jetpack Compose', 'llama.cpp', 'Gemma 4', 'Vulkan', 'Stable Diffusion'],
       description: 'An AI assistant and image generator that runs entirely on your phone: Gemma 4 on the phone\'s own GPU through llama.cpp and Vulkan, ready in about 5 seconds, with on-device drawing, voice, encrypted memory, reminders and tools, and optional private web search. No account, no cloud, no tracking, and it works in flight mode.',
@@ -137,6 +139,7 @@ window.PORTFOLIO = {
     },
     {
       title: 'Olist E-Commerce Data Warehouse', aka: ['Olist', 'data warehouse'], category: 'Data Engineering', year: 2026, image: 'img/projects/olist-warehouse.webp', imageMobile: 'img/projects/olist-warehouse-mobile.webp', tunnelImage: 'img/tunnel/olist-warehouse.webp', tunnelImageMobile: 'img/tunnel/olist-warehouse-mobile.webp',
+      video: 'media/films/olist.mp4', videoPoster: 'media/films/olist.webp',
       colors: ['#2f80ed', '#e5484d'],
       tags: ['PostgreSQL', 'SQL', 'dbt', 'Dagster', 'Python', 'Docker'],
       description: 'An end-to-end SQL data warehouse on about 100k real orders from Olist, a Brazilian marketplace: raw CSVs loaded into PostgreSQL, tested by an 80-check data-quality framework, modelled into a star schema that reconciles to the cent, analysed with cohorts, RFM and LTV, tuned with indexes and materialized views (up to about 6,000 times faster), rebuilt in dbt with 88 passing tests, and turned into a dashboard. Its headline finding: a late delivery drops the average review from 4.29 to 2.27 stars.',
@@ -146,6 +149,7 @@ window.PORTFOLIO = {
     },
     {
       title: 'Jukebox', category: 'Website', year: 2026, image: 'img/projects/jukebox.webp', imageMobile: 'img/projects/jukebox-mobile.webp', tunnelImage: 'img/tunnel/jukebox.webp', tunnelImageMobile: 'img/tunnel/jukebox-mobile.webp',
+      video: 'media/films/jukebox.mp4', videoPoster: 'media/films/jukebox.webp',
       colors: ['#ff3d9a', '#7c5cff'],
       tags: ['three.js', 'WebGL', 'GLSL', 'JavaScript', 'Web Audio', 'SoundCloud'],
       description: 'A turntable at night, with everything on screen drawn from text. Pick a record, the needle drops and the vinyl comes alive in time with the song: a city with a car driving home for Nightcall, liquid for Let It Happen, melting chrome for Veridis Quo, a crowd for Rumble and a panther for All The Stars. The music streams from SoundCloud, and the vinyl crackle is made in the browser.',
@@ -154,6 +158,7 @@ window.PORTFOLIO = {
     },
     {
       title: 'Radar: Best AI Tools', aka: ['Radar', 'Best AI Tools on the Radar'], category: 'Website', year: 2026, image: 'img/projects/radar.webp', imageMobile: 'img/projects/radar-mobile.webp', tunnelImage: 'img/tunnel/radar.webp', tunnelImageMobile: 'img/tunnel/radar-mobile.webp',
+      video: 'media/films/radar.mp4', videoPoster: 'media/films/radar.webp',
       colors: ['#ff7a1a', '#7cc4ff'],
       tags: ['JavaScript', 'Cloudflare Workers', 'Workers AI', 'GitHub Actions', 'SEO', 'Open data'],
       description: 'The best AI tools on the radar, updated every week: 6,300+ AI tools ranked by category, a Top 50 and new releases, plus the latest AI news and the open models trending on Hugging Face. Ask it what you need in plain words and it suggests the tools that fit, even with typos. Rebuilt twice a week by GitHub Actions, with 1,200 pages for search engines and an open list on GitHub.',
@@ -162,6 +167,7 @@ window.PORTFOLIO = {
     },
     {
       title: 'Zeul: Wallpaper App', aka: ['Zeul'], category: 'App', year: 2026, image: 'img/projects/zeul.webp', imageMobile: 'img/projects/zeul-mobile.webp', tunnelImage: 'img/tunnel/zeul.webp', tunnelImageMobile: 'img/tunnel/zeul-mobile.webp', colors: ['#eb6834', '#111111'],
+      video: 'media/films/zeul.mp4', videoPoster: 'media/films/zeul.webp',
       tags: ['Kotlin', 'Jetpack Compose', 'Supabase', 'Edge Functions', 'Android'],
       description: 'A free, open-source Android wallpaper app: hand-picked HD and AMOLED wallpapers, a For You feed that learns your style, search with colour filters, community uploads with built-in moderation, and an auto wallpaper changer, in a soft, tactile UI with a hamster mascot. Open source (GPL-3.0).',
       link: 'https://github.com/raunakpatil/ZeulWallpaperApp',
@@ -169,12 +175,14 @@ window.PORTFOLIO = {
     },
     {
       title: 'YouTube Agentic AI Studio', category: 'AI Agents', year: 2026, image: 'img/projects/youtube-agentic-ai-studio.webp', imageMobile: 'img/projects/youtube-agentic-ai-studio-mobile.webp', tunnelImage: 'img/tunnel/youtube-agentic-ai-studio.webp', tunnelImageMobile: 'img/tunnel/youtube-agentic-ai-studio-mobile.webp', colors: ['#c6f432', '#7c5cff'],
+      video: 'media/films/youtube-studio.mp4', videoPoster: 'media/films/youtube-studio.webp',
       tags: ['Python', 'Gemini', 'LangChain', 'Edge TTS', 'YouTube API'],
       description: 'A 100% free AI pipeline that researches, scripts, narrates, animates and auto-uploads faceless YouTube videos, one command, zero cost per video. 96★ on GitHub.',
       link: 'https://github.com/raunakpatil/youtube-agentic-ai-studio',
     },
     {
       title: 'ResRescue', category: 'App', year: 2026, image: 'img/projects/resrescue.webp', imageMobile: 'img/projects/resrescue-mobile.webp', tunnelImage: 'img/tunnel/resrescue.webp', tunnelImageMobile: 'img/tunnel/resrescue-mobile.webp', colors: ['#7c5cff', '#22d3ee'],
+      video: 'media/films/resrescue.mp4', videoPoster: 'media/films/resrescue.webp',
       tags: ['React 18', 'Electron', 'Gemini API', 'Vite', 'Tailwind'],
       description: 'A free AI-powered app, in your browser or on Windows, that rewrites your resume to beat Applicant Tracking Systems, finds skill gaps, writes cover letters and exports pixel-perfect PDF & DOCX. The Windows app also searches job boards.',
       link: 'https://github.com/raunakpatil/Resrescue-ats-resume-optimizer',
@@ -182,12 +190,14 @@ window.PORTFOLIO = {
     },
     {
       title: 'TriviaFlux', category: 'App', year: 2026, image: 'img/projects/triviaflux.webp', imageMobile: 'img/projects/triviaflux-mobile.webp', tunnelImage: 'img/tunnel/triviaflux.webp', tunnelImageMobile: 'img/tunnel/triviaflux-mobile.webp', colors: ['#ff4fd8', '#22d3ee'],
+      video: 'media/films/triviaflux.mp4', videoPoster: 'media/films/triviaflux.webp',
       tags: ['Next.js 15', 'TypeScript', 'Firebase', 'Genkit'],
       description: 'An AI-powered trivia game with Genkit-generated questions, four game modes, real-time leaderboards, a cyberpunk UI and a full Android APK release.',
       link: 'https://github.com/raunakpatil/triviaflux',
     },
     {
       title: 'Titanic Survival Predictor', category: 'Dashboard', year: 2026, image: 'img/projects/titanic-survival-predictor.webp', imageMobile: 'img/projects/titanic-survival-predictor-mobile.webp', tunnelImage: 'img/tunnel/titanic-survival-predictor.webp', tunnelImageMobile: 'img/tunnel/titanic-survival-predictor-mobile.webp', colors: ['#3b82f6', '#5eead4'],
+      video: 'media/films/titanic.mp4', videoPoster: 'media/films/titanic.webp',
       tags: ['XGBoost', 'SHAP', 'Streamlit', 'Plotly'],
       description: 'An interactive ML explainability dashboard: survival prediction, passenger search, a fairness audit and model insights powered by XGBoost and SHAP.',
       link: 'https://github.com/raunakpatil/titanic-survival-predictor',
@@ -195,6 +205,7 @@ window.PORTFOLIO = {
     },
     {
       title: 'Interdimensional Cable', category: 'Website', year: 2026, image: 'img/projects/interdimensional-cable.webp', imageMobile: 'img/projects/interdimensional-cable-mobile.webp', tunnelImage: 'img/tunnel/interdimensional-cable.webp', tunnelImageMobile: 'img/tunnel/interdimensional-cable-mobile.webp', colors: ['#4ade80', '#a78bfa'],
+      video: 'media/films/interdimensional-cable.mp4', videoPoster: 'media/films/interdimensional-cable.webp',
       tags: ['Vanilla JS', 'Canvas', 'Web Audio API', 'YouTube API'],
       description: 'A nostalgic analog-TV simulator inspired by Rick and Morty, no algorithm, no grid, just a non-stop stream of curated rabbit holes behind a CSS CRT and a 60fps canvas static engine.',
       link: 'https://raunakpatil.github.io/InterdimentionalCable/',
