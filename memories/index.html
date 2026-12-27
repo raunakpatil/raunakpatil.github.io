@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Memories · Raunak Patil</title>
+<meta name="description" content="Places I have lived, rebuilt so I can walk back into them.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#ece6da;--dim:#8d877c;--warm:#f0b468}
+*{box-sizing:border-box}html{background:#000;color-scheme:dark}body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:400 16px/1.5 "Inter Tight",system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px);transition:opacity .5s}
+body.leaving{opacity:0}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px}h1{font:400 clamp(44px,8vw,96px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header a{color:var(--dim);text-decoration:none;white-space:nowrap}header a:hover{color:var(--ink)}
+main{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2.4vw,32px);align-content:start;margin-top:clamp(36px,7vh,84px)}
+.memory{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;background:#050505;outline:1px solid #ffffff1a;outline-offset:-1px;transition:outline-color .5s}
+.memory img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(.95);transform:scale(1.01);transition:filter .9s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.memory::after{content:"";position:absolute;inset:74% 0 0;background:linear-gradient(#0000,#000c)}
+.memory h2{position:absolute;z-index:1;left:20px;right:20px;bottom:16px;margin:0;font:400 clamp(26px,3vw,34px)/1.1 "Instrument Serif",Georgia,serif}
+.memory:hover img,.memory:focus-visible img{filter:brightness(1.25);transform:scale(1.07)}.memory:hover{outline-color:#f0b46866}.memory:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Memories</h1><a href="/">raunakpatil.com</a></header>
+<main><a class="memory" href="24-bloomsbury-close/"><img src="img/24.webp?v=4" alt="A brown front door numbered 24, standing alone in the dark" width="880" height="1100"><h2>24 Bloomsbury Close</h2></a></main>
+<script>
+document.querySelectorAll('.memory').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=a.href,480)}));
+addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
+</script></body></html>
