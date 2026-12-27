@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Room 3 Bold Street</title>
+<style>
+:root{--ink:#e9e4da;--dim:#9b968c;--line:#ffffff24;--panel:#0b0c10cc;--warm:#f0b468}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas#c.drag{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#rooms{left:16px;top:16px;display:flex;flex-wrap:wrap;gap:2px;padding:4px;max-width:calc(100vw - 32px)}
+#rooms button{padding:7px 11px;border-radius:5px;color:var(--dim);white-space:nowrap}#rooms button:hover{color:var(--ink);background:#ffffff14}#rooms button.on{color:#14110b;background:var(--warm)}
+#tools{right:16px;bottom:16px;display:flex;gap:2px;padding:4px}
+#tools button{padding:8px 13px;border-radius:5px}#looks{display:flex;gap:2px}#clar{display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--dim)}#clar[hidden]{display:none}#clar input{width:96px;accent-color:var(--warm)}.sep{width:1px;background:var(--line);margin:4px 4px}#tools button:hover{background:#ffffff14}#tools button[aria-pressed=true]{background:#ffffff26}
+#map{left:16px;bottom:16px;padding:6px;line-height:0}#map canvas{cursor:crosshair;border-radius:4px;display:block}
+#start{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;text-align:center;background:#000;transition:opacity .9s,background 1.6s;padding:24px 24px max(5vh,28px);pointer-events:none}#start.ready{background:#0000}#start button{pointer-events:auto}#start.gone button{pointer-events:none}
+#rooms,#map,#tools{display:none!important}
+body.still .panel,body.still #start{display:none!important}
+body.lobby .panel{opacity:0;pointer-events:none}.panel{transition:opacity 1.2s}
+#skip{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));z-index:3;color:#c4beb2;padding:10px 16px;border-radius:7px;background:#0007;border:1px solid #ffffff26}#skip:hover{color:var(--ink);border-color:#ffffff59}#skip[hidden]{display:none}
+#hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px;color:#c4beb2;opacity:0;transition:opacity .8s;pointer-events:none;text-align:center;width:max-content;max-width:calc(100vw - 32px)}#hint.on{opacity:1}
+#back{position:fixed;right:16px;top:16px;padding:11px 15px;color:var(--ink);text-decoration:none;font-size:14px}#back[hidden]{display:none}body.lobby #back.panel{opacity:.75;pointer-events:auto;background:none;border-color:transparent}
+#start.gone{opacity:0;pointer-events:none}#start h1{font-weight:300;font-size:clamp(30px,6vw,56px);margin:0 0 8px;letter-spacing:-.02em}
+#start p{margin:0 0 26px;color:#c4beb2;max-width:44ch}#go{color:var(--ink);border:1px solid #ffffff3d;background:#0008;padding:12px 26px;border-radius:7px;font-size:16px;transition:border-color .2s,background .2s}#go:hover{border-color:var(--warm);background:#1a1206}#go:disabled{border-color:transparent;color:#9b968c;cursor:default;background:none}
+kbd{font:600 12px "Segoe UI",system-ui;border:1px solid #ffffff3d;border-radius:4px;padding:1px 6px;color:var(--ink)}
+#stick{position:fixed;width:110px;height:110px;border-radius:50%;border:1px solid #ffffff4d;display:none;transform:translate(-50%,-50%);pointer-events:none}#stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffffff4d}
+@media(pointer:coarse){#hint .desk{display:none}}@media(pointer:fine){#hint .touch{display:none}}
+@media(max-width:1000px){#map{bottom:76px!important}}
+@media(max-width:700px){#rooms{top:auto!important;bottom:76px}#map{bottom:134px!important}#back{top:12px;right:12px}#rooms{flex-wrap:nowrap;overflow-x:auto;right:16px}#map canvas{width:104px!important;height:auto!important}.desk,#clar,#walls,.sep{display:none!important}#tools{left:16px;right:16px;display:flex;justify-content:space-between}#tools button{white-space:nowrap;padding:8px 9px}#rooms{scrollbar-width:none}#rooms::-webkit-scrollbar{display:none}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="3D view of the house"></canvas>
+<nav id="rooms" class="panel" aria-label="Jump to a room"></nav>
+<div id="map" class="panel"><canvas id="m" aria-label="Floor plan, click to go there"></canvas></div>
+<div id="tools" class="panel"><span id="looks" role="group" aria-label="Look"><button data-l="memory">Memory</button><button data-l="clean">Clean</button><button data-l="splat">Photo</button><button data-l="real">Points</button><button data-l="glow">Glow</button></span><label id="clar" title="From dream to real">Clarity<input id="cl" type="range" min="0" max="1" step="0.01" value="0"></label><i class="sep"></i><button id="fd" hidden title="F">Open front door</button><button id="tour" aria-pressed="false" title="T">Guided tour</button><button id="walls" class="desk" aria-pressed="true" title="N">Walls</button></div>
+<div id="stick"><i></i></div>
+<div id="hint"><span class="desk"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to walk, click and move the mouse to look, <kbd>Shift</kbd> to hurry, <kbd>Esc</kbd> to free the mouse</span><span class="touch">Left thumb to walk, right thumb to look around</span></div>
+<a id="back" class="panel" href="../" hidden>Memories</a>
+<button id="skip" hidden>Skip the tour</button>
+<div id="start"><button id="go" disabled>Loading…</button></div>
+<script type="module" src="app.js?v=9911ea1f"></script></body></html>
