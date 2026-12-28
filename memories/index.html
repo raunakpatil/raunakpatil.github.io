@@ -16,18 +16,18 @@ main::after{content:"";flex:0 0 var(--pad)}.fits main{scroll-snap-type:none;over
 .memory{position:relative;flex:0 0 var(--pitch);scroll-snap-align:center;scroll-snap-stop:always;color:inherit;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
 .memory h2{position:absolute;top:var(--name);left:-14px;right:-14px;margin:0;text-align:center;font:inherit;font-size:clamp(25px,3.7vh,38px);line-height:1.1;letter-spacing:-.01em;opacity:.62;transition:opacity .5s,color .5s;text-wrap:balance}
 .memory.on h2,.memory:hover h2{opacity:1}.memory:focus-visible h2{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--warm)}
-.memory img{display:none}.leaving h1,.leaving h2{opacity:0!important}.leaving main{pointer-events:none}
+canvas{transition:opacity .45s 1.2s}.leaving canvas{opacity:0}.memory img{display:none}.leaving h1,.leaving h2{opacity:0!important}.leaving main{pointer-events:none}
 /* without 3D: the doors as pictures */
 .flat canvas{display:none}.flat .memory img{display:block;position:absolute;left:0;top:18vh;width:100%;height:58vh;object-fit:cover}.flat{--name:79vh}
-@media(prefers-reduced-motion:reduce){h1,.memory h2{transition:none}}
+@media(prefers-reduced-motion:reduce){h1,canvas,.memory h2{transition:none}}
 </style></head><body>
 <canvas aria-hidden="true"></canvas>
 <h1>Memories</h1>
 <main>
-<a class="memory" href="24-bloomsbury-close/" data-n="26595" data-signs="img/sign.webp?v=1,-.012,1.52,.34,.169;img/plate.webp?v=1,-.012,1.02,.34,.082" data-hinge="1" data-base=".42,.22,.12" data-light="1,.56,.20"><img src="img/24.webp?v=5" alt="" loading="lazy"><h2>24 Bloomsbury Close</h2></a>
+<a class="memory" href="24-bloomsbury-close/" data-n="26595" data-signs="img/sign.webp?v=1,.012,1.52,.34,.169;img/plate.webp?v=1,.012,1.02,.34,.082" data-hinge="-1" data-base=".42,.22,.12" data-light="1,.56,.20"><img src="img/24.webp?v=5" alt="" loading="lazy"><h2>24 Bloomsbury Close</h2></a>
 <a class="memory" href="st-andrews-garden/" data-n="26000" data-hinge="-1" data-base=".66,.61,.52" data-light="1,.36,.50"><img src="img/st-andrews-garden.webp?v=1" alt="" loading="lazy"><h2>St Andrews Garden</h2></a>
 <a class="memory" href="room-3-bold-street/" data-n="26000" data-hinge="-1" data-base=".60,.65,.72" data-light=".50,.42,1"><img src="img/room-3-bold-street.webp?v=2" alt="" loading="lazy"><h2>Bold Street</h2></a>
 </main>
-<script type="module" src="home.js?v=1"></script>
+<script type="module" src="home.js?v=2"></script>
 <noscript><style>canvas{display:none}.memory img{display:block;position:absolute;top:18vh;width:100%;height:58vh;object-fit:cover}</style></noscript>
 </body></html>
