@@ -1,30 +1,33 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Memories · Raunak Patil</title>
+<title>Memories</title>
 <meta name="description" content="Places I have lived, rebuilt so I can walk back into them.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#020308">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#ece6da;--dim:#8d877c;--warm:#f0b468}
-*{box-sizing:border-box}html{background:#000;color-scheme:dark}body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:400 16px/1.5 "Inter Tight",system-ui,sans-serif;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px);transition:opacity .5s}
-body.leaving{opacity:0}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:24px}h1{font:400 clamp(44px,8vw,96px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
-header a{color:var(--dim);text-decoration:none;white-space:nowrap}header a:hover{color:var(--ink)}
-main{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2.4vw,32px);align-content:start;margin-top:clamp(36px,7vh,84px)}
-.memory{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;background:#050505;outline:1px solid #ffffff1a;outline-offset:-1px;transition:outline-color .5s}
-.memory img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:brightness(.95);transform:scale(1.01);transition:filter .9s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.memory::after{content:"";position:absolute;inset:74% 0 0;background:linear-gradient(#0000,#000c)}
-.memory h2{position:absolute;z-index:1;left:20px;right:20px;bottom:16px;margin:0;font:400 clamp(26px,3vw,34px)/1.1 "Instrument Serif",Georgia,serif}
-.memory:hover img,.memory:focus-visible img{filter:brightness(1.25);transform:scale(1.07)}.memory:hover{outline-color:#f0b46866}.memory:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--ink:#efe9dd;--warm:#f0b468;--pitch:300px;--pad:0px;--name:80vh}
+*{box-sizing:border-box}html{background:#020308;color-scheme:dark}body{margin:0;height:100vh;height:100dvh;overflow:hidden;color:var(--ink);font:400 18px/1.3 "Instrument Serif",Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1{position:fixed;z-index:2;left:0;right:0;top:max(clamp(20px,4.6vh,52px),env(safe-area-inset-top));margin:0;text-align:center;font:inherit;font-size:clamp(46px,8.4vh,92px);line-height:1;letter-spacing:-.025em;pointer-events:none;transition:opacity .6s}
+main{position:fixed;inset:0;display:flex;padding:0 var(--pad);overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+main::after{content:"";flex:0 0 var(--pad)}.fits main{scroll-snap-type:none;overflow:hidden}.fits main::after{display:none}
+.memory{position:relative;flex:0 0 var(--pitch);scroll-snap-align:center;scroll-snap-stop:always;color:inherit;text-decoration:none;outline:0;-webkit-tap-highlight-color:transparent}
+.memory h2{position:absolute;top:var(--name);left:-14px;right:-14px;margin:0;text-align:center;font:inherit;font-size:clamp(25px,3.7vh,38px);line-height:1.1;letter-spacing:-.01em;opacity:.62;transition:opacity .5s,color .5s;text-wrap:balance}
+.memory.on h2,.memory:hover h2{opacity:1}.memory:focus-visible h2{opacity:1;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--warm)}
+.memory img{display:none}.leaving h1,.leaving h2{opacity:0!important}.leaving main{pointer-events:none}
+/* without 3D: the doors as pictures */
+.flat canvas{display:none}.flat .memory img{display:block;position:absolute;left:0;top:18vh;width:100%;height:58vh;object-fit:cover}.flat{--name:79vh}
+@media(prefers-reduced-motion:reduce){h1,.memory h2{transition:none}}
 </style></head><body>
-<header><h1>Memories</h1><a href="/">raunakpatil.com</a></header>
-<main><a class="memory" href="24-bloomsbury-close/"><img src="img/24.webp?v=4" alt="A brown front door numbered 24, standing alone in the dark" width="880" height="1100"><h2>24 Bloomsbury Close</h2></a>
-<a class="memory" href="st-andrews-garden/"><img src="img/st-andrews-garden.webp?v=1" alt="A plain cream door standing alone in the dark" width="880" height="1100"><h2>St Andrews Garden</h2></a>
-<a class="memory" href="room-3-bold-street/"><img src="img/room-3-bold-street.webp?v=1" alt="A plain door numbered 3, standing alone in the dark" width="880" height="1100"><h2>Room 3 Bold Street</h2></a></main>
-<script>
-document.querySelectorAll('.memory').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();document.body.classList.add('leaving');setTimeout(()=>location.href=a.href,480)}));
-addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
-</script></body></html>
+<canvas aria-hidden="true"></canvas>
+<h1>Memories</h1>
+<main>
+<a class="memory" href="24-bloomsbury-close/" data-n="26595" data-signs="img/sign.webp?v=1,-.012,1.52,.34,.169;img/plate.webp?v=1,-.012,1.02,.34,.082" data-hinge="1" data-base=".42,.22,.12" data-light="1,.56,.20"><img src="img/24.webp?v=5" alt="" loading="lazy"><h2>24 Bloomsbury Close</h2></a>
+<a class="memory" href="st-andrews-garden/" data-n="26000" data-hinge="-1" data-base=".66,.61,.52" data-light="1,.36,.50"><img src="img/st-andrews-garden.webp?v=1" alt="" loading="lazy"><h2>St Andrews Garden</h2></a>
+<a class="memory" href="room-3-bold-street/" data-n="26000" data-hinge="-1" data-base=".60,.65,.72" data-light=".50,.42,1"><img src="img/room-3-bold-street.webp?v=2" alt="" loading="lazy"><h2>Bold Street</h2></a>
+</main>
+<script type="module" src="home.js?v=1"></script>
+<noscript><style>canvas{display:none}.memory img{display:block;position:absolute;top:18vh;width:100%;height:58vh;object-fit:cover}</style></noscript>
+</body></html>
