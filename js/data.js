@@ -148,7 +148,7 @@ window.PORTFOLIO = {
       more: '/warehouse', moreText: 'Learn how it\'s made ↗',
     },
     {
-      title: 'Jukebox', category: 'Website', year: 2026, image: 'img/projects/jukebox.webp', imageMobile: 'img/projects/jukebox-mobile.webp', tunnelImage: 'img/tunnel/jukebox.webp', tunnelImageMobile: 'img/tunnel/jukebox-mobile.webp',
+      title: 'Jukebox', category: 'Website', year: 2026, image: 'img/projects/jukebox.webp?v=2', imageMobile: 'img/projects/jukebox-mobile.webp?v=2', tunnelImage: 'img/tunnel/jukebox.webp', tunnelImageMobile: 'img/tunnel/jukebox-mobile.webp',
       video: 'media/films/jukebox.mp4', videoPoster: 'media/films/jukebox.webp',
       colors: ['#ff3d9a', '#7c5cff'],
       tags: ['three.js', 'WebGL', 'GLSL', 'JavaScript', 'Web Audio', 'SoundCloud'],
