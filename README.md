@@ -64,7 +64,7 @@ AI news, trending open models and a directory of AI tools. `radar.html` sends vi
   (name, slug, or domain): the refresh and the page build both drop a match, so a removed tool is not added back
   from GitHub, Hugging Face or Product Hunt. Hedra is on that list. Each entry ends with two dates: the day it joined
   Radar, and the day it was released (the project or Space created, the product launched), which drives **New
-  releases** (the last 90 days). The **Refresh Radar** GitHub Action rebuilds it on Mondays and Thursdays and commits
+  releases** (the last 90 days). The **Refresh Radar** GitHub Action rebuilds it every morning (03:17 UTC) and commits
   it — so pull before pushing.
 - The page's three views: **Browse all** (search, then Source, Price, Category and Sort; the default), **Top 50** (the
   `pick`s, in the order they're listed), **New releases**. A tap turns a card over to its details: what it does in
@@ -100,13 +100,30 @@ AI news, trending open models and a directory of AI tools. `radar.html` sends vi
   `/ai-tools/radar.json`, which the [best-ai-tools](https://github.com/raunakpatil/best-ai-tools)
   repo builds its README from. `deploy-prep` and the Refresh Radar Action rebuild them all, and the Action then tells
   IndexNow (Bing and others) which pages changed (`scripts/indexnow.mjs`, key file `/<key>.txt`).
+- **Tool page addresses stay put**: `data/tool-pages.json` remembers every `/ai-tools/tool/` address ever given out.
+  A tool keeps its page and address for as long as it's on Radar, even if it slips under the numbers above; one that
+  leaves Radar gets a short "no longer on Radar" page at its old address (noindex, kept out of the sitemap, pointing to
+  its category), so an address search engines know never turns into a 404. A tool taken down (`data/excluded-tools.json`)
+  gets no page. Links to `/radar?q=…` (tools without a page of their own) carry `rel="nofollow"`, and a sitemap
+  entry's `lastmod` moves only when the page's content changed. `node scripts/audit-seo.mjs` also checks that every link
+  between Radar's pages lands on a page.
+- **New on Radar today** (`/ai-tools/new-today`, linked from the hub and from Radar's heading): the tools the morning
+  refresh added (the day each joined is in `data/catalog-state.json`), most popular first, then the rest of the week,
+  with **Raunak's pick** on top. Set the pick from the **Set Raunak's pick** Action (Actions tab, or the GitHub phone
+  app: the tool's name on Radar and a line or two on why), or with `node scripts/set-pick.mjs "<tool>" "<why>"` and a
+  rebuild; it's kept in `data/pick.json` and shows for a week from its date.
+- **Tested by Raunak**: add `"tested": "YYYY-MM-DD"` (the day you last tried it) to a hand-picked tool in
+  `data/tools.json` and its cards and page show the mark with that date, linking to **How Radar tests tools**
+  (`/ai-tools/how-radar-tests`), which says what the mark means, where the gathered tools come from and how they rank.
+  No date, no mark.
 - **Email signup** (every Radar page: `/radar` and all of `/ai-tools`): one line, "Get the best new AI tools, tested by
   Raunak", with the newsletter's own form. Paste beehiiv's embed code into `data/newsletter-embed.html` and run
   `node scripts/deploy-prep.mjs`; while that file holds only its note, the line is left out (`scripts/radar-cta.mjs`).
 - **Submit a tool** (the hub, `/ai-tools/#submit-a-tool`): name, link, category and the maker's email, sent to the worker's
   `POST /submit` and listed in HQ → Radar → Tools submitted, where each is marked Listed or Declined. It needs the
   worker deployed once (`cd worker`, then `wrangler deploy` as below).
-- `robots.txt` points search engines at `sitemap.xml`, which lists `/`, `/radar`, `/ronie` and every `/ai-tools` page.
+- `robots.txt` points search engines at `sitemap.xml`, which lists `/`, `/radar` and every `/ai-tools` page meant to be
+  found (`/ronie` and `/tools` only send visitors on, so they're left out and carry a canonical to where they go).
   The share images (what a link shows on LinkedIn, X, WhatsApp) are `img/og.png` for the site (brought down to 256 colours to stay well under WhatsApp's ~300 KB for its big card) and `img/radar-og.png`
   for Radar (`scripts/og/home-og.html` and `radar-og.html`, rendered by `scripts/build-og.mjs`).
 

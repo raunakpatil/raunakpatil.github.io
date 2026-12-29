@@ -161,7 +161,7 @@ window.PORTFOLIO = {
       video: 'media/films/radar.mp4', videoPoster: 'media/films/radar.webp',
       colors: ['#ff7a1a', '#7cc4ff'],
       tags: ['JavaScript', 'Cloudflare Workers', 'Workers AI', 'GitHub Actions', 'SEO', 'Open data'],
-      description: 'The best AI tools on the radar, updated every week: 6,300+ AI tools ranked by category, a Top 50 and new releases, plus the latest AI news and the open models trending on Hugging Face. Ask it what you need in plain words and it suggests the tools that fit, even with typos. Rebuilt twice a week by GitHub Actions, with 1,200 pages for search engines and an open list on GitHub.',
+      description: 'The best AI tools on the radar, updated every day: 6,300+ AI tools ranked by category, a Top 50 and new releases, plus the latest AI news and the open models trending on Hugging Face. Ask it what you need in plain words and it suggests the tools that fit, even with typos. Rebuilt every day by GitHub Actions, with 1,200 pages for search engines and an open list on GitHub.',
       link: 'https://github.com/raunakpatil/best-ai-tools', linkText: 'See the list on GitHub ↗',
       demo: '#radar', demoText: 'Open Radar →',
     },

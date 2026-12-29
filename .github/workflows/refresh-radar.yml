@@ -1,13 +1,13 @@
-# Radar (raunakpatil.com/radar): twice a week (Mondays and Thursdays), gather the catalogue of AI tools again —
+# Radar (raunakpatil.com/radar): every morning (03:17 UTC, 08:47 in India), gather the catalogue of AI tools again —
 # open-source projects on GitHub, apps on Hugging Face Spaces and launches on Product Hunt (scripts/build-catalog.mjs;
 # Product Hunt needs the PRODUCTHUNT_TOKEN secret) — and save a fresh snapshot of the news feed (scripts/build-feed.mjs).
 # Commits only when something changed; then checks the hand-picked links (scripts/check-links.mjs), keeping an issue
-# open while any look broken. Can also be started by hand from the Actions tab.
+# open while any look broken. Can also be started by hand from the Actions tab. What each run adds is the day's
+# "New on Radar today" page (/ai-tools/new-today); Raunak's pick on it is set with the "Set Raunak's pick" Action.
 name: Refresh Radar
 on:
   schedule:
-    - cron: '17 3 * * 1,4'
-    - cron: '20 0 1 * *'   # and as each month begins, so the lists' titles carry the new month ("Best AI video tools in November 2026")
+    - cron: '17 3 * * *'   # every day (the run on the 1st also puts the new month in the lists' titles)
   workflow_dispatch:
 permissions:
   contents: write
@@ -38,7 +38,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add data/catalog.json data/catalog-state.json data/feed.json data/explained.json radar.html ai-tools sitemap.xml
+          git add data/catalog.json data/catalog-state.json data/feed.json data/explained.json data/tool-pages.json radar.html ai-tools sitemap.xml
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

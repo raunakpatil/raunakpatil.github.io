@@ -3,7 +3,7 @@
 //    rebuilt every half hour — worker/src/feed.js), or the saved snapshot (data/feed.json) should that not answer.
 //  - The directory: data/tools.json, picked by hand and refreshed every few weeks (icons in img/tools/, fetched by
 //    scripts/tool-icons.py), then the catalogue, data/catalog.json — open-source AI projects on GitHub and apps on
-//    Hugging Face Spaces, rebuilt every week by scripts/build-catalog.mjs.
+//    Hugging Face Spaces, rebuilt every day by scripts/build-catalog.mjs.
 // main.js loads this once the page is headed for (or opened), and calls open() each time it's shown.
 
 import { excludedChecker } from './excluded-tools.js';
@@ -46,7 +46,7 @@ async function getFeed() {
 const tools = fetch(`data/tools.json${V ? `?v=${V}` : ''}`).then((r) => r.json());
 // names, slugs and domains that must not be listed (data/excluded-tools.json), even if a data file still has them
 const excluded = fetch(`data/excluded-tools.json${V ? `?v=${V}` : ''}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-// the long list (data/catalog.json, scripts/build-catalog.mjs, refreshed weekly) — fetched alongside, shown when in
+// the long list (data/catalog.json, scripts/build-catalog.mjs, refreshed daily) — fetched alongside, shown when in
 let startCatalog;
 const catalog = new Promise((done) => { startCatalog = () => done(fetch(`data/catalog.json${V ? `?v=${V}` : ''}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)); });
 const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1200 }) : setTimeout(f, 300));

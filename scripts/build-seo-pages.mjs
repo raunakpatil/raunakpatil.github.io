@@ -16,7 +16,7 @@ const at = (p) => new URL(`../${p}`, import.meta.url);
 const read = (p, d) => { try { return JSON.parse(readFileSync(at(p), 'utf8')); } catch { return d; } };
 const T = read('data/tools.json');
 const C = read('data/catalog.json', { gh: [], hf: [], ph: [] });
-// data/excluded-tools.json: taken down, and kept out of the weekly catalogue refresh too
+// data/excluded-tools.json: taken down, and kept out of the daily catalogue refresh too
 T.tools = (T.tools || []).filter((t) => !isExcluded({ name: t.n, url: t.u }));
 C.gh = (C.gh || []).filter((r) => !isExcluded({ name: r[0], url: `https://github.com/${r[1]}`, slug: String(r[1] || '').split('/').pop(), text: r[2] }));
 C.hf = (C.hf || []).filter((r) => !isExcluded({ name: r[0], url: `https://huggingface.co/spaces/${r[1]}`, slug: String(r[1] || '').split('/').pop(), text: r[2] }));
@@ -98,17 +98,30 @@ const all = [...curated, ...catalogue];
 const keyFor = (t) => (t.src === 'pick' ? `pick:${t.n}` : t.src === 'gh' ? `gh:${t.full}` : t.src === 'hf' ? `hf:${t.full}` : `ph:${t.slug}`);
 
 // which get a page of their own: every hand-picked tool, and the catalogue's best-known (popular enough that people
-// search for them by name)
+// search for them by name). Once a tool has a page, it keeps it, at the same address, for as long as it's on Radar,
+// even if it slips under these numbers; data/tool-pages.json remembers every address ever given out. A tool that
+// leaves Radar keeps a short "no longer on Radar" page there (noindex), so an address search engines know never
+// turns into a 404; one taken down (data/excluded-tools.json) gets no page at all.
 const PAGE_MIN = { gh: 20000, hf: 500, ph: 500 };
-const paged = [...curated, ...catalogue.filter((t) => t.pop >= PAGE_MIN[t.src] && t.d.length >= 24)];
-const used = new Set();
+const REG_FILE = 'data/tool-pages.json';
+const REG = read(REG_FILE, { pages: {} });
+REG.pages ||= {};
+const slugOfKey = new Map(Object.entries(REG.pages).filter(([, v]) => v.k).map(([s, v]) => [v.k, s]));
+const used = new Set(Object.keys(REG.pages));
+const sticky = all.filter((t) => slugOfKey.has(keyFor(t)));
+const paged = [...new Set([...curated, ...sticky, ...catalogue.filter((t) => t.pop >= PAGE_MIN[t.src] && t.d.length >= 24)])];
 for (const t of paged) {
+  const known0 = slugOfKey.get(keyFor(t));
+  if (known0) { t.page = `/ai-tools/tool/${known0}`; continue; }
   let s = slug(t.n);
   if (used.has(s)) s = `${s}-${t.src === 'gh' ? 'github' : t.src === 'hf' ? 'hugging-face' : 'product-hunt'}`;
   for (let k = 2; used.has(s); k++) s = `${slug(t.n)}-${k}`;
   used.add(s);
   t.page = `/ai-tools/tool/${s}`;
 }
+for (const t of paged) REG.pages[t.page.split('/').pop()] = { k: keyFor(t), n: t.n, c: t.c };
+const onPage = new Set(paged.map((t) => t.page.split('/').pop()));
+const gonePages = Object.entries(REG.pages).filter(([s, v]) => !onPage.has(s) && !isExcluded({ name: v.n, slug: s }));
 
 // where each stands in its category: Raunak's picks first, then the rest of the hand-picked in Radar's order, then the
 // catalogue by popularity; his own projects sit in the middle of the hand-picked ones, well placed but never leading
@@ -212,6 +225,13 @@ const icon = (t) => {
 };
 // (a tool on Radar: found by its name, its card turned over — radar.js reads ?open=)
 const onRadar = (t) => `/radar?q=${encodeURIComponent(t.n.toLowerCase())}&open=${encodeURIComponent(t.n)}`;
+// (a /radar?q= address is Radar itself, searched: it canonicalises to /radar, so search engines are asked not to follow
+// these, or every tool without a page would read to them as one more copy of /radar)
+// "Tested by Raunak": only on a hand-picked tool whose entry in data/tools.json has "tested": "YYYY-MM-DD" (the day he
+// last tried it), never guessed; the mark links to /ai-tools/how-radar-tests, which says what it means.
+const HOW = '/ai-tools/how-radar-tests';
+const isTested = (t) => t.src === 'pick' && /^\d{4}-\d{2}-\d{2}$/.test(t.tested || '') && !Number.isNaN(Date.parse(t.tested));
+const testedMark = (t) => (isTested(t) ? `<a class="tool-tested" href="${HOW}" title="What tested means on Radar">✓ Tested by Raunak · ${esc(new Date(t.tested).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</a>` : '');
 const short = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(n >= 1e4 ? 0 : 1)}k` : String(n));
 const card = (t, { rank, when } = {}) => {
   const pop = t.src === 'gh' ? `<span class="tool-pop" title="${fmt(t.pop)} stars on GitHub">★ ${short(t.pop)}</span>`
@@ -221,10 +241,10 @@ const card = (t, { rank, when } = {}) => {
   const line = [by, when].filter(Boolean).join(' · ');
   return `<div class="tool-card"><div class="tool tool-front${t.src === 'pick' ? '' : ' cat'}">
       <span class="tool-top">${icon(t)}<span class="tool-flags">${rank ? `<span class="tool-rank">${String(rank).padStart(2, '0')}</span>` : ''}${t.uses ? `<span class="tool-uses">${esc(t.uses)}</span>` : ''}${t.pick ? '<span class="tool-pick" title="One of Raunak\'s picks">★</span>' : ''}${pop}<a class="tool-go" href="${esc(t.u)}" target="_blank" rel="noopener${t.src === 'pick' ? '' : ' nofollow'}" aria-label="Open ${esc(t.n)} (${esc(host(t.u))})" title="Open ${esc(host(t.u))}">↗</a></span></span>
-      <h3><a class="pg-open" href="${t.page || onRadar(t)}" data-radar="${esc(onRadar(t))}">${esc(t.n)}</a></h3>
+      <h3><a class="pg-open" href="${t.page || onRadar(t)}"${t.page ? '' : ' rel="nofollow"'} data-radar="${esc(onRadar(t))}">${esc(t.n)}</a></h3>
       ${line ? `<span class="tool-by">${esc(line)}</span>` : ''}
       <p>${esc(t.d)}</p>
-      <span class="tool-bot"><span class="tool-cat">${esc(CATS[t.c])}</span><span class="tool-price"><span class="tl-dot p-${t.p}"></span>${PRICE_TAG[t.p] || 'Price on site'}</span></span>
+      <span class="tool-bot">${testedMark(t)}<span class="tool-cat">${esc(CATS[t.c])}</span><span class="tool-price"><span class="tl-dot p-${t.p}"></span>${PRICE_TAG[t.p] || 'Price on site'}</span></span>
     </div></div>`;
 };
 const PRICE_TAG = { free: 'Free', freemium: 'Freemium', paid: 'Paid', open: 'Open source' };
@@ -273,7 +293,7 @@ const SOCIAL = `<div class="social" id="social">
       <button class="social-btn" type="button" aria-expanded="false" aria-controls="social-links" aria-label="Show links"><span class="social-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
     </div>`;
 const pages = [];
-function page({ path, title, desc, body, ld = [], trail, prio = 0.6 }) {
+function page({ path, title, desc, body, ld = [], trail, prio = 0.6, noindex = false }) {
   const c = crumbs(trail);
   const graph = { '@context': 'https://schema.org', '@graph': [c.ld, ...ld] };
   const description = sentence(desc);
@@ -286,7 +306,7 @@ function page({ path, title, desc, body, ld = [], trail, prio = 0.6 }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">
+  <meta name="description" content="${esc(description)}">${noindex ? '\n  <meta name="robots" content="noindex, follow">' : ''}
   <link rel="canonical" href="${SITE}${path}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Radar · Raunak Patil">
@@ -359,7 +379,7 @@ function page({ path, title, desc, body, ld = [], trail, prio = 0.6 }) {
 </body>
 </html>
 `;
-  pages.push({ path, html, prio });
+  pages.push({ path, html, prio, noindex });
 }
 const itemList = (name, items) => ({ '@type': 'ItemList', name, numberOfItems: items.length, itemListElement: items.map((t, k) => ({ '@type': 'ListItem', position: k + 1, name: t.n, url: t.page ? SITE + t.page : t.u })) });
 const intro = (html) => `<p class="pg-sub">${html}</p>`;
@@ -443,7 +463,7 @@ page({
   prio: 0.8,
   ld: [itemList('Open-source AI tools', [...openCur, ...openGh])],
   body: `${head('Open-source AI tools', '')}
-      ${intro(`The open-source tools Raunak picked, then the ${openGh.length} most-starred AI projects on GitHub in ${esc(MONTH)}, refreshed every week.`)}
+      ${intro(`The open-source tools Raunak picked, then the ${openGh.length} most-starred AI projects on GitHub in ${esc(MONTH)}, refreshed every day.`)}
       <div class="tl-bar pg-bar">${searchBar('Search open-source AI, or ask Radar what you need')}</div>
       ${catChips('')}
       ${sec('Hand-picked', `${openCur.length} open source`)}${grid(openCur)}
@@ -457,7 +477,7 @@ const relDay = (t) => new Date(t.rel).toLocaleDateString('en-GB', { day: 'numeri
 page({
   path: '/ai-tools/new-ai-tools',
   title: `New AI tools: the latest releases (${MONTH}) | Radar`,
-  desc: `The newest AI tools, newest first: open-source projects, Hugging Face apps and Product Hunt launches from the last 90 days, refreshed every week. Latest: ${fresh.slice(0, 3).map((t) => t.n).join(', ')}.`,
+  desc: `The newest AI tools, newest first: open-source projects, Hugging Face apps and Product Hunt launches from the last 90 days, refreshed every day. Latest: ${fresh.slice(0, 3).map((t) => t.n).join(', ')}.`,
   trail: [HUB, AT, ['New AI tools', '/ai-tools/new-ai-tools']],
   prio: 0.9,
   ld: [itemList('New AI tools', fresh)],
@@ -468,6 +488,94 @@ page({
       ${count(`${fresh.length} new · newest first · <a class="tl-count-page" href="/radar?view=new">All new releases on Radar →</a>`)}
       ${grid(fresh, { when: relDay })}
       ${more('/radar?view=new', 'Open the new releases on Radar')}`,
+});
+
+// ---------- New on Radar today: what the daily refresh added, with Raunak's pick on top ----------
+// The day each catalogue entry joined Radar is in data/catalog-state.json (written by scripts/build-catalog.mjs). The
+// page lists the newest day's additions (today's, once the daily refresh has run) and the rest of the week under them.
+// Raunak's pick is data/pick.json: { "date": "YYYY-MM-DD", "tool": "<a tool's name on Radar>", "why": "<two lines>" },
+// set from the "Set Raunak's pick" Action (or by editing the file); it shows for a week from its date, then the slot
+// stays empty until the next one.
+const STATE = read('data/catalog-state.json', { joined: {} });
+const joined = (t) => STATE.joined?.[keyFor(t)] || '';
+const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+const added = catalogue.filter((t) => isDay(joined(t)) && t.d.length >= 24);
+const lastDay = added.map(joined).sort().pop() || '';
+const daysAgo = (d) => Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5);
+const byPop = (a, b) => b.pop - a.pop;
+const newest = added.filter((t) => joined(t) === lastDay).sort(byPop);
+const week = added.filter((t) => joined(t) !== lastDay && lastDay && daysAgo(joined(t)) <= 7).sort((a, b) => joined(b).localeCompare(joined(a)) || byPop(a, b));
+const shortDay = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const PICK = (() => {
+  const p = read('data/pick.json', {});
+  if (!p.tool || !isDay(p.date || '')) return null;
+  const want = norm(p.tool);
+  const t = all.find((x) => norm(x.n) === want) || all.find((x) => x.u.replace(/\/$/, '').toLowerCase() === String(p.tool).replace(/\/$/, '').toLowerCase());
+  if (!t) { console.warn(`data/pick.json: no tool on Radar called "${p.tool}"; the pick is left out`); return null; }
+  const age = daysAgo(p.date);
+  if (age < 0 || age > 7) return null;
+  return { t, date: p.date, why: undash(String(p.why || '').trim()) };
+})();
+const TODAY_PATH = '/ai-tools/new-today';
+const lastWord = lastDay === TODAY ? 'today' : lastDay ? `on ${day(lastDay)}` : '';
+const pickBlock = PICK ? `${sec("Raunak's pick", esc(day(PICK.date)))}
+      <div class="rd-pick">
+        ${grid([PICK.t])}
+        ${PICK.why ? `<p class="rd-pick-why">${esc(PICK.why)}</p>` : ''}
+      </div>` : '';
+page({
+  path: TODAY_PATH,
+  title: `New on Radar today: AI tools added ${lastDay ? shortDay(lastDay) : 'this week'} | Radar`,
+  desc: newest.length
+    ? `${newest.length} AI ${newest.length === 1 ? 'tool' : 'tools'} added to Radar ${lastWord}, from GitHub, Hugging Face and Product Hunt${PICK ? ", with Raunak's pick on top" : ''}. Among them: ${newest.slice(0, 3).map((t) => t.n).join(', ')}.`
+    : 'The AI tools added to Radar each day, from GitHub, Hugging Face and Product Hunt, with Raunak\'s pick of the day on top.',
+  trail: [HUB, AT, ['New on Radar today', TODAY_PATH]],
+  prio: 0.9,
+  ld: [itemList('New on Radar today', [...(PICK ? [PICK.t] : []), ...newest])],
+  body: `${head('New on Radar <em>today</em>', '')}
+      ${intro(`Every morning Radar gathers the AI tools that are new on GitHub, Hugging Face and Product Hunt. These are the ones added ${esc(lastWord || 'most recently')}, most popular first${PICK ? ", under Raunak's pick" : ''}. For tools by release date, see <a href="/ai-tools/new-ai-tools">new AI tools</a>.`)}
+      <div class="tl-bar pg-bar">${searchBar()}</div>
+      ${pickBlock}
+      ${sec(lastDay === TODAY ? 'Added today' : lastDay ? `Added ${esc(day(lastDay))}` : 'Added today', newest.length ? `${newest.length} new` : 'nothing new yet')}
+      ${newest.length ? grid(newest.slice(0, 60), { when: () => '' }) : '<p class="pg-sub">Nothing new has been added yet today. The list fills in after the morning refresh.</p>'}
+      ${newest.length > 60 ? more('/radar?view=new', `All ${newest.length} on Radar`) : ''}
+      ${week.length ? `${sec('Earlier this week', `${week.length} added`)}${grid(week.slice(0, 24), { when: (t) => `added ${shortDay(joined(t))}` })}` : ''}
+      ${more('/radar?view=new', 'Open the new releases on Radar')}`,
+});
+
+// ---------- How Radar tests tools ----------
+const testedCount = curated.filter(isTested).length;
+const EMAIL = (SITE_LINKS.find((l) => l.label === 'Email') || {}).href || '';
+page({
+  path: HOW,
+  title: 'How Radar picks, ranks and tests AI tools | Radar',
+  desc: `What "hand-picked" and "Tested by Raunak" mean on Radar, where its ${fmt(all.length)} AI tools come from, how they are ranked, and what is left out.`,
+  trail: [HUB, AT, ['How Radar tests tools', HOW]],
+  prio: 0.6,
+  ld: [{ '@type': 'AboutPage', name: 'How Radar picks, ranks and tests AI tools', url: SITE + HOW }],
+  body: `${head('How Radar <em>tests</em> tools', '')}
+      <article class="card pg-prose">
+        <h2>Three kinds of listing</h2>
+        <ul>
+          <li><b>Tested by Raunak.</b> Raunak has used the tool himself, and the date beside the mark is when he last did. ${testedCount ? `${testedCount} ${testedCount === 1 ? 'tool carries' : 'tools carry'} the mark today.` : 'The first tested tools are on their way.'}</li>
+          <li><b>Hand-picked.</b> The ${curated.length} tools Raunak chose and described himself, ${top.length} of them in his <a href="/ai-tools/top-50">Top 50</a>.</li>
+          <li><b>Gathered.</b> The other ${fmt(catalogue.length)}, added automatically every day from public sources, with their own description and popularity.</li>
+        </ul>
+        <h2>Where the gathered tools come from</h2>
+        <ul>
+          <li><b>GitHub:</b> open-source projects under AI topics with at least 1,000 stars, not archived and not forks.</li>
+          <li><b>Hugging Face Spaces:</b> apps that are up and running, with at least 40 likes.</li>
+          <li><b>Product Hunt:</b> AI launches from the last two years with at least 150 upvotes.</li>
+        </ul>
+        <p>Each one is listed once: a tool already hand-picked, or a second entry with the same name or description, is dropped. Lists, courses, templates and books are left out because they are not tools.</p>
+        <h2>How tools are ranked</h2>
+        <p>In every category, Raunak's picks come first, then the rest of the hand-picked tools in his order, then the gathered ones by their own popularity: GitHub stars, Hugging Face likes and Product Hunt upvotes, taken in turns so no one source crowds out the others. Raunak's own projects are listed among the hand-picked ones, never at the top.</p>
+        <h2>What is never listed</h2>
+        <p>Adult content, "undress", face-swap and deepfake apps, cracks and cheats, gambling and crypto schemes, and spam tools.</p>
+        <h2>Makers</h2>
+        <p>Made an AI tool? <a href="/ai-tools/#submit-a-tool">Submit it</a>. ${EMAIL ? `To correct a listing or ask for one to come down, <a href="${esc(EMAIL)}">email Raunak</a>.` : ''}</p>
+      </article>
+      ${more('/ai-tools/', 'Browse the lists')}`,
 });
 
 // ---------- alternatives to each of the Top 50 (not to his own projects) ----------
@@ -487,7 +595,7 @@ for (const t of top.filter((x) => !x.mine)) {
       ${intro(`${esc(t.n)}: ${esc(t.d)} If it isn't quite right, here are ${alts.length} other ${esc(lowH(t.c))}, in Radar's order, for ${esc(MONTH)}.`)}
       <div class="tl-bar pg-bar">${searchBar(`Tools like ${t.n}: describe what you need, and ask Radar`)}</div>
       ${catChips(t.c)}
-      ${count(`${alts.length} alternatives · <a class="tl-count-page" href="${esc(onRadar(t))}" data-radar="${esc(onRadar(t))}">${esc(t.n)} on Radar →</a>`)}
+      ${count(`${alts.length} alternatives · <a class="tl-count-page" href="${esc(onRadar(t))}" rel="nofollow" data-radar="${esc(onRadar(t))}">${esc(t.n)} on Radar →</a>`)}
       ${grid(alts, { ranked: true })}
       ${more(`/radar?cat=${t.c}`, `All ${fmt(catSize(t.c))} ${lowH(t.c)} on Radar`)}`,
   });
@@ -520,11 +628,12 @@ function toolPages() {
       ['Category', `<a href="${catLink(t.c)}">${esc(CATS[t.c])}</a>`],
       ['Ranks', `No. ${fmt(t.rank)} of ${fmt(catSize(t.c))} in ${esc(CATS[t.c])}`],
       t.rel ? ['Released', esc(day(t.rel))] : null,
+      isTested(t) ? ['Tested', `<a href="${HOW}">Tested by Raunak</a>, ${esc(day(t.tested))}`] : null,
       ['On Radar', esc(FROM(t))],
       ['Website', `<a href="${esc(t.u)}" rel="noopener${rel}" target="_blank">${esc(host(t.u))}${t.full ? ` · ${esc(t.full)}` : ''}</a>`],
     ].filter(Boolean);
     const alt = altOf.get(t);
-    const ld = { '@type': 'SoftwareApplication', name: t.n, description: plain || t.d, applicationCategory: APP_CAT[t.c] || 'Application', url: t.u, ...(['free', 'open'].includes(t.p) ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}) };
+    const ld = { '@type': 'SoftwareApplication', name: t.n, description: plain || t.d, applicationCategory: APP_CAT[t.c] || 'Application', url: t.u, ...(['free', 'freemium', 'open'].includes(t.p) ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}), mainEntityOfPage: SITE + t.page };
     const about = (plain || t.d).trim();
     const named = about.toLowerCase().startsWith(t.n.toLowerCase()) ? about : `${t.n}: ${about}`;
     page({
@@ -541,7 +650,7 @@ function toolPages() {
         ${plain ? `<p class="pg-turned-plain"><b>In plain words</b>${esc(plain)}</p>` : ''}
         <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
         <div class="pg-turned-go">
-          <a class="tl-read" href="${esc(onRadar(t))}" data-radar="${esc(onRadar(t))}">See it on Radar <b>→</b></a>
+          <a class="tl-read" href="${esc(onRadar(t))}" rel="nofollow" data-radar="${esc(onRadar(t))}">See it on Radar <b>→</b></a>
           <a class="pg-dark-pill" href="${esc(t.u)}" rel="noopener${rel}" target="_blank">Open ${esc(host(t.u))} ↗</a>
           ${alt ? `<a class="pg-dark-pill" href="${alt}">${esc(t.n)} alternatives</a>` : ''}
         </div>
@@ -564,18 +673,20 @@ function hub() {
       </a>`;
   page({
     path: '/ai-tools/',
-    title: `Best AI Tools on the Radar: ${fmt(all.length)} AI tools, ranked and updated weekly`,
-    desc: `${fmt(all.length)} AI tools by category, plus the Top 50, new releases, and free and open-source picks. Updated every week.`,
+    title: `Best AI Tools on the Radar: ${fmt(all.length)} AI tools, ranked and updated daily`,
+    desc: `${fmt(all.length)} AI tools by category, plus the Top 50, new releases, and free and open-source picks. Updated every day.`,
     trail: [HUB, AT],
     prio: 1,
     ld: [{ '@type': 'CollectionPage', name: 'Best AI Tools on the Radar', url: `${SITE}/ai-tools/` }],
     body: `${head('Best AI tools <em>on the Radar</em>', '')}
-      ${intro(`${fmt(all.length)} AI tools: ${curated.length} hand-picked by Raunak, and the best of GitHub, Hugging Face and Product Hunt, updated every week. Pick a list, or search them all on <a href="/radar">Radar</a>.`)}
+      ${intro(`${fmt(all.length)} AI tools: ${curated.length} hand-picked by Raunak, and the best of GitHub, Hugging Face and Product Hunt, updated every day. Pick a list, or search them all on <a href="/radar">Radar</a>.`)}
+      <p class="rd-today-link"><a class="tl-pill" href="${TODAY_PATH}"><b>New on Radar today</b>${newest.length ? ` · ${newest.length} added ${esc(lastDay === TODAY ? 'today' : shortDay(lastDay))}` : ''}${PICK ? " · Raunak's pick" : ''} →</a> <a class="rd-how" href="${HOW}">How Radar tests tools</a></p>
       <div class="tl-bar pg-bar">${searchBar()}</div>
       ${catChips('hub')}
       ${sec('Lists', `for ${esc(MONTH)}`)}
       <div class="tl-grid">
       ${tile('/ai-tools/top-50', 'Top 50 AI tools', 'The fifty worth knowing right now, in Raunak\'s order.', top, '50')}
+      ${tile(TODAY_PATH, 'New on Radar today', "What the morning refresh added, with Raunak's pick on top.", PICK ? [PICK.t, ...newest] : newest, fmt(newest.length))}
       ${tile('/ai-tools/new-ai-tools', 'New AI tools', 'The latest releases from GitHub, Hugging Face and Product Hunt, newest first.', fresh, fmt(fresh.length))}
       ${tile('/ai-tools/free-ai-tools', 'Free AI tools', 'Free outright, with a free plan, or open source, by category.', freeCur, fmt(freeCur.length))}
       ${tile('/ai-tools/open-source-ai-tools', 'Open-source AI tools', 'The ones Raunak picked, and the most-starred on GitHub.', openCur, fmt(openCur.length + openGh.length))}
@@ -591,10 +702,43 @@ function hub() {
   });
 }
 
+// ---------- the addresses of tools no longer on Radar: a short page, kept out of search (noindex), never a 404 ----------
+function gone() {
+  for (const [s, v] of gonePages) {
+    const c = CATS[v.c] ? v.c : null;
+    const path = `/ai-tools/tool/${s}`;
+    const list = c ? ranked[c].slice(0, 8) : top.slice(0, 8);
+    page({
+      path,
+      title: `${v.n || 'This tool'} is no longer on Radar | Radar`,
+      desc: `${v.n || 'This tool'} was listed on Radar and has since left the sources it is gathered from. ${c ? `See the best ${lowH(c)} instead.` : 'See the Top 50 AI tools instead.'}`,
+      trail: [HUB, AT, ...(c ? [[CAT_PAGE[c].h, catLink(c)]] : []), [v.n || 'No longer listed', path]],
+      prio: 0,
+      noindex: true,
+      body: `${head(`${esc(v.n || 'This tool')} is no longer on Radar`, '')}
+      ${intro(`It was listed ${c ? `among <a href="${catLink(c)}">${esc(lowH(c))}</a>` : 'on Radar'} and has since dropped out of the places Radar gathers tools from (GitHub, Hugging Face and Product Hunt). ${c ? `Here are the top ${esc(lowH(c))} now.` : 'Here are Raunak\'s top picks.'}`)}
+      ${grid(list, { ranked: true })}
+      ${more(c ? catLink(c) : '/ai-tools/top-50', c ? `All the best ${lowH(c)}` : 'The Top 50')}`,
+    });
+  }
+}
+
 // ---------- write it all ----------
 await explained();
 toolPages();
+gone();
 hub();
+writeFileSync(at(REG_FILE), `${JSON.stringify({ note: 'Every /ai-tools/tool/ address ever given out (written by scripts/build-seo-pages.mjs): k is the tool, n its name, c its category. A tool keeps its address while it is on Radar; one that leaves gets a noindex "no longer on Radar" page there. Edit only to remove an address on purpose.', pages: Object.fromEntries(Object.entries(REG.pages).sort(([a], [b]) => a.localeCompare(b))) }, null, 1)}\n`);
+// (a page's lastmod in the sitemap moves only when what it says changed, not with the date in its footer or a new ?v=,
+// so a daily rebuild doesn't tell search engines that all 1,000+ pages changed every day)
+const same = (h) => h.replace(/\?v=\d+/g, '').replace(/\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b/g, '').replace(/\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)( \d{4})?\b/g, '');
+const before = new Map();
+for (const p of pages) {
+  const file = p.path.endsWith('/') ? `${p.path}index.html` : `${p.path}.html`;
+  try { before.set(p.path, same(readFileSync(at(file.slice(1)), 'utf8'))); } catch { /* new page */ }
+}
+const oldMod = new Map([...(() => { try { return readFileSync(at('sitemap.xml'), 'utf8'); } catch { return ''; } })().matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+const lastmod = (p) => (before.get(p.path) === same(p.html) && oldMod.get(SITE + p.path)) || TODAY;
 if (existsSync(at('ai-tools'))) rmSync(at('ai-tools'), { recursive: true });
 for (const p of pages) {
   const file = p.path.endsWith('/') ? `${p.path}index.html` : `${p.path}.html`;
@@ -606,7 +750,7 @@ for (const p of pages) {
 // each week, and free for anyone to use with a link back
 const pub = (t) => ({ name: t.n, url: t.u, about: t.d, plain: kept[keyFor(t)] ? undash(kept[keyFor(t)]) : undefined, category: t.c, price: t.p, from: t.src === 'pick' ? 'hand-picked' : { gh: 'github', hf: 'hugging-face', ph: 'product-hunt' }[t.src], stars: t.src === 'gh' ? t.pop : undefined, likes: t.src === 'hf' ? t.pop : undefined, upvotes: t.src === 'ph' ? t.pop : undefined, released: t.rel || undefined, rank: t.rank, mine: t.mine || undefined, page: t.page ? SITE + t.page : undefined });
 writeFileSync(at('ai-tools/radar.json'), `${JSON.stringify({
-  about: 'Radar (raunakpatil.com/radar): the best AI tools on the radar, updated every week. Free to use with a link to https://raunakpatil.com/radar',
+  about: 'Radar (raunakpatil.com/radar): the best AI tools on the radar, updated every day. Free to use with a link to https://raunakpatil.com/radar',
   updated: TODAY, total: all.length,
   categories: Object.fromEntries(Object.keys(CATS).map((c) => [c, { name: CATS[c], title: `Best ${CAT_PAGE[c].h}`, page: SITE + catLink(c), size: catSize(c), tools: ranked[c].slice(0, 40).map(pub) }])),
   top50: top.map(pub),
@@ -618,20 +762,24 @@ writeFileSync(at('ai-tools/radar.json'), `${JSON.stringify({
 // the sitemap: the site's own pages, then all of these. One file: 6,000 tools do not each have a page
 // (only the hand-picked ones and the catalogue names people search for), so this stays far under
 // the 50,000 URL and 50MB limits and does not need a sitemap index.
-const own = [['/', 1.0, 'weekly'], ['/radar', 0.9, 'daily'], ['/ronie', 0.6, 'monthly']];
+// (/ronie isn't listed: it's an old address that sends visitors on to the home page, and a sitemap lists only pages that
+// answer for themselves)
+const own = [['/', 1.0, 'weekly'], ['/radar', 0.9, 'daily']];
+const indexed = pages.filter((p) => !p.noindex);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${own.map(([u, p, f]) => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod><changefreq>${f}</changefreq><priority>${p.toFixed(1)}</priority></url>`).join('\n')}
-${pages.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${TODAY}</lastmod><priority>${p.prio.toFixed(1)}</priority></url>`).join('\n')}
+${indexed.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${lastmod(p)}</lastmod><priority>${p.prio.toFixed(1)}</priority></url>`).join('\n')}
 </urlset>
 `;
-const urlCount = pages.length + own.length;
+const urlCount = indexed.length + own.length;
 if (urlCount > 50000) throw new Error(`sitemap has ${urlCount} URLs, over the 50,000 limit; split it into a sitemap index`);
 if (Buffer.byteLength(sitemap) > 50 * 1024 * 1024) throw new Error('sitemap is over 50MB; split it into a sitemap index');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(TODAY)) throw new Error(`sitemap lastmod is not a date: ${TODAY}`);
 const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-for (const p of pages) if (!listed.has(SITE + p.path)) throw new Error(`sitemap missing ${p.path}`);
+for (const p of indexed) if (!listed.has(SITE + p.path)) throw new Error(`sitemap missing ${p.path}`);
+for (const p of pages) if (p.noindex && listed.has(SITE + p.path)) throw new Error(`sitemap lists a noindex page ${p.path}`);
 for (const [u] of own) if (!listed.has(SITE + u)) throw new Error(`sitemap missing ${u}`);
 writeFileSync(at('sitemap.xml'), sitemap);
 const n = (re) => pages.filter((p) => re.test(p.path)).length;
-console.log(`ai-tools: ${pages.length} pages (${n(/\/tool\//)} tools, ${n(/\/alternatives\//)} alternatives, ${Object.keys(CATS).length} categories, 4 collections, the hub); ${Object.keys(kept).length} plain-words lines; sitemap.xml: ${pages.length + own.length} addresses`);
+console.log(`ai-tools: ${pages.length} pages (${indexed.filter((p) => /\/tool\//.test(p.path)).length} tools, ${gonePages.length} no longer on Radar, ${n(/\/alternatives\//)} alternatives, ${Object.keys(CATS).length} categories, the collections, the hub); ${Object.keys(kept).length} plain-words lines; sitemap.xml: ${urlCount} addresses; ${newest.length} added ${lastDay || 'never'}${PICK ? `; pick: ${PICK.t.n}` : '; no pick'}`);

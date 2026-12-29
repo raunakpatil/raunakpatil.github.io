@@ -17,6 +17,9 @@ tools.tools = tools.tools.filter((t) => !isExcluded({ name: t.n, url: t.u }));
 catalog.gh = (catalog.gh || []).filter((r) => !isExcluded({ name: r[0], url: `https://github.com/${r[1]}`, slug: String(r[1] || '').split('/').pop(), text: r[2] }));
 catalog.hf = (catalog.hf || []).filter((r) => !isExcluded({ name: r[0], url: `https://huggingface.co/spaces/${r[1]}`, slug: String(r[1] || '').split('/').pop(), text: r[2] }));
 catalog.ph = (catalog.ph || []).filter((r) => !isExcluded({ name: r[0], url: r[7], slug: r[1], text: r[2] }));
+// (a hand-picked tool's page address: the one data/tool-pages.json gave it, else what scripts/build-seo-pages.mjs would)
+const REG = (() => { try { return JSON.parse(readFileSync(at('data/tool-pages.json'), 'utf8')).pages || {}; } catch { return {}; } })();
+const pageOf = new Map(Object.entries(REG).filter(([, v]) => v.k).map(([s, v]) => [v.k, s]));
 const slug = (n) => n.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tool';   // (as scripts/build-seo-pages.mjs names the tool pages)
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const total = tools.tools.length + (catalog.gh?.length || 0) + (catalog.hf?.length || 0) + (catalog.ph?.length || 0);
@@ -51,9 +54,9 @@ const seo = `
           <h2>Latest in AI</h2>
           <ul>${feed.news.slice(0, 12).map((n) => `<li><a href="${esc(n.link)}">${esc(n.title)}</a> · ${esc(n.source)}</li>`).join('')}</ul>
           <h2><a href="/ai-tools/">Best AI tools on the Radar</a></h2>
-          <ul><li><a href="/ai-tools/top-50">Top 50 AI tools</a></li><li><a href="/ai-tools/new-ai-tools">New AI tools</a></li><li><a href="/ai-tools/free-ai-tools">Free AI tools</a></li><li><a href="/ai-tools/open-source-ai-tools">Open-source AI tools</a></li>${['best-ai-chatbots', 'best-ai-research-tools', 'best-ai-coding-tools', 'best-ai-agents', 'best-ai-image-generators', 'best-ai-video-tools', 'best-ai-voice-tools', 'best-ai-music-generators', 'best-ai-writing-tools', 'best-ai-productivity-tools', 'best-ai-design-tools', 'best-ai-developer-tools'].map((s) => `<li><a href="/ai-tools/${s}">${esc(s.replace(/-/g, ' ').replace(/\bai\b/, 'AI').replace(/^b/, 'B'))}</a></li>`).join('')}</ul>
+          <ul><li><a href="/ai-tools/new-today">New on Radar today</a></li><li><a href="/ai-tools/top-50">Top 50 AI tools</a></li><li><a href="/ai-tools/new-ai-tools">New AI tools</a></li><li><a href="/ai-tools/free-ai-tools">Free AI tools</a></li><li><a href="/ai-tools/open-source-ai-tools">Open-source AI tools</a></li>${['best-ai-chatbots', 'best-ai-research-tools', 'best-ai-coding-tools', 'best-ai-agents', 'best-ai-image-generators', 'best-ai-video-tools', 'best-ai-voice-tools', 'best-ai-music-generators', 'best-ai-writing-tools', 'best-ai-productivity-tools', 'best-ai-design-tools', 'best-ai-developer-tools'].map((s) => `<li><a href="/ai-tools/${s}">${esc(s.replace(/-/g, ' ').replace(/\bai\b/, 'AI').replace(/^b/, 'B'))}</a></li>`).join('')}</ul>
           <h2>Hand-picked AI tools</h2>
-          ${Object.entries(cats).map(([k, v]) => `<h3>${esc(v)}</h3><ul>${picked.filter((t) => t.c === k).map((t) => `<li><a href="/ai-tools/tool/${slug(t.n)}">${esc(t.n)}</a>: ${esc(t.d)}</li>`).join('')}</ul>`).join('\n          ')}
+          ${Object.entries(cats).map(([k, v]) => `<h3>${esc(v)}</h3><ul>${picked.filter((t) => t.c === k).map((t) => `<li><a href="/ai-tools/tool/${pageOf.get(`pick:${t.n}`) || slug(t.n)}">${esc(t.n)}</a>: ${esc(t.d)}</li>`).join('')}</ul>`).join('\n          ')}
         </div>`;
 // What /radar's own HTML shows, before any script runs (and to anything that reads the page without running it): Radar,
 // not the dashboard. index.html opens on the dashboard and keeps the other pages hidden until they're chosen; here the

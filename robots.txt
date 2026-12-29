@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# the sources of the share images, not pages for readers
+Disallow: /scripts/
 
 Sitemap: https://raunakpatil.com/sitemap.xml

@@ -60,6 +60,11 @@ if (live) {
   const files = [...walk(join(ROOT.pathname, 'ai-tools')), join(ROOT.pathname, 'radar.html')];
   pages = files.map((file) => ({ file: relative(ROOT.pathname, file), html: readFileSync(file, 'utf8') }));
 }
+// (a "no longer on Radar" page answers at an old tool address so it's never a 404; it carries noindex and stays out of
+// the sitemap, so the checks below are for the pages meant to be found)
+const noindex = (h) => /<meta name="robots" content="[^"]*noindex/.test(h);
+const kept = pages.filter((p) => noindex(p.html));
+pages = pages.filter((p) => !noindex(p.html));
 
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
@@ -86,6 +91,19 @@ if (!live) {
   const generated = locs.filter((u) => u.includes('/ai-tools/') || u.endsWith('/radar'));
   const extra = generated.filter((u) => !expected.has(u));
   note(missing.length === 0 && extra.length === 0, 'sitemap matches every built Radar page', missing.length || extra.length ? `missing ${missing.slice(0, 3).join(' ')} extra ${extra.slice(0, 3).join(' ')}` : `${expected.size} pages`);
+  const listedNoindex = kept.filter((p) => locSet.has(`${SITE}/${p.file.slice(0, -'.html'.length)}`));
+  note(listedNoindex.length === 0, 'noindex pages stay out of the sitemap', `${kept.length} noindex pages, ${listedNoindex.length} listed`);
+  // every link from one of Radar's pages to another goes to a page that exists (no 404s, no redirects)
+  const built = new Set([...expected, ...kept.map((p) => `${SITE}/${p.file.slice(0, -'.html'.length)}`)]);
+  const own = new Set([`${SITE}/`, `${SITE}/radar`, `${SITE}/ai-tools/`]);
+  const broken = new Map();
+  for (const p of [...pages, ...kept]) {
+    for (const m of p.html.matchAll(/\shref="(\/(?:ai-tools|radar)[^"#?]*)/g)) {
+      const u = SITE + m[1];
+      if (!built.has(u) && !own.has(u)) broken.set(u, p.file);
+    }
+  }
+  note(broken.size === 0, 'links between Radar\'s pages all land on a page', broken.size ? [...broken].slice(0, 5).map(([u, f]) => `${u} (from ${f})`).join(' ') : 'none broken');
 }
 
 const allows = /User-agent:\s*\*[\s\S]*?Allow:\s*\//i.test(robots) && !/Disallow:\s*\/\s*(\n|$)/i.test(robots);

@@ -1,0 +1,50 @@
+# Raunak's pick of the day, on top of "New on Radar today" (raunakpatil.com/ai-tools/new-today). Start it from the
+# Actions tab (works in the GitHub phone app too): type the tool's name as Radar lists it and a line or two on why.
+# It checks the tool is on Radar, saves data/pick.json, rebuilds the /ai-tools pages and publishes them. Editing
+# data/pick.json by hand and pushing it to main also rebuilds them. A pick shows for a week, or until the next one.
+name: Set Raunak's pick
+on:
+  workflow_dispatch:
+    inputs:
+      tool:
+        description: "Tool (its name on Radar, or its link). Leave empty to take the pick down."
+        required: false
+      why:
+        description: "Why it's worth a look (a line or two, under 280 characters)"
+        required: false
+  push:
+    branches: [main]
+    paths: [data/pick.json]
+permissions:
+  contents: write
+  pages: write
+concurrency: refresh-radar
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Save the pick
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TOOL: ${{ inputs.tool }}
+          WHY: ${{ inputs.why }}
+        run: |
+          if [ -z "$TOOL" ]; then node scripts/set-pick.mjs --clear; else node scripts/set-pick.mjs "$TOOL" "$WHY"; fi
+      - name: Rebuild the /ai-tools pages and the sitemap
+        run: node scripts/build-seo-pages.mjs
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add data/pick.json data/explained.json data/tool-pages.json ai-tools sitemap.xml
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Radar: Raunak's pick"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
