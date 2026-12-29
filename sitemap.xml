@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://raunakpatil.com/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://raunakpatil.com/radar</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://raunakpatil.com/ronie</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/best-ai-chatbots</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/best-ai-research-tools</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/best-ai-coding-tools</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
@@ -19,6 +18,8 @@
   <url><loc>https://raunakpatil.com/ai-tools/free-ai-tools</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/open-source-ai-tools</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/new-ai-tools</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/new-today</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/how-radar-tests</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/alternatives/chatgpt</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/alternatives/claude</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/alternatives/gemini</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -780,6 +781,8 @@
   <url><loc>https://raunakpatil.com/ai-tools/tool/deepresearch</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/owl</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/daily</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/rocketride-server</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/basalt</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/deepsite-v4</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/ai-comic-factory</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/illusiondiffusion</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
@@ -857,6 +860,8 @@
   <url><loc>https://raunakpatil.com/ai-tools/tool/animagine-xl-4-0</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/deepseek-ocr-2-demo</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/remove-silence-from-audio</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/privacy-safe-synthetic-data-generation-syncora-ai</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/live-portrait</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/trace</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/fundraisly</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/tanka</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
@@ -1004,6 +1009,7 @@
   <url><loc>https://raunakpatil.com/ai-tools/tool/dia-browser</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/dualite-alpha</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/tiun</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/pancake</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/opusclip-reframeanything</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/c1-by-thesys</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/clueso-mcp</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
@@ -1180,5 +1186,37 @@
   <url><loc>https://raunakpatil.com/ai-tools/tool/nora</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/embra</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/tool/agent-mode-by-receiptor-ai</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/markopolo-ai</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/scispace-agent</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/cal-ai-phone-agent</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/auto-mode-by-claude-code</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/liftmycv</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/jinna-ai</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/tile</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/wanderboat-2-0</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/remio-2-0</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/figr-ai</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/altpage-ai</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/browse-sh</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/agentx</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/openai-o3-mini</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/byterover</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/magnific-ai-video-upscaler</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/adomate</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/tinkerer-club</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/runbear</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/ai-sdr-kit</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/memoket-gem</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/dazl</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/pylar</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/chance-ai-visual-reasoning</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/telescope-2-0</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/brev</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/midjourney-v7</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/honen</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/prompt-engineering-studio</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/irisgo-for-solopreneurs</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/rill-browser</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://raunakpatil.com/ai-tools/tool/integral</loc><lastmod>2026-12-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://raunakpatil.com/ai-tools/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
 </urlset>

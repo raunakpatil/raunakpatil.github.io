@@ -1,0 +1,6175 @@
+{
+ "note": "Every /ai-tools/tool/ address ever given out (written by scripts/build-seo-pages.mjs): k is the tool, n its name, c its category. A tool keeps its address while it is on Radar; one that leaves gets a noindex \"no longer on Radar\" page there. Edit only to remove an address on purpose.",
+ "pages": {
+  "12-factor-agents": {
+   "k": "gh:humanlayer/12-factor-agents",
+   "n": "12-factor-agents",
+   "c": "agents"
+  },
+  "1code": {
+   "k": "ph:1code-2",
+   "n": "1Code",
+   "c": "code"
+  },
+  "1panel": {
+   "k": "gh:1Panel-dev/1Panel",
+   "n": "1Panel",
+   "c": "agents"
+  },
+  "500-ai-machine-learning-deep-learning-computer-vision-nlp-projects-with-code": {
+   "k": "gh:ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code",
+   "n": "500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code",
+   "c": "image"
+  },
+  "9router": {
+   "k": "gh:decolua/9router",
+   "n": "9router",
+   "c": "code"
+  },
+  "a01": {
+   "k": "ph:a01",
+   "n": "A01",
+   "c": "agents"
+  },
+  "a2a": {
+   "k": "gh:a2aproject/A2A",
+   "n": "A2A",
+   "c": "agents"
+  },
+  "a2ui": {
+   "k": "gh:a2ui-project/a2ui",
+   "n": "a2ui",
+   "c": "agents"
+  },
+  "academic-research-skills": {
+   "k": "gh:Imbad0202/academic-research-skills",
+   "n": "academic-research-skills",
+   "c": "research"
+  },
+  "ace-step": {
+   "k": "hf:ACE-Music/ACE-Step",
+   "n": "ACE Step",
+   "c": "music"
+  },
+  "ace-step-v1-5": {
+   "k": "hf:ACE-Music/Ace-Step-v1.5",
+   "n": "ACE-Step v1.5",
+   "c": "music"
+  },
+  "ace-studio": {
+   "k": "",
+   "n": "ACE Studio",
+   "c": "music"
+  },
+  "acti": {
+   "k": "ph:acti-3",
+   "n": "Acti",
+   "c": "research"
+  },
+  "activepieces": {
+   "k": "pick:Activepieces",
+   "n": "Activepieces",
+   "c": "agents"
+  },
+  "ada": {
+   "k": "",
+   "n": "Ada",
+   "c": "work"
+  },
+  "adant-ai": {
+   "k": "ph:adant-ai",
+   "n": "AdAnt AI",
+   "c": "chat"
+  },
+  "adk-python": {
+   "k": "gh:google/adk-python",
+   "n": "adk-python",
+   "c": "research"
+  },
+  "adobe-express": {
+   "k": "pick:Adobe Express",
+   "n": "Adobe Express",
+   "c": "design"
+  },
+  "adobe-firefly": {
+   "k": "pick:Adobe Firefly",
+   "n": "Adobe Firefly",
+   "c": "image"
+  },
+  "adobe-photoshop": {
+   "k": "pick:Adobe Photoshop",
+   "n": "Adobe Photoshop",
+   "c": "design"
+  },
+  "adobe-podcast": {
+   "k": "pick:Adobe Podcast",
+   "n": "Adobe Podcast",
+   "c": "voice"
+  },
+  "adomate": {
+   "k": "ph:adomate",
+   "n": "adomate",
+   "c": "work"
+  },
+  "affiliate-from-lasso": {
+   "k": "",
+   "n": "Affiliate+ From Lasso",
+   "c": "work"
+  },
+  "ag-ui": {
+   "k": "gh:ag-ui-protocol/ag-ui",
+   "n": "ag-ui",
+   "c": "agents"
+  },
+  "agent-ai": {
+   "k": "ph:agent-ai-3",
+   "n": "agent.ai",
+   "c": "agents"
+  },
+  "agent-by-firecrawl": {
+   "k": "ph:agent-by-firecrawl",
+   "n": "/agent by Firecrawl",
+   "c": "agents"
+  },
+  "agent-desktop": {
+   "k": "gh:vercel-labs/agent-desktop",
+   "n": "agent-desktop",
+   "c": "code"
+  },
+  "agent-development-kit": {
+   "k": "pick:Agent Development Kit",
+   "n": "Agent Development Kit",
+   "c": "build"
+  },
+  "agent-memory-leaderboard": {
+   "k": "hf:agent-memory-leaderboard/leaderboard",
+   "n": "Agent Memory Leaderboard",
+   "c": "research"
+  },
+  "agent-mode-by-receiptor-ai": {
+   "k": "ph:agent-mode-by-receiptor-ai",
+   "n": "Agent Mode by Receiptor AI",
+   "c": "agents"
+  },
+  "agent-reach": {
+   "k": "gh:Panniantong/Agent-Reach",
+   "n": "Agent-Reach",
+   "c": "research"
+  },
+  "agenticseek": {
+   "k": "gh:Fosowl/agenticSeek",
+   "n": "agenticSeek",
+   "c": "code"
+  },
+  "agentmemory": {
+   "k": "gh:rohitg00/agentmemory",
+   "n": "agentmemory",
+   "c": "research"
+  },
+  "agentplace": {
+   "k": "",
+   "n": "Agentplace",
+   "c": "code"
+  },
+  "agentplace-ai-agents": {
+   "k": "ph:agentplace-ai-agents",
+   "n": "Agentplace AI Agents",
+   "c": "agents"
+  },
+  "agents": {
+   "k": "gh:wshobson/agents",
+   "n": "agents",
+   "c": "research"
+  },
+  "agentscope": {
+   "k": "gh:agentscope-ai/agentscope",
+   "n": "agentscope",
+   "c": "agents"
+  },
+  "agentx": {
+   "k": "ph:agentx-4",
+   "n": "AgentX",
+   "c": "research"
+  },
+  "agentx-2-0": {
+   "k": "ph:agentx-2-0",
+   "n": "AgentX 2.0",
+   "c": "agents"
+  },
+  "agno": {
+   "k": "gh:agno-agi/agno",
+   "n": "agno",
+   "c": "agents"
+  },
+  "agree-com": {
+   "k": "",
+   "n": "Agree.com",
+   "c": "work"
+  },
+  "aha": {
+   "k": "ph:aha-6",
+   "n": "Aha",
+   "c": "work"
+  },
+  "aha-2-0": {
+   "k": "ph:aha-2-0",
+   "n": "Aha 2.0",
+   "c": "work"
+  },
+  "ai": {
+   "k": "gh:vercel/ai",
+   "n": "ai",
+   "c": "agents"
+  },
+  "ai-chat-avatar": {
+   "k": "ph:ai-chat-avatar",
+   "n": "AI Chat-avatar",
+   "c": "design"
+  },
+  "ai-comic-factory": {
+   "k": "hf:jbilcke-hf/ai-comic-factory",
+   "n": "AI Comic Factory",
+   "c": "image"
+  },
+  "ai-follow-ups-by-folk": {
+   "k": "ph:ai-follow-ups-by-folk",
+   "n": "AI Follow-ups by folk",
+   "c": "work"
+  },
+  "ai-job-search": {
+   "k": "gh:ai-job-search-dev/ai-job-search",
+   "n": "ai-job-search",
+   "c": "research"
+  },
+  "ai-santa-by-tavus": {
+   "k": "",
+   "n": "AI Santa by Tavus",
+   "c": "video"
+  },
+  "ai-sdk": {
+   "k": "pick:AI SDK",
+   "n": "AI SDK",
+   "c": "build"
+  },
+  "ai-sdr-kit": {
+   "k": "ph:ai-sdr-kit",
+   "n": "AI SDR-Kit",
+   "c": "agents"
+  },
+  "aider": {
+   "k": "pick:Aider",
+   "n": "Aider",
+   "c": "code"
+  },
+  "aina": {
+   "k": "ph:aina",
+   "n": "AINA",
+   "c": "research"
+  },
+  "aionui": {
+   "k": "gh:iOfficeAI/AionUi",
+   "n": "AionUi",
+   "c": "code"
+  },
+  "airflow": {
+   "k": "gh:apache/airflow",
+   "n": "airflow",
+   "c": "agents"
+  },
+  "airial-travel": {
+   "k": "ph:airial-travel-3",
+   "n": "Airial Travel",
+   "c": "video"
+  },
+  "airllm": {
+   "k": "gh:lyogavin/airllm",
+   "n": "airllm",
+   "c": "chat"
+  },
+  "airtable": {
+   "k": "pick:Airtable",
+   "n": "Airtable",
+   "c": "work"
+  },
+  "airtop-auth": {
+   "k": "ph:airtop-auth-2",
+   "n": "Airtop Auth",
+   "c": "agents"
+  },
+  "aismartcube": {
+   "k": "",
+   "n": "AISmartCube",
+   "c": "code"
+  },
+  "aiva": {
+   "k": "pick:AIVA",
+   "n": "AIVA",
+   "c": "music"
+  },
+  "aivlog": {
+   "k": "ph:aivlog",
+   "n": "AIVLOG",
+   "c": "video"
+  },
+  "akshare": {
+   "k": "gh:akfamily/akshare",
+   "n": "akshare",
+   "c": "agents"
+  },
+  "alsona": {
+   "k": "ph:alsona",
+   "n": "Alsona",
+   "c": "agents"
+  },
+  "altpage-ai": {
+   "k": "ph:altpage-ai",
+   "n": "AltPage.ai",
+   "c": "work"
+  },
+  "amazon-bedrock": {
+   "k": "pick:Amazon Bedrock",
+   "n": "Amazon Bedrock",
+   "c": "build"
+  },
+  "ami-ai": {
+   "k": "ph:ami-ai",
+   "n": "Ami AI",
+   "c": "work"
+  },
+  "amp": {
+   "k": "pick:Amp",
+   "n": "Amp",
+   "c": "code"
+  },
+  "andsend": {
+   "k": "ph:andsend",
+   "n": "Andsend",
+   "c": "agents"
+  },
+  "animagine-xl-3-1": {
+   "k": "hf:Asahina2K/animagine-xl-3.1",
+   "n": "Animagine XL 3.1",
+   "c": "image"
+  },
+  "animagine-xl-4-0": {
+   "k": "hf:Asahina2K/animagine-xl-4.0",
+   "n": "Animagine XL 4.0",
+   "c": "image"
+  },
+  "animate-ai": {
+   "k": "",
+   "n": "Animate AI",
+   "c": "video"
+  },
+  "anthropic-cybersecurity-skills": {
+   "k": "gh:mukul975/Anthropic-Cybersecurity-Skills",
+   "n": "Anthropic-Cybersecurity-Skills",
+   "c": "code"
+  },
+  "anyparser-pro": {
+   "k": "ph:anyparser-pro",
+   "n": "AnyParser Pro",
+   "c": "image"
+  },
+  "anysearch": {
+   "k": "ph:anysearch-3",
+   "n": "AnySearch",
+   "c": "research"
+  },
+  "anything": {
+   "k": "ph:anything-2",
+   "n": "Anything",
+   "c": "agents"
+  },
+  "anything-api": {
+   "k": "ph:anything-api",
+   "n": "Anything API",
+   "c": "code"
+  },
+  "anythingllm": {
+   "k": "pick:AnythingLLM",
+   "n": "AnythingLLM",
+   "c": "build"
+  },
+  "anyword": {
+   "k": "pick:Anyword",
+   "n": "Anyword",
+   "c": "writing"
+  },
+  "apify-mcp-server": {
+   "k": "gh:apify/apify-mcp-server",
+   "n": "apify-mcp-server",
+   "c": "research"
+  },
+  "apipark": {
+   "k": "",
+   "n": "APIPark",
+   "c": "code"
+  },
+  "applied-ml": {
+   "k": "gh:eugeneyan/applied-ml",
+   "n": "applied-ml",
+   "c": "research"
+  },
+  "april": {
+   "k": "ph:april-3",
+   "n": "April",
+   "c": "work"
+  },
+  "aqua-voice": {
+   "k": "ph:aqua-voice",
+   "n": "Aqua Voice",
+   "c": "voice"
+  },
+  "archify": {
+   "k": "gh:tt-a1i/archify",
+   "n": "archify",
+   "c": "video"
+  },
+  "archon": {
+   "k": "gh:coleam00/Archon",
+   "n": "Archon",
+   "c": "code"
+  },
+  "ariadna": {
+   "k": "ph:ariadna",
+   "n": "Ariadna",
+   "c": "agents"
+  },
+  "arize-phoenix": {
+   "k": "pick:Arize Phoenix",
+   "n": "Arize Phoenix",
+   "c": "build"
+  },
+  "artbreeder": {
+   "k": "pick:Artbreeder",
+   "n": "Artbreeder",
+   "c": "image"
+  },
+  "artcraft": {
+   "k": "gh:storytold/artcraft",
+   "n": "artcraft",
+   "c": "design"
+  },
+  "artex": {
+   "k": "gh:BaaRai/ARTEX",
+   "n": "ARTEX",
+   "c": "agents"
+  },
+  "ash": {
+   "k": "ph:ash-2",
+   "n": "Ash",
+   "c": "work"
+  },
+  "ask-product-hunt-ai": {
+   "k": "ph:ask-product-hunt-ai",
+   "n": "Ask Product Hunt AI",
+   "c": "work"
+  },
+  "assemblyai": {
+   "k": "pick:AssemblyAI",
+   "n": "AssemblyAI",
+   "c": "voice"
+  },
+  "astrbot": {
+   "k": "gh:AstrBotDevs/AstrBot",
+   "n": "AstrBot",
+   "c": "agents"
+  },
+  "astute": {
+   "k": "ph:astute-2",
+   "n": "Astute",
+   "c": "agents"
+  },
+  "atuin": {
+   "k": "gh:atuinsh/atuin",
+   "n": "atuin",
+   "c": "agents"
+  },
+  "augment-code": {
+   "k": "pick:Augment Code",
+   "n": "Augment Code",
+   "c": "code"
+  },
+  "auphonic": {
+   "k": "pick:Auphonic",
+   "n": "Auphonic",
+   "c": "voice"
+  },
+  "auto-claude-code-research-in-sleep": {
+   "k": "gh:wanshuiyin/Auto-claude-code-research-in-sleep",
+   "n": "Auto-claude-code-research-in-sleep",
+   "c": "research"
+  },
+  "auto-mode-by-claude-code": {
+   "k": "ph:auto-mode-by-claude-code",
+   "n": "Auto Mode by Claude Code",
+   "c": "code"
+  },
+  "autogen": {
+   "k": "pick:AutoGen",
+   "n": "AutoGen",
+   "c": "build"
+  },
+  "autogpt": {
+   "k": "gh:Significant-Gravitas/AutoGPT",
+   "n": "AutoGPT",
+   "c": "research"
+  },
+  "azure-ai-foundry": {
+   "k": "pick:Azure AI Foundry",
+   "n": "Azure AI Foundry",
+   "c": "build"
+  },
+  "bardeen": {
+   "k": "pick:Bardeen",
+   "n": "Bardeen",
+   "c": "agents"
+  },
+  "basalt": {
+   "k": "gh:jesdga95/basalt",
+   "n": "basalt",
+   "c": "chat"
+  },
+  "base44": {
+   "k": "pick:Base44",
+   "n": "Base44",
+   "c": "code"
+  },
+  "base44-2-0": {
+   "k": "ph:base44-2-0",
+   "n": "BASE44 2.0",
+   "c": "code"
+  },
+  "base44-backend-platform": {
+   "k": "ph:base44-backend-platform",
+   "n": "Base44 Backend Platform",
+   "c": "code"
+  },
+  "base44-the-all-new-builder": {
+   "k": "ph:base44-the-all-new-builder",
+   "n": "Base44: The all-new builder",
+   "c": "code"
+  },
+  "basedash": {
+   "k": "ph:basedash-2",
+   "n": "Basedash",
+   "c": "work"
+  },
+  "baseten": {
+   "k": "pick:Baseten",
+   "n": "Baseten",
+   "c": "build"
+  },
+  "beads": {
+   "k": "gh:gastownhall/beads",
+   "n": "beads",
+   "c": "code"
+  },
+  "beatoven": {
+   "k": "pick:Beatoven",
+   "n": "Beatoven",
+   "c": "music"
+  },
+  "beatoven-ai": {
+   "k": "ph:beatoven-ai",
+   "n": "Beatoven.ai",
+   "c": "music"
+  },
+  "beautiful-ai": {
+   "k": "pick:Beautiful.ai",
+   "n": "Beautiful.ai",
+   "c": "work"
+  },
+  "befreed": {
+   "k": "ph:befreed-3",
+   "n": "BeFreed",
+   "c": "voice"
+  },
+  "bharatdiffusion": {
+   "k": "",
+   "n": "BharatDiffusion",
+   "c": "image"
+  },
+  "bifrost": {
+   "k": "ph:bifrost-2",
+   "n": "Bifrost",
+   "c": "chat"
+  },
+  "bing-image-creator": {
+   "k": "pick:Bing Image Creator",
+   "n": "Bing Image Creator",
+   "c": "image"
+  },
+  "bland": {
+   "k": "pick:Bland",
+   "n": "Bland",
+   "c": "voice"
+  },
+  "blender-mcp": {
+   "k": "pick:Blender MCP",
+   "n": "Blender MCP",
+   "c": "design"
+  },
+  "blink-agent-builder": {
+   "k": "ph:blink-agent-builder",
+   "n": "Blink Agent Builder",
+   "c": "code"
+  },
+  "blogbowl": {
+   "k": "ph:blogbowl-4",
+   "n": "BlogBowl",
+   "c": "writing"
+  },
+  "bluerails-discovery": {
+   "k": "ph:bluerails-discovery-3",
+   "n": "Bluerails Discovery",
+   "c": "agents"
+  },
+  "bmad-method": {
+   "k": "gh:bmad-code-org/BMAD-METHOD",
+   "n": "BMAD-METHOD",
+   "c": "build"
+  },
+  "bolt": {
+   "k": "pick:Bolt",
+   "n": "Bolt",
+   "c": "code"
+  },
+  "bolt-expo": {
+   "k": "ph:bolt-expo",
+   "n": "Bolt + Expo",
+   "c": "code"
+  },
+  "bolt-x-figma": {
+   "k": "ph:bolt-x-figma",
+   "n": "Bolt x Figma",
+   "c": "design"
+  },
+  "bond": {
+   "k": "ph:bond-721",
+   "n": "Bond",
+   "c": "work"
+  },
+  "boomy": {
+   "k": "pick:Boomy",
+   "n": "Boomy",
+   "c": "music"
+  },
+  "boost-space-4-0": {
+   "k": "",
+   "n": "Boost.space 4.0",
+   "c": "agents"
+  },
+  "botpress": {
+   "k": "pick:Botpress",
+   "n": "Botpress",
+   "c": "agents"
+  },
+  "brain-max-by-clickup": {
+   "k": "ph:brain-max-by-clickup",
+   "n": "Brain MAX by ClickUp",
+   "c": "work"
+  },
+  "braintrust": {
+   "k": "pick:Braintrust",
+   "n": "Braintrust",
+   "c": "build"
+  },
+  "brave-leo": {
+   "k": "pick:Brave Leo",
+   "n": "Brave Leo",
+   "c": "chat"
+  },
+  "brev": {
+   "k": "ph:brev",
+   "n": "Brev",
+   "c": "agents"
+  },
+  "brew": {
+   "k": "ph:brew-4",
+   "n": "Brew",
+   "c": "work"
+  },
+  "bria-rmbg-2-0": {
+   "k": "hf:briaai/BRIA-RMBG-2.0",
+   "n": "BRIA RMBG 2.0",
+   "c": "image"
+  },
+  "brila": {
+   "k": "ph:brila-2",
+   "n": "Brila",
+   "c": "work"
+  },
+  "browse-sh": {
+   "k": "ph:browse-sh",
+   "n": "Browse.sh",
+   "c": "agents"
+  },
+  "browser-use": {
+   "k": "pick:Browser Use",
+   "n": "Browser Use",
+   "c": "agents"
+  },
+  "browseract": {
+   "k": "",
+   "n": "BrowserAct",
+   "c": "agents"
+  },
+  "browserbase": {
+   "k": "pick:Browserbase",
+   "n": "Browserbase",
+   "c": "build"
+  },
+  "budibase": {
+   "k": "gh:Budibase/budibase",
+   "n": "budibase",
+   "c": "agents"
+  },
+  "buffy-by-freebuff": {
+   "k": "ph:buffy-by-freebuff",
+   "n": "Buffy by Freebuff",
+   "c": "chat"
+  },
+  "buildship-v2": {
+   "k": "",
+   "n": "BuildShip V2",
+   "c": "agents"
+  },
+  "byterover": {
+   "k": "ph:byterover-2",
+   "n": "Byterover",
+   "c": "code"
+  },
+  "c1-by-thesys": {
+   "k": "ph:c1-by-thesys",
+   "n": "C1 by Thesys",
+   "c": "code"
+  },
+  "caesr-ai": {
+   "k": "ph:caesr-ai",
+   "n": "Caesr AI",
+   "c": "work"
+  },
+  "caffe": {
+   "k": "gh:BVLC/caffe",
+   "n": "caffe",
+   "c": "image"
+  },
+  "cal-ai-phone-agent": {
+   "k": "ph:cal-ai-phone-agent",
+   "n": "Cal.ai Phone Agent",
+   "c": "agents"
+  },
+  "canva": {
+   "k": "pick:Canva",
+   "n": "Canva",
+   "c": "design"
+  },
+  "capalyze": {
+   "k": "ph:capalyze",
+   "n": "Capalyze",
+   "c": "chat"
+  },
+  "capcut": {
+   "k": "pick:CapCut",
+   "n": "CapCut",
+   "c": "video"
+  },
+  "capcut-ai-suite": {
+   "k": "ph:capcut-ai-suite",
+   "n": "CapCut AI Suite",
+   "c": "video"
+  },
+  "captions": {
+   "k": "pick:Captions",
+   "n": "Captions",
+   "c": "video"
+  },
+  "cardboard": {
+   "k": "ph:cardboard-4",
+   "n": "Cardboard",
+   "c": "video"
+  },
+  "career-ops": {
+   "k": "gh:career-ops-hq/career-ops",
+   "n": "career-ops",
+   "c": "research"
+  },
+  "cartesia": {
+   "k": "pick:Cartesia",
+   "n": "Cartesia",
+   "c": "voice"
+  },
+  "caveman": {
+   "k": "gh:JuliusBrussee/caveman",
+   "n": "caveman",
+   "c": "code"
+  },
+  "cc-switch": {
+   "k": "gh:farion1231/cc-switch",
+   "n": "cc-switch",
+   "c": "code"
+  },
+  "cerebras": {
+   "k": "pick:Cerebras",
+   "n": "Cerebras",
+   "c": "build"
+  },
+  "chance-ai-for-ios": {
+   "k": "ph:chance-ai-for-ios",
+   "n": "Chance AI for iOS",
+   "c": "research"
+  },
+  "chance-ai-visual-reasoning": {
+   "k": "ph:chance-ai-visual-reasoning",
+   "n": "Chance AI: Visual Reasoning",
+   "c": "research"
+  },
+  "character-ai": {
+   "k": "pick:Character.AI",
+   "n": "Character.AI",
+   "c": "chat"
+  },
+  "chat-with-janus-pro-7b": {
+   "k": "hf:deepseek-ai/Janus-Pro-7B",
+   "n": "Chat With Janus-Pro-7B",
+   "c": "chat"
+  },
+  "chat2db": {
+   "k": "gh:OtterMind/Chat2DB",
+   "n": "Chat2DB",
+   "c": "code"
+  },
+  "chatbot": {
+   "k": "gh:vercel/chatbot",
+   "n": "chatbot",
+   "c": "chat"
+  },
+  "chatgpt": {
+   "k": "pick:ChatGPT",
+   "n": "ChatGPT",
+   "c": "chat"
+  },
+  "chatgpt-agent": {
+   "k": "ph:chatgpt-agent",
+   "n": "ChatGPT agent",
+   "c": "research"
+  },
+  "chatgpt-atlas": {
+   "k": "pick:ChatGPT Atlas",
+   "n": "ChatGPT Atlas",
+   "c": "agents"
+  },
+  "chatgpt-deep-research": {
+   "k": "ph:chatgpt-deep-research",
+   "n": "ChatGPT Deep Research",
+   "c": "research"
+  },
+  "chatgpt-operator": {
+   "k": "ph:chatgpt-operator",
+   "n": "ChatGPT Operator",
+   "c": "agents"
+  },
+  "chatgpt-retrieval-plugin": {
+   "k": "",
+   "n": "chatgpt-retrieval-plugin",
+   "c": "work"
+  },
+  "chatgpt-search": {
+   "k": "",
+   "n": "ChatGPT search",
+   "c": "research"
+  },
+  "chatpdf": {
+   "k": "pick:ChatPDF",
+   "n": "ChatPDF",
+   "c": "research"
+  },
+  "chattts": {
+   "k": "gh:2noise/ChatTTS",
+   "n": "ChatTTS",
+   "c": "voice"
+  },
+  "cherry-studio": {
+   "k": "gh:CherryHQ/cherry-studio",
+   "n": "cherry-studio",
+   "c": "agents"
+  },
+  "chroma": {
+   "k": "pick:Chroma",
+   "n": "Chroma",
+   "c": "build"
+  },
+  "chrome-devtools-mcp": {
+   "k": "gh:ChromeDevTools/chrome-devtools-mcp",
+   "n": "chrome-devtools-mcp",
+   "c": "code"
+  },
+  "chronicle-2-0": {
+   "k": "ph:chronicle-2-0",
+   "n": "Chronicle 2.0",
+   "c": "work"
+  },
+  "chronicle-cursor-for-slides": {
+   "k": "ph:chronicle-cursor-for-slides",
+   "n": "Chronicle: Cursor for Slides",
+   "c": "work"
+  },
+  "ciro": {
+   "k": "ph:ciro-2",
+   "n": "Ciro",
+   "c": "work"
+  },
+  "cl4r1t4s": {
+   "k": "gh:elder-plinius/CL4R1T4S",
+   "n": "CL4R1T4S",
+   "c": "chat"
+  },
+  "clarify": {
+   "k": "ph:clarify-7",
+   "n": "Clarify",
+   "c": "agents"
+  },
+  "claude": {
+   "k": "pick:Claude",
+   "n": "Claude",
+   "c": "chat"
+  },
+  "claude-4": {
+   "k": "ph:claude-4",
+   "n": "Claude 4",
+   "c": "code"
+  },
+  "claude-api": {
+   "k": "pick:Claude API",
+   "n": "Claude API",
+   "c": "build"
+  },
+  "claude-code": {
+   "k": "pick:Claude Code",
+   "n": "Claude Code",
+   "c": "code"
+  },
+  "claude-code-and-claude-3-7-sonnet": {
+   "k": "ph:claude-code-and-claude-3-7-sonnet",
+   "n": "Claude Code and Claude 3.7 Sonnet",
+   "c": "code"
+  },
+  "claude-code-best-practice": {
+   "k": "gh:shanraisshan/claude-code-best-practice",
+   "n": "claude-code-best-practice",
+   "c": "code"
+  },
+  "claude-code-desktop-app-redesigned": {
+   "k": "ph:claude-code-desktop-app-redesigned",
+   "n": "Claude Code Desktop App Redesigned",
+   "c": "code"
+  },
+  "claude-code-game-studios": {
+   "k": "gh:Donchitos/Claude-Code-Game-Studios",
+   "n": "Claude-Code-Game-Studios",
+   "c": "code"
+  },
+  "claude-code-review": {
+   "k": "ph:claude-code-review",
+   "n": "Claude Code Review",
+   "c": "code"
+  },
+  "claude-code-templates": {
+   "k": "gh:davila7/claude-code-templates",
+   "n": "claude-code-templates",
+   "c": "code"
+  },
+  "claude-computer-use": {
+   "k": "ph:claude-computer-use-2",
+   "n": "Claude Computer Use",
+   "c": "agents"
+  },
+  "claude-design-by-anthropic-labs": {
+   "k": "ph:claude-design-by-anthropic-labs-2",
+   "n": "Claude Design by Anthropic Labs",
+   "c": "work"
+  },
+  "claude-import-memory": {
+   "k": "ph:claude-import-memory",
+   "n": "Claude Import Memory",
+   "c": "chat"
+  },
+  "claude-in-powerpoint": {
+   "k": "ph:claude-in-powerpoint",
+   "n": "Claude in PowerPoint",
+   "c": "chat"
+  },
+  "claude-marketplace": {
+   "k": "ph:claude-marketplace",
+   "n": "Claude Marketplace",
+   "c": "chat"
+  },
+  "claude-mem": {
+   "k": "gh:thedotmack/claude-mem",
+   "n": "claude-mem",
+   "c": "code"
+  },
+  "claude-opus-4-5": {
+   "k": "ph:claude-opus-4-5",
+   "n": "Claude Opus 4.5",
+   "c": "code"
+  },
+  "claude-opus-4-6": {
+   "k": "ph:claude-opus-4-6",
+   "n": "Claude Opus 4.6",
+   "c": "agents"
+  },
+  "claude-opus-4-7": {
+   "k": "ph:claude-opus-4-7",
+   "n": "Claude Opus 4.7",
+   "c": "code"
+  },
+  "claude-plugins-official": {
+   "k": "gh:anthropics/claude-plugins-official",
+   "n": "claude-plugins-official",
+   "c": "code"
+  },
+  "claude-seo": {
+   "k": "gh:AgriciDaniel/claude-seo",
+   "n": "claude-seo",
+   "c": "code"
+  },
+  "claude-skills": {
+   "k": "gh:alirezarezvani/claude-skills",
+   "n": "claude-skills",
+   "c": "research"
+  },
+  "claude-task-master": {
+   "k": "gh:eyaltoledano/claude-task-master",
+   "n": "claude-task-master",
+   "c": "chat"
+  },
+  "claude-web-search": {
+   "k": "ph:claude-web-search",
+   "n": "Claude Web Search",
+   "c": "research"
+  },
+  "cleanvoice": {
+   "k": "pick:Cleanvoice",
+   "n": "Cleanvoice",
+   "c": "voice"
+  },
+  "clickhouse": {
+   "k": "gh:ClickHouse/ClickHouse",
+   "n": "ClickHouse",
+   "c": "code"
+  },
+  "clickup-4-0": {
+   "k": "ph:clickup-4-0",
+   "n": "ClickUp 4.0",
+   "c": "chat"
+  },
+  "clickup-brain": {
+   "k": "pick:ClickUp Brain",
+   "n": "ClickUp Brain",
+   "c": "work"
+  },
+  "cline": {
+   "k": "pick:Cline",
+   "n": "Cline",
+   "c": "code"
+  },
+  "clip": {
+   "k": "gh:openai/CLIP",
+   "n": "CLIP",
+   "c": "image"
+  },
+  "clipdrop": {
+   "k": "pick:Clipdrop",
+   "n": "Clipdrop",
+   "c": "image"
+  },
+  "cliproxyapi": {
+   "k": "gh:router-for-me/CLIProxyAPI",
+   "n": "CLIProxyAPI",
+   "c": "code"
+  },
+  "clipto": {
+   "k": "ph:clipto",
+   "n": "Clipto",
+   "c": "research"
+  },
+  "cloakbrowser": {
+   "k": "gh:CloakHQ/CloakBrowser",
+   "n": "CloakBrowser",
+   "c": "image"
+  },
+  "clueso": {
+   "k": "ph:clueso",
+   "n": "Clueso",
+   "c": "video"
+  },
+  "clueso-mcp": {
+   "k": "ph:clueso-mcp-2",
+   "n": "Clueso MCP",
+   "c": "video"
+  },
+  "co-dev": {
+   "k": "ph:co-dev",
+   "n": "co.dev",
+   "c": "code"
+  },
+  "cockpit-tools": {
+   "k": "gh:jlcodes99/cockpit-tools",
+   "n": "cockpit-tools",
+   "c": "code"
+  },
+  "coda": {
+   "k": "pick:Coda",
+   "n": "Coda",
+   "c": "work"
+  },
+  "code-review-graph": {
+   "k": "gh:tirth8205/code-review-graph",
+   "n": "code-review-graph",
+   "c": "code"
+  },
+  "codebase-memory-mcp": {
+   "k": "gh:DeusData/codebase-memory-mcp",
+   "n": "codebase-memory-mcp",
+   "c": "code"
+  },
+  "coderabbit": {
+   "k": "pick:CodeRabbit",
+   "n": "CodeRabbit",
+   "c": "code"
+  },
+  "codewhale": {
+   "k": "gh:codewhale-hq/Codewhale",
+   "n": "Codewhale",
+   "c": "code"
+  },
+  "codex": {
+   "k": "pick:Codex",
+   "n": "Codex",
+   "c": "code"
+  },
+  "codexbar": {
+   "k": "gh:steipete/CodexBar",
+   "n": "CodexBar",
+   "c": "code"
+  },
+  "cognee": {
+   "k": "gh:topoteretes/cognee",
+   "n": "cognee",
+   "c": "agents"
+  },
+  "cohere": {
+   "k": "pick:Cohere",
+   "n": "Cohere",
+   "c": "build"
+  },
+  "coldtea-ai": {
+   "k": "ph:coldtea",
+   "n": "Coldtea.ai",
+   "c": "code"
+  },
+  "colossalai": {
+   "k": "gh:hpcaitech/ColossalAI",
+   "n": "ColossalAI",
+   "c": "build"
+  },
+  "colossyan": {
+   "k": "pick:Colossyan",
+   "n": "Colossyan",
+   "c": "video"
+  },
+  "comet": {
+   "k": "pick:Comet",
+   "n": "Comet",
+   "c": "agents"
+  },
+  "comet-by-perplexity": {
+   "k": "ph:comet-by-perplexity",
+   "n": "Comet by Perplexity",
+   "c": "research"
+  },
+  "comfyui": {
+   "k": "pick:ComfyUI",
+   "n": "ComfyUI",
+   "c": "image"
+  },
+  "commerce-pro-by-capcut": {
+   "k": "",
+   "n": "Commerce Pro by CapCut",
+   "c": "video"
+  },
+  "comp-ai": {
+   "k": "ph:comp-ai",
+   "n": "Comp AI",
+   "c": "work"
+  },
+  "companyos": {
+   "k": "gh:kortix-ai/CompanyOS",
+   "n": "CompanyOS",
+   "c": "agents"
+  },
+  "composio": {
+   "k": "gh:ComposioHQ/composio",
+   "n": "composio",
+   "c": "research"
+  },
+  "computerx": {
+   "k": "",
+   "n": "ComputerX",
+   "c": "agents"
+  },
+  "connected-papers": {
+   "k": "pick:Connected Papers",
+   "n": "Connected Papers",
+   "c": "research"
+  },
+  "connectmachine": {
+   "k": "ph:connectmachine-4",
+   "n": "ConnectMachine",
+   "c": "agents"
+  },
+  "consensus": {
+   "k": "pick:Consensus",
+   "n": "Consensus",
+   "c": "research"
+  },
+  "context-dev": {
+   "k": "ph:context-dev-2",
+   "n": "Context.dev",
+   "c": "work"
+  },
+  "context-mode": {
+   "k": "gh:mksglu/context-mode",
+   "n": "context-mode",
+   "c": "research"
+  },
+  "context7": {
+   "k": "gh:upstash/context7",
+   "n": "context7",
+   "c": "agents"
+  },
+  "continue": {
+   "k": "pick:Continue",
+   "n": "Continue",
+   "c": "code"
+  },
+  "conversational-ai-2-0-from-elevenlabs": {
+   "k": "ph:conversational-ai-2-0-from-elevenlabs",
+   "n": "Conversational AI 2.0 From ElevenLabs",
+   "c": "voice"
+  },
+  "copilot-studio": {
+   "k": "pick:Copilot Studio",
+   "n": "Copilot Studio",
+   "c": "agents"
+  },
+  "copilotkit": {
+   "k": "gh:CopilotKit/CopilotKit",
+   "n": "CopilotKit",
+   "c": "agents"
+  },
+  "copy-ai": {
+   "k": "pick:Copy.ai",
+   "n": "Copy.ai",
+   "c": "writing"
+  },
+  "copycat": {
+   "k": "ph:copycat-5",
+   "n": "CopyCat",
+   "c": "code"
+  },
+  "cosyvoice": {
+   "k": "gh:QwenAudio/CosyVoice",
+   "n": "CosyVoice",
+   "c": "voice"
+  },
+  "coval": {
+   "k": "",
+   "n": "Coval",
+   "c": "voice"
+  },
+  "cowagent": {
+   "k": "gh:zhayujie/CowAgent",
+   "n": "CowAgent",
+   "c": "agents"
+  },
+  "cowork": {
+   "k": "ph:cowork",
+   "n": "Cowork",
+   "c": "chat"
+  },
+  "coze-studio": {
+   "k": "gh:coze-dev/coze-studio",
+   "n": "coze-studio",
+   "c": "agents"
+  },
+  "craft-3": {
+   "k": "",
+   "n": "Craft 3",
+   "c": "work"
+  },
+  "crawl4ai": {
+   "k": "gh:unclecode/crawl4ai",
+   "n": "crawl4ai",
+   "c": "research"
+  },
+  "creao": {
+   "k": "ph:creao",
+   "n": "CREAO",
+   "c": "code"
+  },
+  "createos": {
+   "k": "ph:createos",
+   "n": "CreateOS",
+   "c": "code"
+  },
+  "crewai": {
+   "k": "pick:CrewAI",
+   "n": "CrewAI",
+   "c": "agents"
+  },
+  "crono": {
+   "k": "",
+   "n": "Crono",
+   "c": "agents"
+  },
+  "crush": {
+   "k": "gh:charmbracelet/crush",
+   "n": "crush",
+   "c": "code"
+  },
+  "cube": {
+   "k": "gh:cube-js/cube",
+   "n": "cube",
+   "c": "code"
+  },
+  "currents-ai": {
+   "k": "ph:currents-ai",
+   "n": "Currents AI",
+   "c": "research"
+  },
+  "cursor": {
+   "k": "pick:Cursor",
+   "n": "Cursor",
+   "c": "code"
+  },
+  "cursor-1-0": {
+   "k": "ph:cursor-1-0",
+   "n": "Cursor 1.0",
+   "c": "code"
+  },
+  "cursor-2-0": {
+   "k": "ph:cursor-2-0",
+   "n": "Cursor 2.0",
+   "c": "code"
+  },
+  "cursor-agents-browsers-mobile": {
+   "k": "ph:cursor-agents-browsers-mobile",
+   "n": "Cursor Agents: Browsers & Mobile",
+   "c": "code"
+  },
+  "cursor-for-ios": {
+   "k": "ph:cursor-for-ios-2",
+   "n": "Cursor for iOS",
+   "c": "code"
+  },
+  "cybercut-ai": {
+   "k": "ph:cybercut-ai",
+   "n": "CyberCut AI",
+   "c": "video"
+  },
+  "d-id": {
+   "k": "pick:D-ID",
+   "n": "D-ID",
+   "c": "video"
+  },
+  "daily": {
+   "k": "gh:dailydotdev/daily",
+   "n": "daily",
+   "c": "build"
+  },
+  "daily-stock-analysis": {
+   "k": "gh:ZhuLinsen/daily_stock_analysis",
+   "n": "daily stock analysis",
+   "c": "chat"
+  },
+  "dapr": {
+   "k": "gh:dapr/dapr",
+   "n": "dapr",
+   "c": "agents"
+  },
+  "dash": {
+   "k": "gh:plotly/dash",
+   "n": "dash",
+   "c": "work"
+  },
+  "data-science-ipython-notebooks": {
+   "k": "gh:donnemartin/data-science-ipython-notebooks",
+   "n": "data-science-ipython-notebooks",
+   "c": "build"
+  },
+  "datasets": {
+   "k": "gh:huggingface/datasets",
+   "n": "datasets",
+   "c": "voice"
+  },
+  "dazl": {
+   "k": "ph:dazl",
+   "n": "Dazl",
+   "c": "code"
+  },
+  "db-gpt": {
+   "k": "gh:eosphoros-ai/DB-GPT",
+   "n": "DB-GPT",
+   "c": "agents"
+  },
+  "dbeaver": {
+   "k": "gh:dbeaver/dbeaver",
+   "n": "dbeaver",
+   "c": "code"
+  },
+  "dbx": {
+   "k": "gh:t8y2/dbx",
+   "n": "dbx",
+   "c": "code"
+  },
+  "decepticon": {
+   "k": "gh:BitterSecurity/Decepticon",
+   "n": "Decepticon",
+   "c": "agents"
+  },
+  "deep-learning-for-image-processing": {
+   "k": "gh:WZMIAOMIAO/deep-learning-for-image-processing",
+   "n": "deep-learning-for-image-processing",
+   "c": "image"
+  },
+  "deep-review-by-scispace": {
+   "k": "ph:deep-review-by-scispace-2",
+   "n": "Deep Review by SciSpace",
+   "c": "work"
+  },
+  "deepagents": {
+   "k": "gh:langchain-ai/deepagents",
+   "n": "deepagents",
+   "c": "agents"
+  },
+  "deepface": {
+   "k": "gh:serengil/deepface",
+   "n": "deepface",
+   "c": "build"
+  },
+  "deepgram": {
+   "k": "pick:Deepgram",
+   "n": "Deepgram",
+   "c": "voice"
+  },
+  "deepinfra": {
+   "k": "pick:DeepInfra",
+   "n": "DeepInfra",
+   "c": "build"
+  },
+  "deepl": {
+   "k": "pick:DeepL",
+   "n": "DeepL",
+   "c": "writing"
+  },
+  "deepresearch": {
+   "k": "gh:Alibaba-NLP/DeepResearch",
+   "n": "DeepResearch",
+   "c": "research"
+  },
+  "deepseek": {
+   "k": "pick:DeepSeek",
+   "n": "DeepSeek",
+   "c": "chat"
+  },
+  "deepseek-harness": {
+   "k": "gh:deepseek-ai/deepseek-harness",
+   "n": "deepseek-harness",
+   "c": "chat"
+  },
+  "deepseek-ocr-2-demo": {
+   "k": "hf:merterbak/DeepSeek-OCR-Demo",
+   "n": "DeepSeek OCR 2 Demo",
+   "c": "image"
+  },
+  "deepseek-r1-webgpu": {
+   "k": "hf:webml-community/deepseek-r1-webgpu",
+   "n": "DeepSeek-R1 WebGPU",
+   "c": "chat"
+  },
+  "deepseek-reasonix": {
+   "k": "",
+   "n": "DeepSeek-Reasonix",
+   "c": "code"
+  },
+  "deepsite-gallery": {
+   "k": "hf:victor/deepsite-gallery",
+   "n": "DeepSite Gallery",
+   "c": "build"
+  },
+  "deepsite-v4": {
+   "k": "hf:enzostvs/deepsite",
+   "n": "DeepSite v4",
+   "c": "code"
+  },
+  "deepspeed": {
+   "k": "gh:deepspeedai/DeepSpeed",
+   "n": "DeepSpeed",
+   "c": "build"
+  },
+  "deeptutor": {
+   "k": "gh:HKUDS/DeepTutor",
+   "n": "DeepTutor",
+   "c": "code"
+  },
+  "deer-flow": {
+   "k": "gh:bytedance/deer-flow",
+   "n": "deer-flow",
+   "c": "voice"
+  },
+  "den": {
+   "k": "ph:den-4",
+   "n": "Den",
+   "c": "agents"
+  },
+  "descript": {
+   "k": "pick:Descript",
+   "n": "Descript",
+   "c": "video"
+  },
+  "devin": {
+   "k": "pick:Devin",
+   "n": "Devin",
+   "c": "code"
+  },
+  "di-rhythm": {
+   "k": "hf:ASLP-lab/DiffRhythm",
+   "n": "Di♪♪Rhythm",
+   "c": "music"
+  },
+  "dia": {
+   "k": "pick:Dia",
+   "n": "Dia",
+   "c": "agents"
+  },
+  "dia-1-6b": {
+   "k": "hf:nari-labs/Dia-1.6B",
+   "n": "Dia 1.6B",
+   "c": "build"
+  },
+  "dia-browser": {
+   "k": "ph:dia-browser",
+   "n": "Dia Browser",
+   "c": "chat"
+  },
+  "diffusers": {
+   "k": "gh:huggingface/diffusers",
+   "n": "diffusers",
+   "c": "video"
+  },
+  "diffusers-image-outpaint": {
+   "k": "hf:fffiloni/diffusers-image-outpaint",
+   "n": "Diffusers Image Outpaint",
+   "c": "image"
+  },
+  "dify": {
+   "k": "pick:Dify",
+   "n": "Dify",
+   "c": "agents"
+  },
+  "digma-preemptive-observability": {
+   "k": "ph:digma-preemptive-observability",
+   "n": "Digma Preemptive Observability",
+   "c": "code"
+  },
+  "distilly": {
+   "k": "gh:titanwings/distilly",
+   "n": "distilly",
+   "c": "agents"
+  },
+  "docling": {
+   "k": "gh:docling-project/docling",
+   "n": "docling",
+   "c": "work"
+  },
+  "docmost": {
+   "k": "gh:docmost/docmost",
+   "n": "docmost",
+   "c": "work"
+  },
+  "documentation-ai": {
+   "k": "ph:documentation-ai",
+   "n": "Documentation.AI",
+   "c": "code"
+  },
+  "dokploy": {
+   "k": "gh:Dokploy/dokploy",
+   "n": "dokploy",
+   "c": "agents"
+  },
+  "douyin-tiktok-download-api": {
+   "k": "",
+   "n": "Douyin TikTok Download API",
+   "c": "video"
+  },
+  "draggan": {
+   "k": "gh:XingangPan/DragGAN",
+   "n": "DragGAN",
+   "c": "code"
+  },
+  "drawdb": {
+   "k": "gh:drawdb-io/drawdb",
+   "n": "drawdb",
+   "c": "code"
+  },
+  "dreamina": {
+   "k": "ph:dreamina",
+   "n": "Dreamina",
+   "c": "image"
+  },
+  "dreamo": {
+   "k": "hf:ByteDance/DreamO",
+   "n": "DreamO",
+   "c": "image"
+  },
+  "drymerge": {
+   "k": "ph:drymerge-2",
+   "n": "DryMerge",
+   "c": "agents"
+  },
+  "dsh-our-free-model": {
+   "k": "",
+   "n": "dsh-our-free-model",
+   "c": "chat"
+  },
+  "dspy": {
+   "k": "pick:DSPy",
+   "n": "DSPy",
+   "c": "build"
+  },
+  "dualite-alpha": {
+   "k": "ph:dualite-alpha",
+   "n": "Dualite Alpha",
+   "c": "code"
+  },
+  "duck-ai": {
+   "k": "pick:Duck.ai",
+   "n": "Duck.ai",
+   "c": "chat"
+  },
+  "dune": {
+   "k": "ph:dune-5",
+   "n": "Dune",
+   "c": "agents"
+  },
+  "durable": {
+   "k": "pick:Durable",
+   "n": "Durable",
+   "c": "design"
+  },
+  "dyad": {
+   "k": "gh:dyad-sh/dyad",
+   "n": "dyad",
+   "c": "code"
+  },
+  "dzine": {
+   "k": "pick:Dzine",
+   "n": "Dzine",
+   "c": "image"
+  },
+  "e2b": {
+   "k": "pick:E2B",
+   "n": "E2B",
+   "c": "build"
+  },
+  "easycontrol-ghibli": {
+   "k": "hf:jamesliu1217/EasyControl_Ghibli",
+   "n": "EasyControl Ghibli",
+   "c": "build"
+  },
+  "easyocr": {
+   "k": "gh:JaidedAI/EasyOCR",
+   "n": "EasyOCR",
+   "c": "image"
+  },
+  "ecc": {
+   "k": "gh:affaan-m/ECC",
+   "n": "ECC",
+   "c": "research"
+  },
+  "eden": {
+   "k": "",
+   "n": "Eden",
+   "c": "work"
+  },
+  "editor": {
+   "k": "gh:pascalorg/editor",
+   "n": "editor",
+   "c": "design"
+  },
+  "effie": {
+   "k": "ph:effie-4",
+   "n": "Effie",
+   "c": "writing"
+  },
+  "elephant-goldfish-model": {
+   "k": "gh:google/elephant-goldfish-model",
+   "n": "elephant-goldfish-model",
+   "c": "agents"
+  },
+  "eleven-music": {
+   "k": "ph:eleven-music",
+   "n": "Eleven Music",
+   "c": "music"
+  },
+  "elevenlabs": {
+   "k": "pick:ElevenLabs",
+   "n": "ElevenLabs",
+   "c": "voice"
+  },
+  "elevenlabs-ui": {
+   "k": "ph:elevenlabs-ui",
+   "n": "ElevenLabs UI",
+   "c": "voice"
+  },
+  "elicit": {
+   "k": "pick:Elicit",
+   "n": "Elicit",
+   "c": "research"
+  },
+  "embra": {
+   "k": "ph:embra",
+   "n": "Embra",
+   "c": "research"
+  },
+  "emergent": {
+   "k": "ph:emergent-2",
+   "n": "Emergent",
+   "c": "code"
+  },
+  "evertutor-live": {
+   "k": "ph:evertutor-live",
+   "n": "EverTutor Live",
+   "c": "work"
+  },
+  "everyday": {
+   "k": "ph:everyday-3",
+   "n": "Everyday",
+   "c": "work"
+  },
+  "exa": {
+   "k": "pick:Exa",
+   "n": "Exa",
+   "c": "build"
+  },
+  "excelize": {
+   "k": "gh:qax-os/excelize",
+   "n": "excelize",
+   "c": "writing"
+  },
+  "expression-editor": {
+   "k": "hf:fffiloni/expression-editor",
+   "n": "Expression Editor",
+   "c": "build"
+  },
+  "extrovert": {
+   "k": "ph:extrovert-2",
+   "n": "Extrovert",
+   "c": "work"
+  },
+  "f5-tts": {
+   "k": "hf:mrfakename/E2-F5-TTS",
+   "n": "F5-TTS",
+   "c": "voice"
+  },
+  "faang": {
+   "k": "",
+   "n": "FAANG",
+   "c": "work"
+  },
+  "fabric": {
+   "k": "gh:danielmiessler/Fabric",
+   "n": "Fabric",
+   "c": "build"
+  },
+  "face-recognition": {
+   "k": "gh:ageitgey/face_recognition",
+   "n": "face recognition",
+   "c": "image"
+  },
+  "factory": {
+   "k": "pick:Factory",
+   "n": "Factory",
+   "c": "code"
+  },
+  "fal": {
+   "k": "pick:fal",
+   "n": "fal",
+   "c": "build"
+  },
+  "fastai": {
+   "k": "gh:fastai/fastai",
+   "n": "fastai",
+   "c": "build"
+  },
+  "faster-whisper": {
+   "k": "gh:SYSTRAN/faster-whisper",
+   "n": "faster-whisper",
+   "c": "voice"
+  },
+  "fastgpt": {
+   "k": "gh:labring/FastGPT",
+   "n": "FastGPT",
+   "c": "agents"
+  },
+  "fastmcp": {
+   "k": "gh:PrefectHQ/fastmcp",
+   "n": "fastmcp",
+   "c": "agents"
+  },
+  "fathom": {
+   "k": "pick:Fathom",
+   "n": "Fathom",
+   "c": "work"
+  },
+  "felo": {
+   "k": "pick:Felo",
+   "n": "Felo",
+   "c": "research"
+  },
+  "fieldmobi-ai": {
+   "k": "",
+   "n": "fieldmobi.ai",
+   "c": "work"
+  },
+  "figma": {
+   "k": "pick:Figma",
+   "n": "Figma",
+   "c": "design"
+  },
+  "figma-for-agents": {
+   "k": "ph:figma-for-agents",
+   "n": "Figma for Agents",
+   "c": "design"
+  },
+  "figr-ai": {
+   "k": "ph:figr-ai",
+   "n": "Figr AI",
+   "c": "work"
+  },
+  "fin": {
+   "k": "pick:Fin",
+   "n": "Fin",
+   "c": "agents"
+  },
+  "finceptterminal": {
+   "k": "gh:Fincept-Corporation/FinceptTerminal",
+   "n": "FinceptTerminal",
+   "c": "research"
+  },
+  "finegrain-image-enhancer": {
+   "k": "hf:finegrain/finegrain-image-enhancer",
+   "n": "Finegrain Image Enhancer",
+   "c": "image"
+  },
+  "fingpt": {
+   "k": "gh:AI4Finance-Foundation/FinGPT",
+   "n": "FinGPT",
+   "c": "chat"
+  },
+  "firebase-studio": {
+   "k": "pick:Firebase Studio",
+   "n": "Firebase Studio",
+   "c": "code"
+  },
+  "firecrawl": {
+   "k": "pick:Firecrawl",
+   "n": "Firecrawl",
+   "c": "build"
+  },
+  "fireflies": {
+   "k": "pick:Fireflies",
+   "n": "Fireflies",
+   "c": "work"
+  },
+  "firered-image-edit-1-0-fast": {
+   "k": "hf:prithivMLmods/FireRed-Image-Edit-1.0-Fast",
+   "n": "FireRed Image Edit 1.0 Fast",
+   "c": "image"
+  },
+  "fireworks-ai": {
+   "k": "pick:Fireworks AI",
+   "n": "Fireworks AI",
+   "c": "build"
+  },
+  "firstquadrant": {
+   "k": "ph:firstquadrant",
+   "n": "FirstQuadrant",
+   "c": "work"
+  },
+  "fish-audio-s1": {
+   "k": "ph:fish-audio-s1",
+   "n": "Fish Audio S1",
+   "c": "voice"
+  },
+  "fiverr-go": {
+   "k": "ph:fiverr-go",
+   "n": "Fiverr Go",
+   "c": "work"
+  },
+  "flashdocs-api": {
+   "k": "ph:flashdocs-api",
+   "n": "FlashDocs API",
+   "c": "work"
+  },
+  "flask": {
+   "k": "ph:flask-4",
+   "n": "Flask",
+   "c": "video"
+  },
+  "fleet-ai-copilot": {
+   "k": "ph:fleet-ai-copilot",
+   "n": "Fleet AI Copilot",
+   "c": "code"
+  },
+  "flight-deals": {
+   "k": "ph:flight-deals",
+   "n": "Flight Deals",
+   "c": "work"
+  },
+  "floot": {
+   "k": "ph:floot",
+   "n": "Floot",
+   "c": "code"
+  },
+  "flow-studio": {
+   "k": "pick:Flow Studio",
+   "n": "Flow Studio",
+   "c": "video"
+  },
+  "flowise": {
+   "k": "pick:Flowise",
+   "n": "Flowise",
+   "c": "agents"
+  },
+  "flowstep": {
+   "k": "ph:flowstep",
+   "n": "Flowstep",
+   "c": "work"
+  },
+  "fluently": {
+   "k": "ph:fluently-4",
+   "n": "Fluently",
+   "c": "work"
+  },
+  "fluently-accent-guru": {
+   "k": "ph:fluently-accent-guru",
+   "n": "Fluently Accent Guru",
+   "c": "work"
+  },
+  "flux": {
+   "k": "pick:FLUX",
+   "n": "FLUX",
+   "c": "image"
+  },
+  "flux-1-kontext": {
+   "k": "hf:black-forest-labs/FLUX.1-Kontext-Dev",
+   "n": "FLUX.1 Kontext",
+   "c": "image"
+  },
+  "flux-lora-dlc": {
+   "k": "hf:prithivMLmods/FLUX-LoRA-DLC",
+   "n": "FLUX LoRA DLC",
+   "c": "image"
+  },
+  "flux-lora-dlc2": {
+   "k": "hf:prithivMLmods/FLUX-LoRA-DLC2",
+   "n": "FLUX LoRA DLC2",
+   "c": "image"
+  },
+  "flux-realtime": {
+   "k": "hf:KingNish/Realtime-FLUX",
+   "n": "FLUX Realtime",
+   "c": "image"
+  },
+  "flux-style-shaping": {
+   "k": "hf:multimodalart/flux-style-shaping",
+   "n": "Flux Style Shaping",
+   "c": "image"
+  },
+  "folo": {
+   "k": "gh:RSSNext/Folo",
+   "n": "Folo",
+   "c": "build"
+  },
+  "framer": {
+   "k": "pick:Framer",
+   "n": "Framer",
+   "c": "design"
+  },
+  "framer-3-0": {
+   "k": "ph:framer-3-0-2",
+   "n": "Framer 3.0",
+   "c": "agents"
+  },
+  "freefall": {
+   "k": "gh:walidboulanouar/freefall",
+   "n": "freefall",
+   "c": "voice"
+  },
+  "freepik": {
+   "k": "pick:Freepik",
+   "n": "Freepik",
+   "c": "image"
+  },
+  "frigate": {
+   "k": "gh:blakeblackshear/frigate",
+   "n": "frigate",
+   "c": "video"
+  },
+  "front-end-checklist": {
+   "k": "gh:thedaviddias/Front-End-Checklist",
+   "n": "Front-End-Checklist",
+   "c": "agents"
+  },
+  "fullcontext": {
+   "k": "",
+   "n": "FullContext",
+   "c": "agents"
+  },
+  "funasr": {
+   "k": "gh:modelscope/FunASR",
+   "n": "FunASR",
+   "c": "voice"
+  },
+  "fundraisly": {
+   "k": "ph:fundraisly-4",
+   "n": "Fundraisly",
+   "c": "agents"
+  },
+  "fusebase-ai-agents": {
+   "k": "ph:fusebase-ai-agents",
+   "n": "FuseBase AI Agents",
+   "c": "agents"
+  },
+  "fuzzy-ai": {
+   "k": "ph:fuzzy-ai-2",
+   "n": "Fuzzy AI",
+   "c": "work"
+  },
+  "fynix": {
+   "k": "ph:fynix-3",
+   "n": "Fynix",
+   "c": "code"
+  },
+  "fyxer": {
+   "k": "pick:Fyxer",
+   "n": "Fyxer",
+   "c": "work"
+  },
+  "gadget": {
+   "k": "ph:gadget-3",
+   "n": "Gadget",
+   "c": "code"
+  },
+  "gamma": {
+   "k": "pick:Gamma",
+   "n": "Gamma",
+   "c": "work"
+  },
+  "gan-ai-ai-video-personalization": {
+   "k": "",
+   "n": "Gan.AI AI Video Personalization",
+   "c": "video"
+  },
+  "gaussian-splatting": {
+   "k": "gh:graphdeco-inria/gaussian-splatting",
+   "n": "gaussian-splatting",
+   "c": "design"
+  },
+  "gemini": {
+   "k": "pick:Gemini",
+   "n": "Gemini",
+   "c": "chat"
+  },
+  "gemini-3": {
+   "k": "ph:gemini-3-4",
+   "n": "Gemini 3",
+   "c": "work"
+  },
+  "gemini-3-1-pro": {
+   "k": "ph:gemini-3-1-pro",
+   "n": "Gemini 3.1 Pro",
+   "c": "work"
+  },
+  "gemini-cli": {
+   "k": "pick:Gemini CLI",
+   "n": "Gemini CLI",
+   "c": "code"
+  },
+  "gemini-code-assist": {
+   "k": "pick:Gemini Code Assist",
+   "n": "Gemini Code Assist",
+   "c": "code"
+  },
+  "genfuse-ai": {
+   "k": "",
+   "n": "GenFuse AI",
+   "c": "agents"
+  },
+  "genspark": {
+   "k": "pick:Genspark",
+   "n": "Genspark",
+   "c": "agents"
+  },
+  "genstore-ai": {
+   "k": "ph:genstore-ai-3",
+   "n": "Genstore.ai",
+   "c": "work"
+  },
+  "gfpgan": {
+   "k": "gh:TencentARC/GFPGAN",
+   "n": "GFPGAN",
+   "c": "image"
+  },
+  "gitdiagram": {
+   "k": "gh:ahmedkhaleel2004/gitdiagram",
+   "n": "gitdiagram",
+   "c": "video"
+  },
+  "github-copilot": {
+   "k": "pick:GitHub Copilot",
+   "n": "GitHub Copilot",
+   "c": "code"
+  },
+  "github-mcp-server": {
+   "k": "gh:github/github-mcp-server",
+   "n": "github-mcp-server",
+   "c": "agents"
+  },
+  "github-spark": {
+   "k": "pick:GitHub Spark",
+   "n": "GitHub Spark",
+   "c": "code"
+  },
+  "github1s": {
+   "k": "gh:conwnet/github1s",
+   "n": "github1s",
+   "c": "code"
+  },
+  "gitleaks": {
+   "k": "gh:gitleaks/gitleaks",
+   "n": "gitleaks",
+   "c": "code"
+  },
+  "glam-ai": {
+   "k": "ph:glam-ai",
+   "n": "Glam AI",
+   "c": "image"
+  },
+  "glaze-by-raycast": {
+   "k": "ph:glaze-by-raycast-2",
+   "n": "Glaze by Raycast",
+   "c": "chat"
+  },
+  "glean": {
+   "k": "pick:Glean",
+   "n": "Glean",
+   "c": "work"
+  },
+  "go-micro": {
+   "k": "",
+   "n": "go-micro",
+   "c": "agents"
+  },
+  "goldfish": {
+   "k": "ph:goldfish",
+   "n": "Goldfish",
+   "c": "work"
+  },
+  "google-ai-studio": {
+   "k": "pick:Google AI Studio",
+   "n": "Google AI Studio",
+   "c": "build"
+  },
+  "google-antigravity": {
+   "k": "pick:Google Antigravity",
+   "n": "Google Antigravity",
+   "c": "code"
+  },
+  "google-colab": {
+   "k": "pick:Google Colab",
+   "n": "Google Colab",
+   "c": "build"
+  },
+  "google-nano-banana-pro": {
+   "k": "ph:google-nano-banana-pro",
+   "n": "Google Nano Banana Pro",
+   "c": "image"
+  },
+  "google-whisk-2-0": {
+   "k": "ph:google-whisk-2-0",
+   "n": "Google Whisk 2.0",
+   "c": "video"
+  },
+  "goose": {
+   "k": "gh:aaif-goose/goose",
+   "n": "goose",
+   "c": "code"
+  },
+  "gpt-6-astra": {
+   "k": "ph:gpt-6-astra-2",
+   "n": "GPT-6 Astra",
+   "c": "chat"
+  },
+  "gpt-crawler": {
+   "k": "gh:BuilderIO/gpt-crawler",
+   "n": "gpt-crawler",
+   "c": "chat"
+  },
+  "gpt-pilot": {
+   "k": "gh:Pythagora-io/gpt-pilot",
+   "n": "gpt-pilot",
+   "c": "chat"
+  },
+  "gpt-researcher": {
+   "k": "gh:assafelovic/gpt-researcher",
+   "n": "gpt-researcher",
+   "c": "research"
+  },
+  "gpt-sovits": {
+   "k": "gh:bilibili/GPT-SoVITS",
+   "n": "GPT-SoVITS",
+   "c": "voice"
+  },
+  "gpt4all": {
+   "k": "pick:GPT4All",
+   "n": "GPT4All",
+   "c": "build"
+  },
+  "gradio": {
+   "k": "pick:Gradio",
+   "n": "Gradio",
+   "c": "build"
+  },
+  "grain": {
+   "k": "pick:Grain",
+   "n": "Grain",
+   "c": "work"
+  },
+  "grammarly": {
+   "k": "pick:Grammarly",
+   "n": "Grammarly",
+   "c": "writing"
+  },
+  "granola": {
+   "k": "pick:Granola",
+   "n": "Granola",
+   "c": "work"
+  },
+  "graphify": {
+   "k": "gh:Graphify-Labs/graphify",
+   "n": "graphify",
+   "c": "design"
+  },
+  "graphiti": {
+   "k": "gh:getzep/graphiti",
+   "n": "graphiti",
+   "c": "agents"
+  },
+  "graphrag": {
+   "k": "gh:microsoft/graphrag",
+   "n": "graphrag",
+   "c": "chat"
+  },
+  "greptile": {
+   "k": "pick:Greptile",
+   "n": "Greptile",
+   "c": "code"
+  },
+  "grok": {
+   "k": "pick:Grok",
+   "n": "Grok",
+   "c": "chat"
+  },
+  "grok-bot": {
+   "k": "ph:grok-bot",
+   "n": "Grok Bot",
+   "c": "work"
+  },
+  "groq": {
+   "k": "pick:Groq",
+   "n": "Groq",
+   "c": "build"
+  },
+  "gstack": {
+   "k": "gh:garrytan/gstack",
+   "n": "gstack",
+   "c": "code"
+  },
+  "guideflow": {
+   "k": "ph:guideflow",
+   "n": "Guideflow",
+   "c": "agents"
+  },
+  "gumloop": {
+   "k": "pick:Gumloop",
+   "n": "Gumloop",
+   "c": "agents"
+  },
+  "hailuo": {
+   "k": "pick:Hailuo",
+   "n": "Hailuo",
+   "c": "video"
+  },
+  "handson-ml": {
+   "k": "gh:ageron/handson-ml",
+   "n": "handson-ml",
+   "c": "build"
+  },
+  "hanlp": {
+   "k": "",
+   "n": "HanLP",
+   "c": "voice"
+  },
+  "happy": {
+   "k": "gh:slopus/happy",
+   "n": "happy",
+   "c": "chat"
+  },
+  "happycapy": {
+   "k": "ph:happycapy",
+   "n": "happycapy",
+   "c": "agents"
+  },
+  "harness-leaderboard": {
+   "k": "hf:harness-hub/harness-leaderboard",
+   "n": "Harness Leaderboard",
+   "c": "research"
+  },
+  "haystack": {
+   "k": "pick:Haystack",
+   "n": "Haystack",
+   "c": "build"
+  },
+  "headroom": {
+   "k": "gh:headroomlabs-ai/headroom",
+   "n": "headroom",
+   "c": "code"
+  },
+  "headsup": {
+   "k": "ph:headsup-3",
+   "n": "HeadsUp",
+   "c": "agents"
+  },
+  "helicone": {
+   "k": "pick:Helicone",
+   "n": "Helicone",
+   "c": "build"
+  },
+  "helix": {
+   "k": "ph:helix-7",
+   "n": "Helix",
+   "c": "work"
+  },
+  "hello-python": {
+   "k": "gh:mouredev/Hello-Python",
+   "n": "Hello-Python",
+   "c": "chat"
+  },
+  "hellocv-ai": {
+   "k": "ph:hellocv-ai-2",
+   "n": "HelloCV AI",
+   "c": "work"
+  },
+  "hemingway-editor": {
+   "k": "pick:Hemingway Editor",
+   "n": "Hemingway Editor",
+   "c": "writing"
+  },
+  "herdr": {
+   "k": "gh:herdrdev/herdr",
+   "n": "herdr",
+   "c": "code"
+  },
+  "heretic": {
+   "k": "",
+   "n": "heretic",
+   "c": "chat"
+  },
+  "hermes-agent": {
+   "k": "gh:NousResearch/hermes-agent",
+   "n": "hermes-agent",
+   "c": "agents"
+  },
+  "heroui-chat": {
+   "k": "ph:heroui-chat",
+   "n": "HeroUI Chat",
+   "c": "chat"
+  },
+  "hey-noah": {
+   "k": "ph:hey-noah",
+   "n": "Hey Noah",
+   "c": "chat"
+  },
+  "heyboss-ai-boss-mode": {
+   "k": "ph:heyboss-ai-boss-mode",
+   "n": "HeyBoss AI Boss Mode",
+   "c": "work"
+  },
+  "heygen": {
+   "k": "pick:HeyGen",
+   "n": "HeyGen",
+   "c": "video"
+  },
+  "hf-realtime-voice": {
+   "k": "hf:smolagents/hf-realtime-voice",
+   "n": "HF Realtime Voice",
+   "c": "voice"
+  },
+  "hi3dgen": {
+   "k": "hf:Stable-X/Hi3DGen",
+   "n": "Hi3DGen",
+   "c": "design"
+  },
+  "hicreator": {
+   "k": "ph:hicreator",
+   "n": "hiCreator",
+   "c": "agents"
+  },
+  "higgsfield": {
+   "k": "pick:Higgsfield",
+   "n": "Higgsfield",
+   "c": "video"
+  },
+  "hindsight": {
+   "k": "gh:hindsightai/hindsight",
+   "n": "hindsight",
+   "c": "agents"
+  },
+  "hiresume": {
+   "k": "ph:hiresume-2",
+   "n": "HiResume",
+   "c": "work"
+  },
+  "hivisionidphotos": {
+   "k": "gh:Zeyi-Lin/HivisionIDPhotos",
+   "n": "HivisionIDPhotos",
+   "c": "image"
+  },
+  "honen": {
+   "k": "ph:honen",
+   "n": "Honen",
+   "c": "work"
+  },
+  "horizon": {
+   "k": "gh:Thysrael/Horizon",
+   "n": "Horizon",
+   "c": "agents"
+  },
+  "hugging-face": {
+   "k": "pick:Hugging Face",
+   "n": "Hugging Face",
+   "c": "build"
+  },
+  "huggingchat": {
+   "k": "pick:HuggingChat",
+   "n": "HuggingChat",
+   "c": "chat"
+  },
+  "humanizer": {
+   "k": "gh:blader/humanizer",
+   "n": "humanizer",
+   "c": "agents"
+  },
+  "humata": {
+   "k": "pick:Humata",
+   "n": "Humata",
+   "c": "research"
+  },
+  "hume": {
+   "k": "pick:Hume",
+   "n": "Hume",
+   "c": "voice"
+  },
+  "humva": {
+   "k": "ph:humva",
+   "n": "Humva",
+   "c": "design"
+  },
+  "hunyuan3d-2-0": {
+   "k": "hf:tencent/Hunyuan3D-2",
+   "n": "Hunyuan3D-2.0",
+   "c": "design"
+  },
+  "hyperframes": {
+   "k": "gh:heygen-com/hyperframes",
+   "n": "hyperframes",
+   "c": "video"
+  },
+  "hyperwrite": {
+   "k": "pick:HyperWrite",
+   "n": "HyperWrite",
+   "c": "writing"
+  },
+  "hypit": {
+   "k": "gh:hypit-ai/hypit",
+   "n": "hypit",
+   "c": "video"
+  },
+  "ideogram": {
+   "k": "pick:Ideogram",
+   "n": "Ideogram",
+   "c": "image"
+  },
+  "idm-vton": {
+   "k": "hf:yisol/IDM-VTON",
+   "n": "IDM VTON",
+   "c": "build"
+  },
+  "ifixai": {
+   "k": "gh:ifixai-ai/iFixAi",
+   "n": "iFixAi",
+   "c": "agents"
+  },
+  "iki-ai-2-0": {
+   "k": "ph:iki-ai-2-0",
+   "n": "IKI.AI 2.0",
+   "c": "chat"
+  },
+  "illusiondiffusion": {
+   "k": "hf:AP123/IllusionDiffusion",
+   "n": "IllusionDiffusion",
+   "c": "image"
+  },
+  "image-arena-leaderboard": {
+   "k": "hf:ArtificialAnalysis/Text-to-Image-Leaderboard",
+   "n": "Image Arena Leaderboard",
+   "c": "image"
+  },
+  "image-to-music-v2": {
+   "k": "",
+   "n": "Image to Music v2",
+   "c": "music"
+  },
+  "imageeditpro": {
+   "k": "hf:Selfit/ImageEditPro",
+   "n": "ImageEditPro",
+   "c": "image"
+  },
+  "img2threejs": {
+   "k": "gh:img2threejs/img2threejs",
+   "n": "img2threejs",
+   "c": "video"
+  },
+  "impeccable": {
+   "k": "gh:pbakaus/impeccable",
+   "n": "impeccable",
+   "c": "code"
+  },
+  "incerto": {
+   "k": "ph:incerto",
+   "n": "Incerto",
+   "c": "code"
+  },
+  "incredible": {
+   "k": "ph:incredible-2",
+   "n": "Incredible",
+   "c": "agents"
+  },
+  "incredible-small-1-0-by-incredible": {
+   "k": "ph:incredible-small-1-0-by-incredible",
+   "n": "Incredible Small 1.0 by Incredible",
+   "c": "agents"
+  },
+  "index-tts": {
+   "k": "gh:index-tts/index-tts",
+   "n": "index-tts",
+   "c": "voice"
+  },
+  "indy-ai-by-contra": {
+   "k": "ph:indy-ai-by-contra",
+   "n": "Indy AI by Contra",
+   "c": "work"
+  },
+  "inferencesupport": {
+   "k": "hf:huggingface/InferenceSupport",
+   "n": "InferenceSupport",
+   "c": "build"
+  },
+  "inferless": {
+   "k": "ph:inferless",
+   "n": "Inferless",
+   "c": "code"
+  },
+  "infisical": {
+   "k": "gh:Infisical/infisical",
+   "n": "infisical",
+   "c": "agents"
+  },
+  "instantmesh": {
+   "k": "hf:TencentARC/InstantMesh",
+   "n": "InstantMesh",
+   "c": "design"
+  },
+  "instruct": {
+   "k": "ph:instruct-2",
+   "n": "Instruct",
+   "c": "agents"
+  },
+  "integral": {
+   "k": "ph:integral-2",
+   "n": "Integral",
+   "c": "work"
+  },
+  "integrations-by-anthropic": {
+   "k": "ph:integrations-by-anthropic",
+   "n": "Integrations by Anthropic",
+   "c": "chat"
+  },
+  "integrity": {
+   "k": "ph:integrity",
+   "n": "Integrity",
+   "c": "chat"
+  },
+  "intercom-fin-ai-agent-for-startups": {
+   "k": "ph:intercom-fin-ai-agent-for-startups",
+   "n": "Intercom + Fin AI Agent for Startups",
+   "c": "agents"
+  },
+  "invideo": {
+   "k": "pick:InVideo",
+   "n": "InVideo",
+   "c": "video"
+  },
+  "invisible-dots": {
+   "k": "",
+   "n": "invisible dots",
+   "c": "agents"
+  },
+  "invokeai": {
+   "k": "gh:invoke-ai/InvokeAI",
+   "n": "InvokeAI",
+   "c": "video"
+  },
+  "irisgo-for-solopreneurs": {
+   "k": "ph:irisgo-for-solopreneurs",
+   "n": "IrisGo for Solopreneurs",
+   "c": "agents"
+  },
+  "izotope-ozone": {
+   "k": "pick:iZotope Ozone",
+   "n": "iZotope Ozone",
+   "c": "music"
+  },
+  "jan": {
+   "k": "pick:Jan",
+   "n": "Jan",
+   "c": "build"
+  },
+  "jarvis": {
+   "k": "gh:microsoft/JARVIS",
+   "n": "JARVIS",
+   "c": "research"
+  },
+  "jasper": {
+   "k": "pick:Jasper",
+   "n": "Jasper",
+   "c": "writing"
+  },
+  "jcode": {
+   "k": "gh:1jehuang/jcode",
+   "n": "jcode",
+   "c": "code"
+  },
+  "jeeva-2-0": {
+   "k": "ph:jeeva-2-0",
+   "n": "Jeeva 2.0",
+   "c": "agents"
+  },
+  "jenni": {
+   "k": "pick:Jenni",
+   "n": "Jenni",
+   "c": "writing"
+  },
+  "jetbrains-ai": {
+   "k": "pick:JetBrains AI",
+   "n": "JetBrains AI",
+   "c": "code"
+  },
+  "jev": {
+   "k": "ph:jev",
+   "n": "Jev",
+   "c": "agents"
+  },
+  "jev-decision-index": {
+   "k": "hf:multimodalart/jev-decision-index",
+   "n": "Jev Decision Index",
+   "c": "research"
+  },
+  "jina-ai": {
+   "k": "pick:Jina AI",
+   "n": "Jina AI",
+   "c": "build"
+  },
+  "jinna-ai": {
+   "k": "ph:jinna-ai-2",
+   "n": "Jinna.ai",
+   "c": "chat"
+  },
+  "jobs-applier-ai-agent": {
+   "k": "gh:feder-cr/Jobs_Applier_AI_Agent",
+   "n": "Jobs Applier AI Agent",
+   "c": "work"
+  },
+  "jobs-applier-ai-agent-aihawk": {
+   "k": "",
+   "n": "Jobs Applier AI Agent AIHawk",
+   "c": "code"
+  },
+  "joggai-2-0-ai-avatar-generator": {
+   "k": "ph:joggai-2-0-ai-avatar-generator",
+   "n": "JoggAI 2.0: AI Avatar Generator",
+   "c": "design"
+  },
+  "jules": {
+   "k": "pick:Jules",
+   "n": "Jules",
+   "c": "code"
+  },
+  "julia": {
+   "k": "gh:JuliaLang/julia",
+   "n": "julia",
+   "c": "code"
+  },
+  "julius-ai": {
+   "k": "pick:Julius AI",
+   "n": "Julius AI",
+   "c": "research"
+  },
+  "jumpserver": {
+   "k": "gh:jumpserver/jumpserver",
+   "n": "jumpserver",
+   "c": "code"
+  },
+  "kaedim": {
+   "k": "pick:Kaedim",
+   "n": "Kaedim",
+   "c": "design"
+  },
+  "kaggle": {
+   "k": "pick:Kaggle",
+   "n": "Kaggle",
+   "c": "build"
+  },
+  "kagi-assistant": {
+   "k": "pick:Kagi Assistant",
+   "n": "Kagi Assistant",
+   "c": "research"
+  },
+  "kapwing": {
+   "k": "pick:Kapwing",
+   "n": "Kapwing",
+   "c": "video"
+  },
+  "keras": {
+   "k": "pick:Keras",
+   "n": "Keras",
+   "c": "build"
+  },
+  "kestra": {
+   "k": "gh:kestra-io/kestra",
+   "n": "kestra",
+   "c": "agents"
+  },
+  "khazix-skills": {
+   "k": "gh:KKKKhazix/khazix-skills",
+   "n": "khazix-skills",
+   "c": "code"
+  },
+  "khoj": {
+   "k": "gh:khoj-ai/khoj",
+   "n": "khoj",
+   "c": "research"
+  },
+  "kilo-code": {
+   "k": "pick:Kilo Code",
+   "n": "Kilo Code",
+   "c": "code"
+  },
+  "kimi": {
+   "k": "pick:Kimi",
+   "n": "Kimi",
+   "c": "chat"
+  },
+  "kiro": {
+   "k": "pick:Kiro",
+   "n": "Kiro",
+   "c": "code"
+  },
+  "kits-ai": {
+   "k": "pick:Kits AI",
+   "n": "Kits AI",
+   "c": "music"
+  },
+  "kittl": {
+   "k": "pick:Kittl",
+   "n": "Kittl",
+   "c": "design"
+  },
+  "kling": {
+   "k": "pick:Kling",
+   "n": "Kling",
+   "c": "video"
+  },
+  "kokoro": {
+   "k": "pick:Kokoro",
+   "n": "Kokoro",
+   "c": "voice"
+  },
+  "kolors-character-with-flux": {
+   "k": "hf:Kwai-Kolors/Kolors-Character-With-Flux",
+   "n": "Kolors Character With Flux",
+   "c": "image"
+  },
+  "kolors-portrait-with-flux": {
+   "k": "hf:Kwai-Kolors/Kolors-Portrait-with-Flux",
+   "n": "Kolors Portrait With Flux",
+   "c": "image"
+  },
+  "kombai": {
+   "k": "ph:kombai-2",
+   "n": "Kombai",
+   "c": "agents"
+  },
+  "kong": {
+   "k": "gh:Kong/kong",
+   "n": "kong",
+   "c": "agents"
+  },
+  "kotaemon": {
+   "k": "gh:Cinnamon/kotaemon",
+   "n": "kotaemon",
+   "c": "work"
+  },
+  "kratos": {
+   "k": "gh:go-kratos/kratos",
+   "n": "kratos",
+   "c": "agents"
+  },
+  "krea": {
+   "k": "pick:Krea",
+   "n": "Krea",
+   "c": "image"
+  },
+  "krisp": {
+   "k": "pick:Krisp",
+   "n": "Krisp",
+   "c": "voice"
+  },
+  "kuse": {
+   "k": "ph:kuse",
+   "n": "Kuse",
+   "c": "work"
+  },
+  "label-studio": {
+   "k": "pick:Label Studio",
+   "n": "Label Studio",
+   "c": "build"
+  },
+  "lalal-ai": {
+   "k": "pick:LALAL.AI",
+   "n": "LALAL.AI",
+   "c": "music"
+  },
+  "lambda": {
+   "k": "pick:Lambda",
+   "n": "Lambda",
+   "c": "build"
+  },
+  "landr": {
+   "k": "pick:LANDR",
+   "n": "LANDR",
+   "c": "music"
+  },
+  "langbot": {
+   "k": "gh:langbot-app/LangBot",
+   "n": "LangBot",
+   "c": "agents"
+  },
+  "langchain": {
+   "k": "pick:LangChain",
+   "n": "LangChain",
+   "c": "build"
+  },
+  "langchain-chatchat": {
+   "k": "gh:chatchat-space/Langchain-Chatchat",
+   "n": "Langchain-Chatchat",
+   "c": "agents"
+  },
+  "langextract": {
+   "k": "gh:google/langextract",
+   "n": "langextract",
+   "c": "chat"
+  },
+  "langflow": {
+   "k": "pick:Langflow",
+   "n": "Langflow",
+   "c": "agents"
+  },
+  "langfuse": {
+   "k": "pick:Langfuse",
+   "n": "Langfuse",
+   "c": "build"
+  },
+  "langsmith": {
+   "k": "pick:LangSmith",
+   "n": "LangSmith",
+   "c": "build"
+  },
+  "languagetool": {
+   "k": "pick:LanguageTool",
+   "n": "LanguageTool",
+   "c": "writing"
+  },
+  "last30days-skill": {
+   "k": "gh:mvanhorn/last30days-skill",
+   "n": "last30days-skill",
+   "c": "research"
+  },
+  "latitude-2-0": {
+   "k": "ph:latitude-2-0",
+   "n": "Latitude 2.0",
+   "c": "agents"
+  },
+  "laya": {
+   "k": "gh:NandhaKishorM/laya",
+   "n": "laya",
+   "c": "build"
+  },
+  "layerpx": {
+   "k": "ph:layerpx",
+   "n": "LayerPx",
+   "c": "work"
+  },
+  "le-chat": {
+   "k": "pick:Le Chat",
+   "n": "Le Chat",
+   "c": "chat"
+  },
+  "learn-claude-code": {
+   "k": "gh:shareAI-lab/learn-claude-code",
+   "n": "learn-claude-code",
+   "c": "code"
+  },
+  "lemo-opuscar": {
+   "k": "gh:lemomo-ai/lemo-opuscar",
+   "n": "lemo-opuscar",
+   "c": "video"
+  },
+  "lensa": {
+   "k": "pick:Lensa",
+   "n": "Lensa",
+   "c": "image"
+  },
+  "leonardo": {
+   "k": "pick:Leonardo",
+   "n": "Leonardo",
+   "c": "image"
+  },
+  "letsenhance": {
+   "k": "pick:LetsEnhance",
+   "n": "LetsEnhance",
+   "c": "image"
+  },
+  "letta": {
+   "k": "gh:letta-ai/letta",
+   "n": "letta",
+   "c": "agents"
+  },
+  "lev8": {
+   "k": "ph:lev8",
+   "n": "Lev8",
+   "c": "research"
+  },
+  "levio-by-jupitrr-ai": {
+   "k": "ph:levio-by-jupitrr-ai",
+   "n": "Levio by Jupitrr AI",
+   "c": "video"
+  },
+  "lex": {
+   "k": "pick:Lex",
+   "n": "Lex",
+   "c": "writing"
+  },
+  "librechat": {
+   "k": "gh:LibreChat-AI/LibreChat",
+   "n": "LibreChat",
+   "c": "voice"
+  },
+  "lifeos": {
+   "k": "gh:danielmiessler/LifeOS",
+   "n": "LifeOS",
+   "c": "code"
+  },
+  "lifestack-web-ai-scheduler": {
+   "k": "ph:lifestack-web-ai-scheduler",
+   "n": "Lifestack (Web + AI Scheduler)",
+   "c": "work"
+  },
+  "liftmycv": {
+   "k": "ph:liftmycv",
+   "n": "LiftmyCV",
+   "c": "agents"
+  },
+  "lightfield": {
+   "k": "ph:lightfield",
+   "n": "Lightfield",
+   "c": "work"
+  },
+  "lightning-ai": {
+   "k": "pick:Lightning AI",
+   "n": "Lightning AI",
+   "c": "build"
+  },
+  "lightrag": {
+   "k": "gh:HKUDS/LightRAG",
+   "n": "LightRAG",
+   "c": "chat"
+  },
+  "lindy": {
+   "k": "pick:Lindy",
+   "n": "Lindy",
+   "c": "agents"
+  },
+  "liner": {
+   "k": "pick:Liner",
+   "n": "Liner",
+   "c": "research"
+  },
+  "litellm": {
+   "k": "gh:BerriAI/litellm",
+   "n": "litellm",
+   "c": "chat"
+  },
+  "littlebird": {
+   "k": "ph:littlebird-2",
+   "n": "Littlebird",
+   "c": "chat"
+  },
+  "live-portrait": {
+   "k": "hf:Han-123/LivePortrait",
+   "n": "Live Portrait",
+   "c": "video"
+  },
+  "liveblocks-3-0": {
+   "k": "ph:liveblocks-3-0",
+   "n": "Liveblocks 3.0",
+   "c": "code"
+  },
+  "llama-cpp": {
+   "k": "pick:llama.cpp",
+   "n": "llama.cpp",
+   "c": "build"
+  },
+  "llamafactory": {
+   "k": "gh:hiyouga/LlamaFactory",
+   "n": "LlamaFactory",
+   "c": "chat"
+  },
+  "llamafile": {
+   "k": "gh:mozilla-ai/llamafile",
+   "n": "llamafile",
+   "c": "chat"
+  },
+  "llamaindex": {
+   "k": "pick:LlamaIndex",
+   "n": "LlamaIndex",
+   "c": "build"
+  },
+  "llava": {
+   "k": "gh:haotian-liu/LLaVA",
+   "n": "LLaVA",
+   "c": "chat"
+  },
+  "llm-seo-monitor": {
+   "k": "ph:llm-seo-monitor",
+   "n": "LLM SEO Monitor",
+   "c": "chat"
+  },
+  "llmfit": {
+   "k": "gh:AlexsJones/llmfit",
+   "n": "llmfit",
+   "c": "chat"
+  },
+  "lm-studio": {
+   "k": "pick:LM Studio",
+   "n": "LM Studio",
+   "c": "build"
+  },
+  "lobehub": {
+   "k": "gh:lobehub/lobehub",
+   "n": "lobehub",
+   "c": "agents"
+  },
+  "local-llm-leaderboard": {
+   "k": "hf:OpenEvals/local-llm-leaderboard",
+   "n": "Local LLM Leaderboard",
+   "c": "research"
+  },
+  "localai": {
+   "k": "pick:LocalAI",
+   "n": "LocalAI",
+   "c": "build"
+  },
+  "loki-build": {
+   "k": "ph:loki-build-2",
+   "n": "Loki.Build",
+   "c": "code"
+  },
+  "looka": {
+   "k": "pick:Looka",
+   "n": "Looka",
+   "c": "design"
+  },
+  "lookverse-ai": {
+   "k": "ph:lookverse-ai",
+   "n": "Lookverse.ai",
+   "c": "work"
+  },
+  "loudly": {
+   "k": "pick:Loudly",
+   "n": "Loudly",
+   "c": "music"
+  },
+  "lovable": {
+   "k": "pick:Lovable",
+   "n": "Lovable",
+   "c": "code"
+  },
+  "lovable-launched": {
+   "k": "ph:lovable-launched",
+   "n": "Lovable Launched",
+   "c": "code"
+  },
+  "lovable-visual-edits": {
+   "k": "ph:lovable-visual-edits",
+   "n": "Lovable Visual Edits",
+   "c": "code"
+  },
+  "lovon-ai-coach": {
+   "k": "ph:lovon-ai-coach",
+   "n": "Lovon AI Coach",
+   "c": "work"
+  },
+  "lovon-ai-therapy": {
+   "k": "",
+   "n": "Lovon AI Therapy",
+   "c": "work"
+  },
+  "ltx-2-5-video-turbo": {
+   "k": "hf:alexnasa/ltx-2-TURBO",
+   "n": "LTX-2.5 Video [Turbo]",
+   "c": "video"
+  },
+  "ltx-2-video-turbo": {
+   "k": "",
+   "n": "LTX-2 Video [Turbo]",
+   "c": "video"
+  },
+  "ltx-video-fast": {
+   "k": "hf:Lightricks/ltx-video-distilled",
+   "n": "LTX Video Fast",
+   "c": "video"
+  },
+  "luma-dream-machine": {
+   "k": "pick:Luma Dream Machine",
+   "n": "Luma Dream Machine",
+   "c": "video"
+  },
+  "luminar-neo": {
+   "k": "pick:Luminar Neo",
+   "n": "Luminar Neo",
+   "c": "image"
+  },
+  "lyra": {
+   "k": "ph:lyra-7",
+   "n": "Lyra",
+   "c": "voice"
+  },
+  "maaassistantarknights": {
+   "k": "gh:MaaAssistantArknights/MaaAssistantArknights",
+   "n": "MaaAssistantArknights",
+   "c": "image"
+  },
+  "macaron-ai": {
+   "k": "ph:macaron-ai",
+   "n": "Macaron AI",
+   "c": "work"
+  },
+  "machine-learning-for-software-engineers": {
+   "k": "gh:ZuzooVn/machine-learning-for-software-engineers",
+   "n": "machine-learning-for-software-engineers",
+   "c": "build"
+  },
+  "machine-learning-for-trading": {
+   "k": "gh:stefan-jansen/machine-learning-for-trading",
+   "n": "machine-learning-for-trading",
+   "c": "code"
+  },
+  "made-with-ml": {
+   "k": "gh:GokuMohandas/Made-With-ML",
+   "n": "Made-With-ML",
+   "c": "chat"
+  },
+  "magic-animator-beta": {
+   "k": "ph:magic-animator-beta",
+   "n": "Magic Animator (Beta)",
+   "c": "video"
+  },
+  "magic-patterns": {
+   "k": "ph:magic-patterns-2",
+   "n": "Magic Patterns",
+   "c": "code"
+  },
+  "magnific": {
+   "k": "pick:Magnific",
+   "n": "Magnific",
+   "c": "image"
+  },
+  "magnific-ai-video-upscaler": {
+   "k": "ph:magnific-ai-video-upscaler",
+   "n": "Magnific AI Video Upscaler",
+   "c": "video"
+  },
+  "magpie": {
+   "k": "gh:yetone/magpie",
+   "n": "magpie",
+   "c": "code"
+  },
+  "mailx-by-mailwarm": {
+   "k": "ph:mailx-by-mailwarm",
+   "n": "mailX by mailwarm",
+   "c": "agents"
+  },
+  "make": {
+   "k": "pick:Make",
+   "n": "Make",
+   "c": "agents"
+  },
+  "manna-2-0": {
+   "k": "ph:manna-2",
+   "n": "Manna 2.0",
+   "c": "work"
+  },
+  "manus": {
+   "k": "pick:Manus",
+   "n": "Manus",
+   "c": "agents"
+  },
+  "marblism": {
+   "k": "ph:marblism",
+   "n": "Marblism",
+   "c": "work"
+  },
+  "marimo": {
+   "k": "gh:marimo-team/marimo",
+   "n": "marimo",
+   "c": "agents"
+  },
+  "marker": {
+   "k": "gh:datalab-to/marker",
+   "n": "marker",
+   "c": "work"
+  },
+  "marketingskills": {
+   "k": "gh:coreyhaines31/marketingskills",
+   "n": "marketingskills",
+   "c": "code"
+  },
+  "markitdown": {
+   "k": "gh:microsoft/markitdown",
+   "n": "markitdown",
+   "c": "work"
+  },
+  "markopolo-ai": {
+   "k": "ph:markopolo-ai-2",
+   "n": "Markopolo AI",
+   "c": "work"
+  },
+  "martin": {
+   "k": "",
+   "n": "Martin",
+   "c": "chat"
+  },
+  "mastra": {
+   "k": "pick:Mastra",
+   "n": "Mastra",
+   "c": "build"
+  },
+  "mastra-factory": {
+   "k": "ph:mastra-factory",
+   "n": "Mastra Factory",
+   "c": "agents"
+  },
+  "matterseek": {
+   "k": "hf:YuyaoTechnology/MatterSeek",
+   "n": "MatterSeek",
+   "c": "build"
+  },
+  "maxkb": {
+   "k": "gh:1Panel-dev/MaxKB",
+   "n": "MaxKB",
+   "c": "agents"
+  },
+  "mcp-for-blender": {
+   "k": "gh:ahujasid/mcp-for-blender",
+   "n": "mcp-for-blender",
+   "c": "design"
+  },
+  "mediapipe": {
+   "k": "gh:google-ai-edge/mediapipe",
+   "n": "mediapipe",
+   "c": "video"
+  },
+  "medusa": {
+   "k": "gh:medusajs/medusa",
+   "n": "medusa",
+   "c": "agents"
+  },
+  "meetily": {
+   "k": "gh:Zackriya-Solutions/meetily",
+   "n": "meetily",
+   "c": "voice"
+  },
+  "meilisearch": {
+   "k": "gh:meilisearch/meilisearch",
+   "n": "meilisearch",
+   "c": "research"
+  },
+  "mem": {
+   "k": "pick:Mem",
+   "n": "Mem",
+   "c": "work"
+  },
+  "mem0": {
+   "k": "gh:mem0ai/mem0",
+   "n": "mem0",
+   "c": "agents"
+  },
+  "memoket-gem": {
+   "k": "ph:memoket-gem",
+   "n": "Memoket Gem",
+   "c": "chat"
+  },
+  "mempalace": {
+   "k": "gh:MemPalace/mempalace",
+   "n": "mempalace",
+   "c": "agents"
+  },
+  "merlin": {
+   "k": "pick:Merlin",
+   "n": "Merlin",
+   "c": "chat"
+  },
+  "meshy": {
+   "k": "pick:Meshy",
+   "n": "Meshy",
+   "c": "design"
+  },
+  "meta-ai": {
+   "k": "pick:Meta AI",
+   "n": "Meta AI",
+   "c": "chat"
+  },
+  "metagpt": {
+   "k": "gh:FoundationAgents/MetaGPT",
+   "n": "MetaGPT",
+   "c": "code"
+  },
+  "microsoft-365-copilot": {
+   "k": "pick:Microsoft 365 Copilot",
+   "n": "Microsoft 365 Copilot",
+   "c": "work"
+  },
+  "microsoft-copilot": {
+   "k": "pick:Microsoft Copilot",
+   "n": "Microsoft Copilot",
+   "c": "chat"
+  },
+  "microsoft-designer": {
+   "k": "pick:Microsoft Designer",
+   "n": "Microsoft Designer",
+   "c": "design"
+  },
+  "midjourney": {
+   "k": "pick:Midjourney",
+   "n": "Midjourney",
+   "c": "image"
+  },
+  "midjourney-v7": {
+   "k": "ph:midjourney-v7",
+   "n": "Midjourney v7",
+   "c": "work"
+  },
+  "milvus": {
+   "k": "gh:milvus-io/milvus",
+   "n": "milvus",
+   "c": "design"
+  },
+  "mindshub": {
+   "k": "gh:mindsdb/mindshub",
+   "n": "mindshub",
+   "c": "agents"
+  },
+  "minduck-discovery": {
+   "k": "ph:minduck-discovery",
+   "n": "Minduck Discovery",
+   "c": "research"
+  },
+  "mineru-document-extraction-tools": {
+   "k": "hf:opendatalab/MinerU",
+   "n": "MinerU Document Extraction Tools",
+   "c": "work"
+  },
+  "minimax-h3-image": {
+   "k": "hf:MiniMaxAI/minimax-h3-image",
+   "n": "MiniMax-H3-Image",
+   "c": "image"
+  },
+  "minimax-h3-turbo-lora": {
+   "k": "hf:MiniMaxAI/MiniMax-H3-Turbo-Lora",
+   "n": "MiniMax H3 Turbo LoRA",
+   "c": "video"
+  },
+  "mintlify": {
+   "k": "pick:Mintlify",
+   "n": "Mintlify",
+   "c": "code"
+  },
+  "miragic-virtual-try-on": {
+   "k": "hf:Miragic-AI/Miragic-Virtual-Try-On",
+   "n": "Miragic Virtual Try On",
+   "c": "build"
+  },
+  "mirror": {
+   "k": "ph:mirror-15",
+   "n": "Mirror",
+   "c": "work"
+  },
+  "mistral-la-plateforme": {
+   "k": "pick:Mistral La Plateforme",
+   "n": "Mistral La Plateforme",
+   "c": "build"
+  },
+  "mlc-llm": {
+   "k": "gh:mlc-ai/mlc-llm",
+   "n": "mlc-llm",
+   "c": "chat"
+  },
+  "mlflow": {
+   "k": "pick:MLflow",
+   "n": "MLflow",
+   "c": "build"
+  },
+  "mlx": {
+   "k": "pick:MLX",
+   "n": "MLX",
+   "c": "build"
+  },
+  "modal": {
+   "k": "pick:Modal",
+   "n": "Modal",
+   "c": "build"
+  },
+  "model-context-protocol": {
+   "k": "pick:Model Context Protocol",
+   "n": "Model Context Protocol",
+   "c": "build"
+  },
+  "modular": {
+   "k": "gh:modular/modular",
+   "n": "modular",
+   "c": "code"
+  },
+  "moises": {
+   "k": "pick:Moises",
+   "n": "Moises",
+   "c": "music"
+  },
+  "moli": {
+   "k": "gh:lexmount/moli",
+   "n": "moli",
+   "c": "agents"
+  },
+  "moltbook": {
+   "k": "ph:moltbook",
+   "n": "moltbook",
+   "c": "agents"
+  },
+  "monica": {
+   "k": "pick:Monica",
+   "n": "Monica",
+   "c": "chat"
+  },
+  "motion": {
+   "k": "pick:Motion",
+   "n": "Motion",
+   "c": "work"
+  },
+  "move-ai": {
+   "k": "pick:Move AI",
+   "n": "Move AI",
+   "c": "design"
+  },
+  "mozart-ai": {
+   "k": "ph:mozart-ai",
+   "n": "Mozart AI",
+   "c": "music"
+  },
+  "mr-ranedeer-ai-tutor": {
+   "k": "gh:JushBJJ/Mr.-Ranedeer-AI-Tutor",
+   "n": "Mr.-Ranedeer-AI-Tutor",
+   "c": "chat"
+  },
+  "msty": {
+   "k": "pick:Msty",
+   "n": "Msty",
+   "c": "chat"
+  },
+  "mubert": {
+   "k": "pick:Mubert",
+   "n": "Mubert",
+   "c": "music"
+  },
+  "mulerun": {
+   "k": "ph:mulerun",
+   "n": "MuleRun",
+   "c": "work"
+  },
+  "murf": {
+   "k": "pick:Murf",
+   "n": "Murf",
+   "c": "voice"
+  },
+  "muse": {
+   "k": "ph:muse-671b9a54-37a6-4e7a-b8db-a57374beb543",
+   "n": "Muse",
+   "c": "work"
+  },
+  "musicfx-dj": {
+   "k": "pick:MusicFX DJ",
+   "n": "MusicFX DJ",
+   "c": "music"
+  },
+  "mysite-ai": {
+   "k": "ph:mysite-ai",
+   "n": "mysite.ai",
+   "c": "code"
+  },
+  "n8n": {
+   "k": "pick:n8n",
+   "n": "n8n",
+   "c": "agents"
+  },
+  "n8n-ai-workflow-builder": {
+   "k": "ph:n8n-ai-workflow-builder",
+   "n": "n8n AI Workflow Builder",
+   "c": "agents"
+  },
+  "n8n-mcp": {
+   "k": "gh:czlonkowski/n8n-mcp",
+   "n": "n8n-mcp",
+   "c": "agents"
+  },
+  "nacos": {
+   "k": "gh:alibaba/nacos",
+   "n": "nacos",
+   "c": "agents"
+  },
+  "nano-banana-pro": {
+   "k": "hf:multimodalart/nano-banana",
+   "n": "Nano Banana PRO",
+   "c": "build"
+  },
+  "nanobot": {
+   "k": "gh:HKUDS/nanobot",
+   "n": "nanobot",
+   "c": "agents"
+  },
+  "nanoclaw": {
+   "k": "gh:nanocoai/nanoclaw",
+   "n": "nanoclaw",
+   "c": "code"
+  },
+  "naoma": {
+   "k": "ph:naoma",
+   "n": "Naoma",
+   "c": "work"
+  },
+  "naoma-ai-demo-agent": {
+   "k": "ph:naoma-ai-demo-agent",
+   "n": "Naoma AI Demo Agent",
+   "c": "video"
+  },
+  "naturalreader": {
+   "k": "pick:NaturalReader",
+   "n": "NaturalReader",
+   "c": "voice"
+  },
+  "ncnn": {
+   "k": "gh:Tencent/ncnn",
+   "n": "ncnn",
+   "c": "build"
+  },
+  "needle-2-0": {
+   "k": "ph:needle-2-0",
+   "n": "Needle 2.0",
+   "c": "agents"
+  },
+  "nemoclaw": {
+   "k": "gh:NVIDIA/NemoClaw",
+   "n": "NemoClaw",
+   "c": "agents"
+  },
+  "netdata": {
+   "k": "gh:netdata/netdata",
+   "n": "netdata",
+   "c": "image"
+  },
+  "netron": {
+   "k": "gh:lutzroeder/netron",
+   "n": "netron",
+   "c": "build"
+  },
+  "new-api": {
+   "k": "gh:QuantumNous/new-api",
+   "n": "new-api",
+   "c": "chat"
+  },
+  "next-ai-draw-io": {
+   "k": "gh:DayuanJiang/next-ai-draw-io",
+   "n": "next-ai-draw-io",
+   "c": "code"
+  },
+  "nextai-translator": {
+   "k": "gh:nextai-translator/nextai-translator",
+   "n": "nextai-translator",
+   "c": "writing"
+  },
+  "nextchat": {
+   "k": "gh:ChatGPTNextWeb/NextChat",
+   "n": "NextChat",
+   "c": "chat"
+  },
+  "nfactorial-ai": {
+   "k": "ph:nfactorial-ai-6",
+   "n": "nFactorial AI",
+   "c": "video"
+  },
+  "nfig-ai": {
+   "k": "",
+   "n": "Nfig AI",
+   "c": "agents"
+  },
+  "nightcafe": {
+   "k": "pick:NightCafe",
+   "n": "NightCafe",
+   "c": "image"
+  },
+  "nimo": {
+   "k": "ph:nimo",
+   "n": "Nimo",
+   "c": "code"
+  },
+  "nlp-progress": {
+   "k": "gh:sebastianruder/NLP-progress",
+   "n": "NLP-progress",
+   "c": "image"
+  },
+  "no-cap": {
+   "k": "ph:no-cap",
+   "n": "No Cap",
+   "c": "work"
+  },
+  "no-more-copyright": {
+   "k": "",
+   "n": "No More Copyright",
+   "c": "image"
+  },
+  "nocobase": {
+   "k": "gh:nocobase/nocobase",
+   "n": "nocobase",
+   "c": "code"
+  },
+  "nora": {
+   "k": "ph:nora-6",
+   "n": "Nora",
+   "c": "code"
+  },
+  "notebooklm": {
+   "k": "pick:NotebookLM",
+   "n": "NotebookLM",
+   "c": "research"
+  },
+  "notion-ai": {
+   "k": "pick:Notion AI",
+   "n": "Notion AI",
+   "c": "work"
+  },
+  "novavoice": {
+   "k": "ph:novavoice",
+   "n": "NovaVoice",
+   "c": "voice"
+  },
+  "novu": {
+   "k": "gh:novuhq/novu",
+   "n": "novu",
+   "c": "agents"
+  },
+  "nowadays": {
+   "k": "ph:nowadays-2",
+   "n": "Nowadays",
+   "c": "work"
+  },
+  "obsidian-skills": {
+   "k": "gh:obsidianmd/obsidian-skills",
+   "n": "obsidian-skills",
+   "c": "agents"
+  },
+  "officecli": {
+   "k": "gh:iOfficeAI/OfficeCLI",
+   "n": "OfficeCLI",
+   "c": "agents"
+  },
+  "offsite": {
+   "k": "ph:offsite-3",
+   "n": "Offsite",
+   "c": "agents"
+  },
+  "oh-my-claudecode": {
+   "k": "gh:Yeachan-Heo/oh-my-claudecode",
+   "n": "oh-my-claudecode",
+   "c": "code"
+  },
+  "oh-my-openagent": {
+   "k": "gh:code-yeongyu/oh-my-openagent",
+   "n": "oh-my-openagent",
+   "c": "code"
+  },
+  "oh-my-pi": {
+   "k": "gh:can1357/oh-my-pi",
+   "n": "oh-my-pi",
+   "c": "code"
+  },
+  "ollama": {
+   "k": "pick:Ollama",
+   "n": "Ollama",
+   "c": "build"
+  },
+  "omlx": {
+   "k": "gh:jundot/omlx",
+   "n": "omlx",
+   "c": "chat"
+  },
+  "omni-image-editor": {
+   "k": "hf:selfit-camera/Omni-Image-Editor",
+   "n": "Omni Image Editor",
+   "c": "image"
+  },
+  "omni-video-factory": {
+   "k": "hf:FrameAI4687/Omni-Video-Factory",
+   "n": "Omni Video Factory",
+   "c": "video"
+  },
+  "omniroute": {
+   "k": "gh:cheaper-inference/OmniRoute",
+   "n": "OmniRoute",
+   "c": "code"
+  },
+  "omnivoice": {
+   "k": "hf:k2-fsa/OmniVoice",
+   "n": "OmniVoice",
+   "c": "voice"
+  },
+  "onlook": {
+   "k": "gh:onlook-dev/onlook",
+   "n": "onlook",
+   "c": "code"
+  },
+  "onlook-for-web": {
+   "k": "ph:onlook-for-web",
+   "n": "Onlook for Web",
+   "c": "code"
+  },
+  "onnx": {
+   "k": "gh:onnx/onnx",
+   "n": "onnx",
+   "c": "build"
+  },
+  "onnxruntime": {
+   "k": "",
+   "n": "onnxruntime",
+   "c": "build"
+  },
+  "onyx": {
+   "k": "gh:onyx-dot-app/onyx",
+   "n": "onyx",
+   "c": "chat"
+  },
+  "ootdiffusion": {
+   "k": "hf:levihsu/OOTDiffusion",
+   "n": "OOTDiffusion",
+   "c": "image"
+  },
+  "opcode": {
+   "k": "gh:winfunc/opcode",
+   "n": "opcode",
+   "c": "image"
+  },
+  "open-assistant": {
+   "k": "gh:LAION-AI/Open-Assistant",
+   "n": "Open-Assistant",
+   "c": "chat"
+  },
+  "open-seo": {
+   "k": "gh:every-app/open-seo",
+   "n": "open-seo",
+   "c": "research"
+  },
+  "open-source-ai-year-in-review-2024": {
+   "k": "hf:huggingface/open-source-ai-year-in-review-2024",
+   "n": "Open Source Ai Year In Review 2024",
+   "c": "build"
+  },
+  "open-vlm-leaderboard": {
+   "k": "hf:opencompass/open_vlm_leaderboard",
+   "n": "Open VLM Leaderboard",
+   "c": "research"
+  },
+  "open-webui": {
+   "k": "pick:Open WebUI",
+   "n": "Open WebUI",
+   "c": "build"
+  },
+  "openai-agents-python": {
+   "k": "gh:openai/openai-agents-python",
+   "n": "openai-agents-python",
+   "c": "agents"
+  },
+  "openai-agents-sdk": {
+   "k": "pick:OpenAI Agents SDK",
+   "n": "OpenAI Agents SDK",
+   "c": "build"
+  },
+  "openai-api": {
+   "k": "pick:OpenAI API",
+   "n": "OpenAI API",
+   "c": "build"
+  },
+  "openai-o3-mini": {
+   "k": "ph:openai-o3-mini",
+   "n": "OpenAI o3-mini",
+   "c": "code"
+  },
+  "openai-python": {
+   "k": "gh:openai/openai-python",
+   "n": "openai-python",
+   "c": "build"
+  },
+  "openart": {
+   "k": "pick:OpenArt",
+   "n": "OpenArt",
+   "c": "image"
+  },
+  "openart-consistent-characters": {
+   "k": "ph:openart-consistent-characters",
+   "n": "OpenArt Consistent Characters",
+   "c": "writing"
+  },
+  "openart-one-click-video-story": {
+   "k": "ph:openart-one-click-video-story",
+   "n": "OpenArt One-Click Video Story",
+   "c": "video"
+  },
+  "openclaude": {
+   "k": "gh:Twigpine/openclaude",
+   "n": "openclaude",
+   "c": "code"
+  },
+  "openclaw": {
+   "k": "gh:openclaw/openclaw",
+   "n": "openclaw",
+   "c": "chat"
+  },
+  "opencli": {
+   "k": "gh:jackwener/OpenCLI",
+   "n": "OpenCLI",
+   "c": "code"
+  },
+  "opencv": {
+   "k": "gh:opencv/opencv",
+   "n": "opencv",
+   "c": "image"
+  },
+  "opendataloader-pdf": {
+   "k": "gh:opendataloader-project/opendataloader-pdf",
+   "n": "opendataloader-pdf",
+   "c": "work"
+  },
+  "opengym": {
+   "k": "gh:DuarteSantos8/openGym",
+   "n": "openGym",
+   "c": "agents"
+  },
+  "openhands": {
+   "k": "pick:OpenHands",
+   "n": "OpenHands",
+   "c": "code"
+  },
+  "openhuman": {
+   "k": "gh:tinyhumansai/openhuman",
+   "n": "openhuman",
+   "c": "agents"
+  },
+  "openjobs-ai": {
+   "k": "ph:openjobs-ai",
+   "n": "OpenJobs AI",
+   "c": "research"
+  },
+  "openmausbot": {
+   "k": "gh:milind-soni/OpenMausBot",
+   "n": "OpenMausBot",
+   "c": "code"
+  },
+  "openmontage": {
+   "k": "gh:OpenMontageInc/OpenMontage",
+   "n": "OpenMontage",
+   "c": "video"
+  },
+  "openmotion": {
+   "k": "gh:nexu-io/openmotion",
+   "n": "openmotion",
+   "c": "video"
+  },
+  "openpose": {
+   "k": "gh:CMU-Perceptual-Computing-Lab/openpose",
+   "n": "openpose",
+   "c": "image"
+  },
+  "openrouter": {
+   "k": "pick:OpenRouter",
+   "n": "OpenRouter",
+   "c": "build"
+  },
+  "openspec": {
+   "k": "gh:Fission-AI/OpenSpec",
+   "n": "OpenSpec",
+   "c": "code"
+  },
+  "openui": {
+   "k": "gh:thesysdev/openui",
+   "n": "openui",
+   "c": "agents"
+  },
+  "openviking": {
+   "k": "gh:volcengine/OpenViking",
+   "n": "OpenViking",
+   "c": "agents"
+  },
+  "openvoice": {
+   "k": "gh:myshell-ai/OpenVoice",
+   "n": "OpenVoice",
+   "c": "voice"
+  },
+  "openwork": {
+   "k": "gh:different-ai/openwork",
+   "n": "openwork",
+   "c": "chat"
+  },
+  "opik": {
+   "k": "gh:comet-ml/opik",
+   "n": "opik",
+   "c": "research"
+  },
+  "opusclip": {
+   "k": "pick:OpusClip",
+   "n": "OpusClip",
+   "c": "video"
+  },
+  "opusclip-reframeanything": {
+   "k": "ph:opusclip-reframeanything-2",
+   "n": "OpusClip ReframeAnything",
+   "c": "video"
+  },
+  "orca": {
+   "k": "gh:stablyai/orca",
+   "n": "orca",
+   "c": "code"
+  },
+  "orchids": {
+   "k": "ph:orchids-3",
+   "n": "Orchids",
+   "c": "work"
+  },
+  "oskar-by-skarbe": {
+   "k": "ph:oskar-by-skarbe",
+   "n": "Oskar by Skarbe",
+   "c": "agents"
+  },
+  "otter": {
+   "k": "pick:Otter",
+   "n": "Otter",
+   "c": "work"
+  },
+  "owl": {
+   "k": "gh:camel-ai/owl",
+   "n": "owl",
+   "c": "agents"
+  },
+  "pablo-design": {
+   "k": "ph:pablo-design",
+   "n": "Pablo.Design",
+   "c": "image"
+  },
+  "paddleocr": {
+   "k": "gh:PaddlePaddle/PaddleOCR",
+   "n": "PaddleOCR",
+   "c": "image"
+  },
+  "page-agent": {
+   "k": "gh:alibaba/page-agent",
+   "n": "page-agent",
+   "c": "agents"
+  },
+  "pageai": {
+   "k": "ph:pageai",
+   "n": "PageAI",
+   "c": "code"
+  },
+  "pageindex": {
+   "k": "gh:VectifyAI/PageIndex",
+   "n": "PageIndex",
+   "c": "work"
+  },
+  "pageon-ai-2-0": {
+   "k": "ph:pageon-ai-2-0",
+   "n": "PageOn.AI 2.0",
+   "c": "work"
+  },
+  "pake": {
+   "k": "gh:tw93/Pake",
+   "n": "Pake",
+   "c": "code"
+  },
+  "pally-ai-relationship-management": {
+   "k": "ph:pally-ai-relationship-management",
+   "n": "Pally - AI Relationship Management",
+   "c": "work"
+  },
+  "pancake": {
+   "k": "ph:pancake-7",
+   "n": "Pancake",
+   "c": "work"
+  },
+  "pandas-ai": {
+   "k": "gh:sinaptik-ai/pandas-ai",
+   "n": "pandas-ai",
+   "c": "code"
+  },
+  "paperclip": {
+   "k": "gh:paperclipai/paperclip",
+   "n": "paperclip",
+   "c": "agents"
+  },
+  "paperless-ngx": {
+   "k": "gh:paperless-ngx/paperless-ngx",
+   "n": "paperless-ngx",
+   "c": "work"
+  },
+  "paperpal": {
+   "k": "pick:Paperpal",
+   "n": "Paperpal",
+   "c": "writing"
+  },
+  "parler-tts": {
+   "k": "hf:parler-tts/parler_tts",
+   "n": "Parler-TTS",
+   "c": "voice"
+  },
+  "paseo": {
+   "k": "gh:getpaseo/paseo",
+   "n": "paseo",
+   "c": "code"
+  },
+  "pazi": {
+   "k": "ph:pazi-2",
+   "n": "Pazi",
+   "c": "code"
+  },
+  "pdfmathtranslate": {
+   "k": "gh:PDFMathTranslate/PDFMathTranslate",
+   "n": "PDFMathTranslate",
+   "c": "research"
+  },
+  "peft": {
+   "k": "gh:huggingface/peft",
+   "n": "peft",
+   "c": "image"
+  },
+  "pentagi": {
+   "k": "gh:vxcontrol/pentagi",
+   "n": "pentagi",
+   "c": "agents"
+  },
+  "perplexity": {
+   "k": "pick:Perplexity",
+   "n": "Perplexity",
+   "c": "research"
+  },
+  "perplexity-deep-research": {
+   "k": "ph:perplexity-deep-research",
+   "n": "Perplexity Deep Research",
+   "c": "image"
+  },
+  "perplexity-labs": {
+   "k": "ph:perplexity-labs",
+   "n": "Perplexity Labs",
+   "c": "research"
+  },
+  "phonebox": {
+   "k": "gh:ersinkoc/phonebox",
+   "n": "phonebox",
+   "c": "code"
+  },
+  "photoprism": {
+   "k": "gh:photoprism/photoprism",
+   "n": "photoprism",
+   "c": "image"
+  },
+  "photoroom": {
+   "k": "pick:Photoroom",
+   "n": "Photoroom",
+   "c": "image"
+  },
+  "pi": {
+   "k": "pick:Pi",
+   "n": "Pi",
+   "c": "chat"
+  },
+  "pi-h3": {
+   "k": "hf:Lakonik/pi-H3",
+   "n": "pi-H3",
+   "c": "video"
+  },
+  "picsart": {
+   "k": "pick:Picsart",
+   "n": "Picsart",
+   "c": "image"
+  },
+  "pictory": {
+   "k": "pick:Pictory",
+   "n": "Pictory",
+   "c": "video"
+  },
+  "pieces": {
+   "k": "pick:Pieces",
+   "n": "Pieces",
+   "c": "code"
+  },
+  "pika": {
+   "k": "pick:Pika",
+   "n": "Pika",
+   "c": "video"
+  },
+  "pinch": {
+   "k": "ph:pinch-4",
+   "n": "Pinch",
+   "c": "video"
+  },
+  "pine": {
+   "k": "",
+   "n": "Pine",
+   "c": "work"
+  },
+  "pinecone": {
+   "k": "pick:Pinecone",
+   "n": "Pinecone",
+   "c": "build"
+  },
+  "pipedream": {
+   "k": "pick:Pipedream",
+   "n": "Pipedream",
+   "c": "agents"
+  },
+  "pippit-ai": {
+   "k": "ph:pippit-ai",
+   "n": "Pippit AI",
+   "c": "video"
+  },
+  "pitch": {
+   "k": "pick:Pitch",
+   "n": "Pitch",
+   "c": "work"
+  },
+  "pixlr": {
+   "k": "pick:Pixlr",
+   "n": "Pixlr",
+   "c": "image"
+  },
+  "pixverse": {
+   "k": "pick:PixVerse",
+   "n": "PixVerse",
+   "c": "video"
+  },
+  "pixverse-v7": {
+   "k": "ph:pixverse-v7",
+   "n": "PixVerse V7",
+   "c": "video"
+  },
+  "playground": {
+   "k": "pick:Playground",
+   "n": "Playground",
+   "c": "image"
+  },
+  "plurai": {
+   "k": "ph:plurai",
+   "n": "Plurai",
+   "c": "research"
+  },
+  "podcastle": {
+   "k": "pick:Podcastle",
+   "n": "Podcastle",
+   "c": "voice"
+  },
+  "poe": {
+   "k": "pick:Poe",
+   "n": "Poe",
+   "c": "chat"
+  },
+  "pointer": {
+   "k": "",
+   "n": "Pointer",
+   "c": "work"
+  },
+  "pollyreach": {
+   "k": "",
+   "n": "PollyReach",
+   "c": "voice"
+  },
+  "polycam": {
+   "k": "pick:Polycam",
+   "n": "Polycam",
+   "c": "design"
+  },
+  "ponytail": {
+   "k": "gh:DietrichGebert/ponytail",
+   "n": "ponytail",
+   "c": "code"
+  },
+  "portia-ai": {
+   "k": "ph:portia-ai-2",
+   "n": "Portia AI",
+   "c": "agents"
+  },
+  "postiz-app": {
+   "k": "gh:gitroomhq/postiz-app",
+   "n": "postiz-app",
+   "c": "agents"
+  },
+  "postsyncer": {
+   "k": "ph:postsyncer-3",
+   "n": "PostSyncer",
+   "c": "agents"
+  },
+  "prefactor": {
+   "k": "ph:prefactor",
+   "n": "Prefactor",
+   "c": "research"
+  },
+  "prelint": {
+   "k": "ph:prelint",
+   "n": "Prelint",
+   "c": "code"
+  },
+  "privacy-safe-synthetic-data-generation-syncora-ai": {
+   "k": "hf:strova-ai/synthetic-generation",
+   "n": "Privacy-Safe Synthetic Data Generation | Syncora AI",
+   "c": "build"
+  },
+  "private-gpt": {
+   "k": "gh:zylon-ai/private-gpt",
+   "n": "private-gpt",
+   "c": "code"
+  },
+  "problemhunt": {
+   "k": "ph:problemhunt",
+   "n": "ProblemHunt",
+   "c": "work"
+  },
+  "probo": {
+   "k": "ph:probo",
+   "n": "Probo",
+   "c": "work"
+  },
+  "product-hunt-mcp": {
+   "k": "ph:product-hunt-mcp-2",
+   "n": "Product Hunt MCP",
+   "c": "agents"
+  },
+  "prompt-engineering-studio": {
+   "k": "ph:prompt-engineering-studio",
+   "n": "Prompt Engineering Studio",
+   "c": "code"
+  },
+  "prompt-optimizer": {
+   "k": "gh:linshenkx/prompt-optimizer",
+   "n": "prompt-optimizer",
+   "c": "writing"
+  },
+  "promptfoo": {
+   "k": "gh:promptfoo/promptfoo",
+   "n": "promptfoo",
+   "c": "agents"
+  },
+  "prowritingaid": {
+   "k": "pick:ProWritingAid",
+   "n": "ProWritingAid",
+   "c": "writing"
+  },
+  "proxy-1-0": {
+   "k": "ph:proxy-1-0",
+   "n": "Proxy 1.0",
+   "c": "chat"
+  },
+  "pydantic-ai": {
+   "k": "pick:Pydantic AI",
+   "n": "Pydantic AI",
+   "c": "build"
+  },
+  "pylar": {
+   "k": "ph:pylar",
+   "n": "Pylar",
+   "c": "agents"
+  },
+  "pythagora-2-0": {
+   "k": "ph:pythagora-2-0-2",
+   "n": "Pythagora 2.0",
+   "c": "code"
+  },
+  "python-sdk": {
+   "k": "gh:modelcontextprotocol/python-sdk",
+   "n": "python-sdk",
+   "c": "agents"
+  },
+  "pytorch": {
+   "k": "pick:PyTorch",
+   "n": "PyTorch",
+   "c": "build"
+  },
+  "pytorch-cyclegan-and-pix2pix": {
+   "k": "gh:junyanz/pytorch-CycleGAN-and-pix2pix",
+   "n": "pytorch-CycleGAN-and-pix2pix",
+   "c": "image"
+  },
+  "pytorch-geometric": {
+   "k": "gh:pyg-team/pytorch_geometric",
+   "n": "pytorch geometric",
+   "c": "build"
+  },
+  "pytorch-lightning": {
+   "k": "gh:Lightning-AI/pytorch-lightning",
+   "n": "pytorch-lightning",
+   "c": "code"
+  },
+  "pyvideotrans": {
+   "k": "gh:jianchang512/pyvideotrans",
+   "n": "pyvideotrans",
+   "c": "video"
+  },
+  "qdrant": {
+   "k": "pick:Qdrant",
+   "n": "Qdrant",
+   "c": "build"
+  },
+  "qlib": {
+   "k": "gh:microsoft/qlib",
+   "n": "qlib",
+   "c": "research"
+  },
+  "qoder": {
+   "k": "ph:qoder",
+   "n": "Qoder",
+   "c": "code"
+  },
+  "qodo": {
+   "k": "pick:Qodo",
+   "n": "Qodo",
+   "c": "code"
+  },
+  "quillbot": {
+   "k": "pick:QuillBot",
+   "n": "QuillBot",
+   "c": "writing"
+  },
+  "quivr": {
+   "k": "gh:The-Vibe-Company/quivr",
+   "n": "quivr",
+   "c": "research"
+  },
+  "qwen": {
+   "k": "gh:QwenLM/Qwen",
+   "n": "Qwen",
+   "c": "chat"
+  },
+  "qwen-2511-flux-2-klein": {
+   "k": "",
+   "n": "Qwen 2511 + Flux.2 Klein",
+   "c": "image"
+  },
+  "qwen-chat": {
+   "k": "pick:Qwen Chat",
+   "n": "Qwen Chat",
+   "c": "chat"
+  },
+  "qwen-code": {
+   "k": "gh:QwenLM/qwen-code",
+   "n": "qwen-code",
+   "c": "code"
+  },
+  "qwen-image-edit-2511-loras-fast": {
+   "k": "",
+   "n": "Qwen-Image-Edit-2511-LoRAs-Fast",
+   "c": "image"
+  },
+  "qwen-image-edit-camera-control": {
+   "k": "hf:linoyts/Qwen-Image-Edit-Angles",
+   "n": "Qwen Image Edit Camera Control",
+   "c": "image"
+  },
+  "qwenpaw": {
+   "k": "gh:agentscope-ai/QwenPaw",
+   "n": "QwenPaw",
+   "c": "chat"
+  },
+  "rabbithole": {
+   "k": "ph:rabbithole-3",
+   "n": "Rabbithole",
+   "c": "research"
+  },
+  "ragflow": {
+   "k": "gh:infiniflow/ragflow",
+   "n": "ragflow",
+   "c": "agents"
+  },
+  "rasa": {
+   "k": "gh:RasaHQ/rasa",
+   "n": "rasa",
+   "c": "voice"
+  },
+  "ray": {
+   "k": "gh:ray-project/ray",
+   "n": "ray",
+   "c": "research"
+  },
+  "raycast": {
+   "k": "pick:Raycast",
+   "n": "Raycast",
+   "c": "work"
+  },
+  "raycast-for-ios": {
+   "k": "ph:raycast-for-ios",
+   "n": "Raycast for iOS",
+   "c": "work"
+  },
+  "rea": {
+   "k": "gh:morluto/rea",
+   "n": "rea",
+   "c": "code"
+  },
+  "rea-video": {
+   "k": "gh:JuneYaooo/rea-video",
+   "n": "rea-video",
+   "c": "video"
+  },
+  "reactive-resume": {
+   "k": "gh:reactive-resume/reactive-resume",
+   "n": "reactive-resume",
+   "c": "work"
+  },
+  "read-ai": {
+   "k": "pick:Read AI",
+   "n": "Read AI",
+   "c": "work"
+  },
+  "readwise-reader": {
+   "k": "pick:Readwise Reader",
+   "n": "Readwise Reader",
+   "c": "work"
+  },
+  "real-time-text-to-image-sdxl-lightning": {
+   "k": "hf:radames/Real-Time-Text-to-Image-SDXL-Lightning",
+   "n": "Real-Time Text-to-Image SDXL Lightning",
+   "c": "image"
+  },
+  "real-time-voice-cloning": {
+   "k": "gh:CorentinJ/Real-Time-Voice-Cloning",
+   "n": "Real-Time-Voice-Cloning",
+   "c": "voice"
+  },
+  "realistic-text-to-speech-unlimited": {
+   "k": "hf:NihalGazi/Text-To-Speech-Unlimited",
+   "n": "Realistic Text To Speech Unlimited",
+   "c": "voice"
+  },
+  "recall": {
+   "k": "ph:recall-daecc3bb-a582-4d45-b9c3-87367b7f904b",
+   "n": "Recall",
+   "c": "chat"
+  },
+  "recall-augmented-browsing": {
+   "k": "ph:recall-augmented-browsing",
+   "n": "Recall Augmented Browsing",
+   "c": "work"
+  },
+  "recap": {
+   "k": "ph:recap-e50a6275-99de-46fc-bfcc-2cbec645c767",
+   "n": "Recap",
+   "c": "work"
+  },
+  "reclaim": {
+   "k": "pick:Reclaim",
+   "n": "Reclaim",
+   "c": "work"
+  },
+  "recommenders": {
+   "k": "gh:recommenders-team/recommenders",
+   "n": "recommenders",
+   "c": "build"
+  },
+  "recraft": {
+   "k": "pick:Recraft",
+   "n": "Recraft",
+   "c": "image"
+  },
+  "reflect": {
+   "k": "pick:Reflect",
+   "n": "Reflect",
+   "c": "work"
+  },
+  "relevance-ai": {
+   "k": "pick:Relevance AI",
+   "n": "Relevance AI",
+   "c": "agents"
+  },
+  "relume": {
+   "k": "pick:Relume",
+   "n": "Relume",
+   "c": "design"
+  },
+  "remention": {
+   "k": "",
+   "n": "Remention",
+   "c": "work"
+  },
+  "remento": {
+   "k": "",
+   "n": "Remento",
+   "c": "work"
+  },
+  "remio": {
+   "k": "ph:remio",
+   "n": "remio",
+   "c": "work"
+  },
+  "remio-2-0": {
+   "k": "ph:remio-2-0-3",
+   "n": "remio 2.0",
+   "c": "work"
+  },
+  "remove-background-web": {
+   "k": "hf:Xenova/remove-background-web",
+   "n": "Remove Background Web",
+   "c": "image"
+  },
+  "remove-bg": {
+   "k": "pick:remove.bg",
+   "n": "remove.bg",
+   "c": "image"
+  },
+  "remove-silence-from-audio": {
+   "k": "hf:NeuralFalcon/Remove-Silence-From-Audio",
+   "n": "Remove Silence From Audio",
+   "c": "voice"
+  },
+  "remy-ai": {
+   "k": "",
+   "n": "Remy AI",
+   "c": "work"
+  },
+  "replicate": {
+   "k": "pick:Replicate",
+   "n": "Replicate",
+   "c": "build"
+  },
+  "replika": {
+   "k": "pick:Replika",
+   "n": "Replika",
+   "c": "chat"
+  },
+  "replit": {
+   "k": "pick:Replit",
+   "n": "Replit",
+   "c": "code"
+  },
+  "repomix": {
+   "k": "gh:yamadashy/repomix",
+   "n": "repomix",
+   "c": "chat"
+  },
+  "researchrabbit": {
+   "k": "pick:ResearchRabbit",
+   "n": "ResearchRabbit",
+   "c": "research"
+  },
+  "resemble-ai": {
+   "k": "pick:Resemble AI",
+   "n": "Resemble AI",
+   "c": "voice"
+  },
+  "reso-ai": {
+   "k": "ph:reso-ai-2",
+   "n": "ReSO AI",
+   "c": "agents"
+  },
+  "resrescue": {
+   "k": "pick:ResRescue",
+   "n": "ResRescue",
+   "c": "work"
+  },
+  "resume-matcher": {
+   "k": "gh:srbhr/Resume-Matcher",
+   "n": "Resume-Matcher",
+   "c": "work"
+  },
+  "resumeup-2-0": {
+   "k": "",
+   "n": "ResumeUp 2.0",
+   "c": "work"
+  },
+  "retell-ai": {
+   "k": "pick:Retell AI",
+   "n": "Retell AI",
+   "c": "voice"
+  },
+  "rev": {
+   "k": "pick:Rev",
+   "n": "Rev",
+   "c": "voice"
+  },
+  "reve": {
+   "k": "pick:Reve",
+   "n": "Reve",
+   "c": "image"
+  },
+  "reverse-face-search-find-anyone-by-photo": {
+   "k": "hf:FaceOnLive/Face-Search-Online",
+   "n": "Reverse Face Search, Find Anyone by Photo",
+   "c": "image"
+  },
+  "rill-browser": {
+   "k": "ph:rill-browser",
+   "n": "Rill Browser",
+   "c": "code"
+  },
+  "ripplica": {
+   "k": "ph:ripplica",
+   "n": "Ripplica",
+   "c": "video"
+  },
+  "riverside": {
+   "k": "pick:Riverside",
+   "n": "Riverside",
+   "c": "video"
+  },
+  "roboflow": {
+   "k": "pick:Roboflow",
+   "n": "Roboflow",
+   "c": "build"
+  },
+  "rocketride-server": {
+   "k": "gh:rocketride-org/rocketride-server",
+   "n": "rocketride-server",
+   "c": "agents"
+  },
+  "rodin": {
+   "k": "pick:Rodin",
+   "n": "Rodin",
+   "c": "design"
+  },
+  "rokoko-vision": {
+   "k": "pick:Rokoko Vision",
+   "n": "Rokoko Vision",
+   "c": "design"
+  },
+  "ronie-3d-ai-website-agent": {
+   "k": "pick:Ronie: 3D AI Website Agent",
+   "n": "Ronie: 3D AI Website Agent",
+   "c": "agents"
+  },
+  "roo-code": {
+   "k": "pick:Roo Code",
+   "n": "Roo Code",
+   "c": "code"
+  },
+  "rork": {
+   "k": "pick:Rork",
+   "n": "Rork",
+   "c": "code"
+  },
+  "rows": {
+   "k": "pick:Rows",
+   "n": "Rows",
+   "c": "work"
+  },
+  "rtk": {
+   "k": "gh:rtk-ai/rtk",
+   "n": "rtk",
+   "c": "code"
+  },
+  "ruflo": {
+   "k": "gh:ruvnet/ruflo",
+   "n": "ruflo",
+   "c": "design"
+  },
+  "runbear": {
+   "k": "ph:runbear",
+   "n": "Runbear",
+   "c": "work"
+  },
+  "runpod": {
+   "k": "pick:RunPod",
+   "n": "RunPod",
+   "c": "build"
+  },
+  "runway": {
+   "k": "pick:Runway",
+   "n": "Runway",
+   "c": "video"
+  },
+  "ruview": {
+   "k": "gh:ruvnet/RuView",
+   "n": "RuView",
+   "c": "video"
+  },
+  "rytr": {
+   "k": "pick:Rytr",
+   "n": "Rytr",
+   "c": "writing"
+  },
+  "sagehood": {
+   "k": "ph:sagehood-3",
+   "n": "Sagehood",
+   "c": "agents"
+  },
+  "scam-ai": {
+   "k": "ph:scam-ai",
+   "n": "Scam AI",
+   "c": "work"
+  },
+  "scikit-learn": {
+   "k": "pick:scikit-learn",
+   "n": "scikit-learn",
+   "c": "build"
+  },
+  "scispace": {
+   "k": "pick:SciSpace",
+   "n": "SciSpace",
+   "c": "research"
+  },
+  "scispace-agent": {
+   "k": "ph:scispace-agent",
+   "n": "SciSpace Agent",
+   "c": "research"
+  },
+  "scite": {
+   "k": "pick:Scite",
+   "n": "Scite",
+   "c": "research"
+  },
+  "scrapegraph-ai": {
+   "k": "gh:ScrapeGraphAI/Scrapegraph-ai",
+   "n": "Scrapegraph-ai",
+   "c": "research"
+  },
+  "scrapling": {
+   "k": "gh:D4Vinci/Scrapling",
+   "n": "Scrapling",
+   "c": "agents"
+  },
+  "screenpipe": {
+   "k": "gh:screenpipe/screenpipe",
+   "n": "screenpipe",
+   "c": "agents"
+  },
+  "scrumball": {
+   "k": "ph:scrumball",
+   "n": "Scrumball",
+   "c": "agents"
+  },
+  "sculta": {
+   "k": "gh:wrong-nebula/sculta",
+   "n": "sculta",
+   "c": "design"
+  },
+  "segwise": {
+   "k": "",
+   "n": "Segwise",
+   "c": "work"
+  },
+  "semantic-kernel": {
+   "k": "gh:microsoft/semantic-kernel",
+   "n": "semantic-kernel",
+   "c": "chat"
+  },
+  "semantic-scholar": {
+   "k": "pick:Semantic Scholar",
+   "n": "Semantic Scholar",
+   "c": "research"
+  },
+  "sendbird-ai-agent-for-customer-service": {
+   "k": "ph:sendbird-ai-agent-for-customer-service",
+   "n": "Sendbird AI agent for customer service",
+   "c": "agents"
+  },
+  "sentra-by-dodo-payments": {
+   "k": "ph:sentra-by-dodo-payments",
+   "n": "Sentra by Dodo Payments",
+   "c": "work"
+  },
+  "seo-ai-agent": {
+   "k": "ph:seo-ai-agent",
+   "n": "SEO AI Agent",
+   "c": "agents"
+  },
+  "seobot": {
+   "k": "",
+   "n": "SEObot",
+   "c": "agents"
+  },
+  "serena": {
+   "k": "gh:oraios/serena",
+   "n": "serena",
+   "c": "code"
+  },
+  "serve": {
+   "k": "",
+   "n": "serve",
+   "c": "research"
+  },
+  "serviette": {
+   "k": "gh:pathwaycom/serviette",
+   "n": "serviette",
+   "c": "design"
+  },
+  "sesame": {
+   "k": "pick:Sesame",
+   "n": "Sesame",
+   "c": "voice"
+  },
+  "sesame-csm": {
+   "k": "hf:sesame/csm-1b",
+   "n": "Sesame CSM",
+   "c": "voice"
+  },
+  "sglang": {
+   "k": "gh:sgl-project/sglang",
+   "n": "sglang",
+   "c": "chat"
+  },
+  "shadow": {
+   "k": "ph:shadow-269237dc-c19b-45da-baf7-13cec35e4430",
+   "n": "Shadow",
+   "c": "work"
+  },
+  "shap": {
+   "k": "gh:shap/shap",
+   "n": "shap",
+   "c": "build"
+  },
+  "shap-e": {
+   "k": "hf:hysts/Shap-E",
+   "n": "Shap-E",
+   "c": "design"
+  },
+  "shortwave": {
+   "k": "pick:Shortwave",
+   "n": "Shortwave",
+   "c": "work"
+  },
+  "sider": {
+   "k": "pick:Sider",
+   "n": "Sider",
+   "c": "chat"
+  },
+  "sider-5-0-deep-research-with-wisebase": {
+   "k": "ph:sider-5-0-deep-research-with-wisebase",
+   "n": "Sider 5.0: Deep Research with Wisebase",
+   "c": "research"
+  },
+  "sillytavern": {
+   "k": "gh:SillyTavern/SillyTavern",
+   "n": "SillyTavern",
+   "c": "chat"
+  },
+  "sim": {
+   "k": "gh:simstudioai/sim",
+   "n": "sim",
+   "c": "image"
+  },
+  "simplai": {
+   "k": "ph:simplai",
+   "n": "SimplAI",
+   "c": "code"
+  },
+  "simready-central": {
+   "k": "hf:nvidia/simready-central",
+   "n": "SimReady Central",
+   "c": "build"
+  },
+  "siteline": {
+   "k": "ph:siteline",
+   "n": "Siteline",
+   "c": "agents"
+  },
+  "siyuan": {
+   "k": "gh:siyuan-note/siyuan",
+   "n": "siyuan",
+   "c": "agents"
+  },
+  "skarbe": {
+   "k": "ph:skarbe",
+   "n": "Skarbe",
+   "c": "work"
+  },
+  "ski": {
+   "k": "ph:ski",
+   "n": "SKI",
+   "c": "voice"
+  },
+  "skillopt": {
+   "k": "gh:microsoft/SkillOpt",
+   "n": "SkillOpt",
+   "c": "agents"
+  },
+  "skillspector": {
+   "k": "gh:NVIDIA/SkillSpector",
+   "n": "SkillSpector",
+   "c": "code"
+  },
+  "skyvern": {
+   "k": "gh:Skyvern-AI/skyvern",
+   "n": "skyvern",
+   "c": "agents"
+  },
+  "sloyd": {
+   "k": "pick:Sloyd",
+   "n": "Sloyd",
+   "c": "design"
+  },
+  "smithery": {
+   "k": "pick:Smithery",
+   "n": "Smithery",
+   "c": "build"
+  },
+  "socap-ai": {
+   "k": "",
+   "n": "Socap.ai",
+   "c": "code"
+  },
+  "solar": {
+   "k": "ph:solar-4",
+   "n": "Solar",
+   "c": "code"
+  },
+  "solid": {
+   "k": "ph:solid-7",
+   "n": "Solid",
+   "c": "code"
+  },
+  "solidcraft": {
+   "k": "gh:tangency-labs/solidcraft",
+   "n": "solidcraft",
+   "c": "design"
+  },
+  "sonnet-4-6": {
+   "k": "ph:sonnet-4-6",
+   "n": "Sonnet 4.6",
+   "c": "work"
+  },
+  "sora": {
+   "k": "pick:Sora",
+   "n": "Sora",
+   "c": "video"
+  },
+  "sora-2": {
+   "k": "ph:sora-2-3",
+   "n": "Sora 2",
+   "c": "video"
+  },
+  "soundraw": {
+   "k": "pick:Soundraw",
+   "n": "Soundraw",
+   "c": "music"
+  },
+  "spacy": {
+   "k": "gh:explosion/spaCy",
+   "n": "spaCy",
+   "c": "build"
+  },
+  "sparc3d": {
+   "k": "hf:ilcve21/Sparc3D",
+   "n": "Sparc3D",
+   "c": "design"
+  },
+  "spark-mail": {
+   "k": "pick:Spark Mail",
+   "n": "Spark Mail",
+   "c": "work"
+  },
+  "spec-kit": {
+   "k": "gh:github/spec-kit",
+   "n": "spec-kit",
+   "c": "code"
+  },
+  "speechify": {
+   "k": "pick:Speechify",
+   "n": "Speechify",
+   "c": "voice"
+  },
+  "spellar-3-0": {
+   "k": "ph:spellar-3-0-5",
+   "n": "Spellar 3.0",
+   "c": "work"
+  },
+  "spiky": {
+   "k": "",
+   "n": "Spiky",
+   "c": "work"
+  },
+  "spira-maxima": {
+   "k": "ph:spira-maxima",
+   "n": "Spira Maxima",
+   "c": "video"
+  },
+  "spleeter": {
+   "k": "gh:deezer/spleeter",
+   "n": "spleeter",
+   "c": "voice"
+  },
+  "spline": {
+   "k": "pick:Spline",
+   "n": "Spline",
+   "c": "design"
+  },
+  "stability-ai": {
+   "k": "pick:Stability AI",
+   "n": "Stability AI",
+   "c": "image"
+  },
+  "stable-audio": {
+   "k": "pick:Stable Audio",
+   "n": "Stable Audio",
+   "c": "music"
+  },
+  "stable-diffusion-3-5-large": {
+   "k": "",
+   "n": "Stable Diffusion 3.5 Large",
+   "c": "image"
+  },
+  "stackfix": {
+   "k": "",
+   "n": "Stackfix",
+   "c": "work"
+  },
+  "stagehand": {
+   "k": "gh:browserbase/stagehand",
+   "n": "stagehand",
+   "c": "code"
+  },
+  "stanford-alpaca": {
+   "k": "gh:tatsu-lab/stanford_alpaca",
+   "n": "stanford alpaca",
+   "c": "code"
+  },
+  "stepfun-diligence-check": {
+   "k": "ph:stepfun-diligence-check",
+   "n": "Stepfun Diligence Check",
+   "c": "research"
+  },
+  "stitch": {
+   "k": "pick:Stitch",
+   "n": "Stitch",
+   "c": "design"
+  },
+  "stitch-2-0-by-google": {
+   "k": "ph:stitch-2-0-by-google-2",
+   "n": "Stitch 2.0 by Google",
+   "c": "work"
+  },
+  "stitch-3-0-by-google": {
+   "k": "ph:stitch-3-0-by-google",
+   "n": "Stitch 3.0 by Google",
+   "c": "work"
+  },
+  "stitch-by-google": {
+   "k": "ph:stitch-by-google",
+   "n": "Stitch by Google",
+   "c": "code"
+  },
+  "storeclaw": {
+   "k": "ph:storeclaw",
+   "n": "StoreClaw",
+   "c": "agents"
+  },
+  "stori": {
+   "k": "ph:stori-69db606b-ca59-4790-94bb-e64f3a37c993",
+   "n": "STORI",
+   "c": "work"
+  },
+  "storm": {
+   "k": "gh:stanford-oval/storm",
+   "n": "storm",
+   "c": "research"
+  },
+  "strata": {
+   "k": "ph:strata-2",
+   "n": "Strata",
+   "c": "agents"
+  },
+  "strawberry": {
+   "k": "ph:strawberry-2",
+   "n": "Strawberry",
+   "c": "work"
+  },
+  "streamlit": {
+   "k": "pick:Streamlit",
+   "n": "Streamlit",
+   "c": "build"
+  },
+  "strix": {
+   "k": "gh:usestrix/strix",
+   "n": "strix",
+   "c": "code"
+  },
+  "submagic": {
+   "k": "pick:Submagic",
+   "n": "Submagic",
+   "c": "video"
+  },
+  "sudowrite": {
+   "k": "pick:Sudowrite",
+   "n": "Sudowrite",
+   "c": "writing"
+  },
+  "sugar-free-food-scanner-2-0": {
+   "k": "ph:sugar-free-food-scanner-2-0",
+   "n": "Sugar Free: Food Scanner 2.0",
+   "c": "work"
+  },
+  "suna": {
+   "k": "",
+   "n": "suna",
+   "c": "code"
+  },
+  "suno": {
+   "k": "pick:Suno",
+   "n": "Suno",
+   "c": "music"
+  },
+  "supabase": {
+   "k": "gh:supabase/supabase",
+   "n": "supabase",
+   "c": "build"
+  },
+  "supabase-ai-assistant-lw24": {
+   "k": "",
+   "n": "Supabase AI Assistant [LW24]",
+   "c": "chat"
+  },
+  "supercut-v1-0": {
+   "k": "ph:supercut-v1-0",
+   "n": "ツSupercut v1.0",
+   "c": "video"
+  },
+  "supergrid-by-depict": {
+   "k": "ph:supergrid-by-depict",
+   "n": "Supergrid by Depict",
+   "c": "work"
+  },
+  "superhuman": {
+   "k": "pick:Superhuman",
+   "n": "Superhuman",
+   "c": "work"
+  },
+  "superinbox": {
+   "k": "ph:superinbox",
+   "n": "Superinbox",
+   "c": "work"
+  },
+  "superpowers": {
+   "k": "gh:obra/superpowers",
+   "n": "superpowers",
+   "c": "agents"
+  },
+  "superset": {
+   "k": "ph:superset-5",
+   "n": "Superset",
+   "c": "code"
+  },
+  "supervision": {
+   "k": "gh:roboflow/supervision",
+   "n": "supervision",
+   "c": "image"
+  },
+  "superwhisper": {
+   "k": "pick:Superwhisper",
+   "n": "Superwhisper",
+   "c": "voice"
+  },
+  "superx": {
+   "k": "ph:superx",
+   "n": "SuperX",
+   "c": "work"
+  },
+  "surgeflow": {
+   "k": "ph:surgeflow",
+   "n": "Surgeflow",
+   "c": "agents"
+  },
+  "surya": {
+   "k": "gh:datalab-to/surya",
+   "n": "surya",
+   "c": "image"
+  },
+  "swarmstack": {
+   "k": "",
+   "n": "SwarmStack",
+   "c": "agents"
+  },
+  "swe-agent": {
+   "k": "gh:SWE-agent/SWE-agent",
+   "n": "SWE-agent",
+   "c": "code"
+  },
+  "swe-kit": {
+   "k": "",
+   "n": "SWE-Kit",
+   "c": "agents"
+  },
+  "syft-ai": {
+   "k": "ph:syft-ai",
+   "n": "Syft AI",
+   "c": "work"
+  },
+  "synthesia": {
+   "k": "pick:Synthesia",
+   "n": "Synthesia",
+   "c": "video"
+  },
+  "system-prompts-and-models-of-ai-tools": {
+   "k": "gh:x1xhlol/system-prompts-and-models-of-ai-tools",
+   "n": "system-prompts-and-models-of-ai-tools",
+   "c": "code"
+  },
+  "system-prompts-leaks": {
+   "k": "gh:asgeirtj/system_prompts_leaks",
+   "n": "system prompts leaks",
+   "c": "code"
+  },
+  "t3code": {
+   "k": "gh:pingdotgg/t3code",
+   "n": "t3code",
+   "c": "code"
+  },
+  "tabby": {
+   "k": "",
+   "n": "tabby",
+   "c": "code"
+  },
+  "tabnine": {
+   "k": "pick:Tabnine",
+   "n": "Tabnine",
+   "c": "code"
+  },
+  "talkme": {
+   "k": "ph:talkme",
+   "n": "TalkMe",
+   "c": "work"
+  },
+  "talo": {
+   "k": "ph:talo-ai",
+   "n": "Talo",
+   "c": "video"
+  },
+  "tana": {
+   "k": "pick:Tana",
+   "n": "Tana",
+   "c": "work"
+  },
+  "tanka": {
+   "k": "ph:tanka",
+   "n": "Tanka",
+   "c": "work"
+  },
+  "taskade": {
+   "k": "pick:Taskade",
+   "n": "Taskade",
+   "c": "work"
+  },
+  "taste-skill": {
+   "k": "gh:Leonxlnx/taste-skill",
+   "n": "taste-skill",
+   "c": "image"
+  },
+  "tavily": {
+   "k": "pick:Tavily",
+   "n": "Tavily",
+   "c": "build"
+  },
+  "tavus": {
+   "k": "pick:Tavus",
+   "n": "Tavus",
+   "c": "video"
+  },
+  "teamble-ai": {
+   "k": "ph:teamble-ai",
+   "n": "Teamble AI",
+   "c": "work"
+  },
+  "telescope-2-0": {
+   "k": "ph:telescope-2-0-2",
+   "n": "Telescope 2.0",
+   "c": "work"
+  },
+  "tempo-labs": {
+   "k": "",
+   "n": "Tempo Labs",
+   "c": "code"
+  },
+  "tencent-edgeone-makers": {
+   "k": "ph:tencent-edgeone-makers",
+   "n": "Tencent EdgeOne Makers",
+   "c": "agents"
+  },
+  "tencentdb-agent-memory": {
+   "k": "gh:TencentCloud/TencentDB-Agent-Memory",
+   "n": "TencentDB-Agent-Memory",
+   "c": "code"
+  },
+  "tensorflow": {
+   "k": "pick:TensorFlow",
+   "n": "TensorFlow",
+   "c": "build"
+  },
+  "tesseract": {
+   "k": "gh:tesseract-ocr/tesseract",
+   "n": "tesseract",
+   "c": "image"
+  },
+  "tesseract-js": {
+   "k": "gh:naptha/tesseract.js",
+   "n": "tesseract.js",
+   "c": "image"
+  },
+  "testsprite-1-0": {
+   "k": "ph:testsprite-1-0",
+   "n": "TestSprite 1.0",
+   "c": "agents"
+  },
+  "testsprite-2-0": {
+   "k": "ph:testsprite-2-0",
+   "n": "TestSprite 2.0",
+   "c": "code"
+  },
+  "text-to-cad": {
+   "k": "gh:earthtojake/text-to-cad",
+   "n": "text-to-cad",
+   "c": "design"
+  },
+  "the-smol-training-playbook": {
+   "k": "hf:HuggingFaceTB/smol-training-playbook",
+   "n": "The Smol Training Playbook",
+   "c": "chat"
+  },
+  "the-think-tool-from-claude": {
+   "k": "ph:the-think-tool-from-claude",
+   "n": "The \"think\" tool from Claude",
+   "c": "chat"
+  },
+  "the-ultimate-moe-training-handbook": {
+   "k": "hf:huggingface/moe-blogpost",
+   "n": "The Ultimate MoE Training Handbook",
+   "c": "build"
+  },
+  "the-ultra-scale-playbook": {
+   "k": "hf:nanotron/ultrascale-playbook",
+   "n": "The Ultra-Scale Playbook",
+   "c": "chat"
+  },
+  "theia": {
+   "k": "gh:eclipse-theia/theia",
+   "n": "theia",
+   "c": "code"
+  },
+  "theysaid-2-0": {
+   "k": "ph:theysaid-2-0",
+   "n": "TheySaid 2.0",
+   "c": "chat"
+  },
+  "thunai": {
+   "k": "ph:thunai",
+   "n": "Thunai",
+   "c": "voice"
+  },
+  "tidb": {
+   "k": "gh:pingcap/tidb",
+   "n": "tidb",
+   "c": "design"
+  },
+  "tila-ai": {
+   "k": "ph:tila-ai-2",
+   "n": "Tila AI",
+   "c": "research"
+  },
+  "tile": {
+   "k": "ph:tile-3",
+   "n": "Tile",
+   "c": "agents"
+  },
+  "timelaps": {
+   "k": "ph:timelaps",
+   "n": "Timelaps",
+   "c": "work"
+  },
+  "tines": {
+   "k": "ph:tines",
+   "n": "Tines",
+   "c": "agents"
+  },
+  "tinkerer-club": {
+   "k": "ph:tinkerer-club",
+   "n": "Tinkerer Club",
+   "c": "agents"
+  },
+  "tiun": {
+   "k": "ph:tiun-2",
+   "n": "tiun.",
+   "c": "code"
+  },
+  "tl-dv": {
+   "k": "pick:tl;dv",
+   "n": "tl;dv",
+   "c": "work"
+  },
+  "tobira-ai": {
+   "k": "ph:tobira-ai",
+   "n": "Tobira.ai",
+   "c": "agents"
+  },
+  "todai": {
+   "k": "ph:todai-2",
+   "n": "todai",
+   "c": "work"
+  },
+  "together-ai": {
+   "k": "pick:Together AI",
+   "n": "Together AI",
+   "c": "build"
+  },
+  "tool-finder": {
+   "k": "ph:tool-finder-2",
+   "n": "Tool Finder",
+   "c": "work"
+  },
+  "toon": {
+   "k": "gh:toon-format/toon",
+   "n": "toon",
+   "c": "research"
+  },
+  "topaz-photo-ai": {
+   "k": "pick:Topaz Photo AI",
+   "n": "Topaz Photo AI",
+   "c": "image"
+  },
+  "topaz-video-ai": {
+   "k": "pick:Topaz Video AI",
+   "n": "Topaz Video AI",
+   "c": "video"
+  },
+  "topview-2-0-product-avatar": {
+   "k": "ph:topview-2-0-product-avatar",
+   "n": "Topview 2.0 Product Avatar",
+   "c": "design"
+  },
+  "trace": {
+   "k": "ph:trace",
+   "n": "Trace",
+   "c": "agents"
+  },
+  "tradingagents": {
+   "k": "gh:TauricResearch/TradingAgents",
+   "n": "TradingAgents",
+   "c": "research"
+  },
+  "trae": {
+   "k": "ph:trae",
+   "n": "Trae",
+   "c": "code"
+  },
+  "trag": {
+   "k": "",
+   "n": "Trag",
+   "c": "code"
+  },
+  "transformers": {
+   "k": "gh:huggingface/transformers",
+   "n": "transformers",
+   "c": "voice"
+  },
+  "transformers-js": {
+   "k": "pick:Transformers.js",
+   "n": "Transformers.js",
+   "c": "build"
+  },
+  "treblle-3-0": {
+   "k": "",
+   "n": "Treblle 3.0",
+   "c": "code"
+  },
+  "trellis": {
+   "k": "hf:trellis-community/TRELLIS",
+   "n": "TRELLIS",
+   "c": "design"
+  },
+  "trellis-2": {
+   "k": "hf:microsoft/TRELLIS.2",
+   "n": "TRELLIS.2",
+   "c": "design"
+  },
+  "trickle": {
+   "k": "",
+   "n": "Trickle",
+   "c": "work"
+  },
+  "trickle-magic-canvas": {
+   "k": "ph:trickle-magic-canvas",
+   "n": "Trickle - Magic Canvas",
+   "c": "agents"
+  },
+  "trigger-dev-realtime-ai-lw24": {
+   "k": "",
+   "n": "Trigger.dev Realtime AI [LW24]",
+   "c": "code"
+  },
+  "tripo": {
+   "k": "pick:Tripo",
+   "n": "Tripo",
+   "c": "design"
+  },
+  "tripo-ai-3-0": {
+   "k": "ph:tripo-ai-3-0",
+   "n": "Tripo AI 3.0",
+   "c": "design"
+  },
+  "tts": {
+   "k": "gh:coqui-ai/TTS",
+   "n": "TTS",
+   "c": "voice"
+  },
+  "tts-text-to-speech": {
+   "k": "hf:k2-fsa/text-to-speech",
+   "n": "tts Text To Speech",
+   "c": "voice"
+  },
+  "twinmind": {
+   "k": "",
+   "n": "TwinMind",
+   "c": "work"
+  },
+  "twos-pals": {
+   "k": "ph:twos-pals",
+   "n": "Twos PALs",
+   "c": "work"
+  },
+  "tycoon-ai": {
+   "k": "ph:tycoon-ai",
+   "n": "Tycoon AI",
+   "c": "agents"
+  },
+  "typeless": {
+   "k": "",
+   "n": "Typeless",
+   "c": "voice"
+  },
+  "typeless-for-ios": {
+   "k": "",
+   "n": "Typeless for iOS",
+   "c": "voice"
+  },
+  "typingmind": {
+   "k": "pick:TypingMind",
+   "n": "TypingMind",
+   "c": "chat"
+  },
+  "udio": {
+   "k": "pick:Udio",
+   "n": "Udio",
+   "c": "music"
+  },
+  "ui": {
+   "k": "gh:shadcn-ui/ui",
+   "n": "ui",
+   "c": "code"
+  },
+  "ui-tars-desktop": {
+   "k": "",
+   "n": "UI-TARS-desktop",
+   "c": "agents"
+  },
+  "uizard": {
+   "k": "pick:Uizard",
+   "n": "Uizard",
+   "c": "design"
+  },
+  "ultralytics": {
+   "k": "gh:ultralytics/ultralytics",
+   "n": "ultralytics",
+   "c": "image"
+  },
+  "unabyss": {
+   "k": "ph:unabyss",
+   "n": "Unabyss",
+   "c": "agents"
+  },
+  "unabyss-for-claude": {
+   "k": "ph:unabyss-for-claude",
+   "n": "Unabyss for Claude",
+   "c": "chat"
+  },
+  "uncensoredchat": {
+   "k": "hf:darkc0de/chat",
+   "n": "UncensoredChat",
+   "c": "chat"
+  },
+  "undermind": {
+   "k": "pick:Undermind",
+   "n": "Undermind",
+   "c": "research"
+  },
+  "unilm": {
+   "k": "gh:microsoft/unilm",
+   "n": "unilm",
+   "c": "work"
+  },
+  "unique3d": {
+   "k": "",
+   "n": "Unique3D",
+   "c": "design"
+  },
+  "universal-2": {
+   "k": "",
+   "n": "Universal 2",
+   "c": "voice"
+  },
+  "universalthroat": {
+   "k": "gh:babysor/UniversalThroat",
+   "n": "UniversalThroat",
+   "c": "voice"
+  },
+  "uno-flux": {
+   "k": "hf:bytedance-research/UNO-FLUX",
+   "n": "UNO FLUX",
+   "c": "image"
+  },
+  "unsloth": {
+   "k": "pick:Unsloth",
+   "n": "Unsloth",
+   "c": "build"
+  },
+  "unstructured": {
+   "k": "pick:Unstructured",
+   "n": "Unstructured",
+   "c": "build"
+  },
+  "upscayl": {
+   "k": "pick:Upscayl",
+   "n": "Upscayl",
+   "c": "image"
+  },
+  "upstream": {
+   "k": "ph:upstream-5",
+   "n": "Upstream",
+   "c": "agents"
+  },
+  "uxia": {
+   "k": "ph:uxia",
+   "n": "Uxia",
+   "c": "work"
+  },
+  "v0": {
+   "k": "pick:v0",
+   "n": "v0",
+   "c": "code"
+  },
+  "vane": {
+   "k": "gh:ItzCrazyKns/Vane",
+   "n": "Vane",
+   "c": "research"
+  },
+  "vapi": {
+   "k": "pick:Vapi",
+   "n": "Vapi",
+   "c": "voice"
+  },
+  "vectorizer-ai": {
+   "k": "pick:Vectorizer.AI",
+   "n": "Vectorizer.AI",
+   "c": "design"
+  },
+  "veed": {
+   "k": "pick:VEED",
+   "n": "VEED",
+   "c": "video"
+  },
+  "vela-os": {
+   "k": "",
+   "n": "Vela OS",
+   "c": "agents"
+  },
+  "velo": {
+   "k": "ph:velo-10",
+   "n": "Velo",
+   "c": "video"
+  },
+  "veo-3-1": {
+   "k": "ph:veo-3-1-2",
+   "n": "Veo 3.1",
+   "c": "writing"
+  },
+  "veo-flow": {
+   "k": "pick:Veo · Flow",
+   "n": "Veo · Flow",
+   "c": "video"
+  },
+  "vertex-ai": {
+   "k": "pick:Vertex AI",
+   "n": "Vertex AI",
+   "c": "build"
+  },
+  "vibe-kanban": {
+   "k": "gh:BloopAI/vibe-kanban",
+   "n": "vibe-kanban",
+   "c": "code"
+  },
+  "vibe-trading": {
+   "k": "gh:HKUDS/Vibe-Trading",
+   "n": "Vibe-Trading",
+   "c": "agents"
+  },
+  "video-background-removal": {
+   "k": "hf:innova-ai/video-background-removal",
+   "n": "Video Background Removal",
+   "c": "video"
+  },
+  "video-localization-by-algebras": {
+   "k": "ph:video-localization-by-algebras",
+   "n": "Video Localization by Algebras",
+   "c": "video"
+  },
+  "video-ocean": {
+   "k": "",
+   "n": "Video Ocean",
+   "c": "video"
+  },
+  "video-shotcraft": {
+   "k": "gh:Vincentwei1021/video-shotcraft",
+   "n": "video-shotcraft",
+   "c": "music"
+  },
+  "video2x": {
+   "k": "gh:k4yt3x/video2x",
+   "n": "video2x",
+   "c": "video"
+  },
+  "vidu": {
+   "k": "pick:Vidu",
+   "n": "Vidu",
+   "c": "video"
+  },
+  "viktor-com": {
+   "k": "ph:viktor-com",
+   "n": "Viktor.com",
+   "c": "work"
+  },
+  "vireel": {
+   "k": "ph:vireel",
+   "n": "Vireel",
+   "c": "video"
+  },
+  "visily": {
+   "k": "pick:Visily",
+   "n": "Visily",
+   "c": "design"
+  },
+  "visual-translate-by-vozo": {
+   "k": "ph:visual-translate-by-vozo",
+   "n": "Visual Translate by Vozo",
+   "c": "video"
+  },
+  "vit-pytorch": {
+   "k": "gh:lucidrains/vit-pytorch",
+   "n": "vit-pytorch",
+   "c": "image"
+  },
+  "vizard": {
+   "k": "pick:Vizard",
+   "n": "Vizard",
+   "c": "video"
+  },
+  "vllm": {
+   "k": "pick:vLLM",
+   "n": "vLLM",
+   "c": "build"
+  },
+  "vocera": {
+   "k": "",
+   "n": "Vocera",
+   "c": "voice"
+  },
+  "voicebox": {
+   "k": "gh:jamiepine/voicebox",
+   "n": "voicebox",
+   "c": "voice"
+  },
+  "voiceflow": {
+   "k": "pick:Voiceflow",
+   "n": "Voiceflow",
+   "c": "agents"
+  },
+  "voicemod": {
+   "k": "pick:Voicemod",
+   "n": "Voicemod",
+   "c": "voice"
+  },
+  "voicenotes-pages": {
+   "k": "ph:voicenotes-pages",
+   "n": "Voicenotes Pages",
+   "c": "voice"
+  },
+  "voicestudio": {
+   "k": "gh:debpalash/VoiceStudio",
+   "n": "VoiceStudio",
+   "c": "video"
+  },
+  "voiskey": {
+   "k": "ph:voiskey",
+   "n": "Voiskey",
+   "c": "voice"
+  },
+  "voxcpm": {
+   "k": "gh:OpenBMB/VoxCPM",
+   "n": "VoxCPM",
+   "c": "voice"
+  },
+  "voyage-ai": {
+   "k": "pick:Voyage AI",
+   "n": "Voyage AI",
+   "c": "build"
+  },
+  "voyager": {
+   "k": "gh:voyager-crew/voyager",
+   "n": "voyager",
+   "c": "chat"
+  },
+  "vozo-video-translator": {
+   "k": "",
+   "n": "Vozo Video Translator",
+   "c": "video"
+  },
+  "wan2-1": {
+   "k": "",
+   "n": "Wan2.1",
+   "c": "video"
+  },
+  "wan2-2-14b-fast": {
+   "k": "hf:zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "n": "Wan2.2 14B Fast",
+   "c": "video"
+  },
+  "wanaka-studio": {
+   "k": "ph:wanaka-studio",
+   "n": "Wanaka Studio",
+   "c": "design"
+  },
+  "wanderboat-2-0": {
+   "k": "ph:wanderboat-2-0-2",
+   "n": "Wanderboat 2.0",
+   "c": "research"
+  },
+  "warp": {
+   "k": "pick:Warp",
+   "n": "Warp",
+   "c": "code"
+  },
+  "watermarks-remover": {
+   "k": "gh:guillaumemeyer/watermarks-remover",
+   "n": "watermarks-remover",
+   "c": "image"
+  },
+  "wavefunctioncollapse": {
+   "k": "gh:mxgmn/WaveFunctionCollapse",
+   "n": "WaveFunctionCollapse",
+   "c": "build"
+  },
+  "weaviate": {
+   "k": "pick:Weaviate",
+   "n": "Weaviate",
+   "c": "build"
+  },
+  "webdraw-beta": {
+   "k": "ph:webdraw-beta",
+   "n": "Webdraw Beta",
+   "c": "work"
+  },
+  "webflow": {
+   "k": "pick:Webflow",
+   "n": "Webflow",
+   "c": "design"
+  },
+  "webvizio-for-ai-coding-agents": {
+   "k": "ph:webvizio-for-ai-coding-agents",
+   "n": "Webvizio for AI Coding Agents",
+   "c": "code"
+  },
+  "weights-biases": {
+   "k": "pick:Weights & Biases",
+   "n": "Weights & Biases",
+   "c": "build"
+  },
+  "weknora": {
+   "k": "gh:Tencent/WeKnora",
+   "n": "WeKnora",
+   "c": "agents"
+  },
+  "wellsaid": {
+   "k": "pick:WellSaid",
+   "n": "WellSaid",
+   "c": "voice"
+  },
+  "wepost-v1": {
+   "k": "ph:wepost-v1",
+   "n": "Wepost V1",
+   "c": "work"
+  },
+  "weshopai-virtual-try-on": {
+   "k": "hf:WeShopAI/WeShopAI-Virtual-Try-On",
+   "n": "WeShopAI Virtual Try On",
+   "c": "build"
+  },
+  "whisk": {
+   "k": "pick:Whisk",
+   "n": "Whisk",
+   "c": "image"
+  },
+  "whisper": {
+   "k": "pick:Whisper",
+   "n": "Whisper",
+   "c": "voice"
+  },
+  "whisper-cpp": {
+   "k": "gh:ggml-org/whisper.cpp",
+   "n": "whisper.cpp",
+   "c": "voice"
+  },
+  "whisperx": {
+   "k": "gh:m-bain/whisperX",
+   "n": "whisperX",
+   "c": "voice"
+  },
+  "windsurf": {
+   "k": "pick:Windsurf",
+   "n": "Windsurf",
+   "c": "code"
+  },
+  "wispr-flow": {
+   "k": "pick:Wispr Flow",
+   "n": "Wispr Flow",
+   "c": "voice"
+  },
+  "wispr-flow-for-ios": {
+   "k": "ph:wispr-flow-for-ios",
+   "n": "Wispr Flow for iOS",
+   "c": "voice"
+  },
+  "wispr-flow-for-windows": {
+   "k": "ph:wispr-flow-for-windows",
+   "n": "Wispr Flow for Windows",
+   "c": "work"
+  },
+  "wix": {
+   "k": "pick:Wix",
+   "n": "Wix",
+   "c": "design"
+  },
+  "wolfram-alpha": {
+   "k": "pick:Wolfram|Alpha",
+   "n": "Wolfram|Alpha",
+   "c": "research"
+  },
+  "wordtune": {
+   "k": "pick:Wordtune",
+   "n": "Wordtune",
+   "c": "writing"
+  },
+  "workers-ai": {
+   "k": "pick:Workers AI",
+   "n": "Workers AI",
+   "c": "build"
+  },
+  "worldmonitor": {
+   "k": "gh:koala73/worldmonitor",
+   "n": "worldmonitor",
+   "c": "agents"
+  },
+  "writer": {
+   "k": "pick:Writer",
+   "n": "Writer",
+   "c": "writing"
+  },
+  "writesonic": {
+   "k": "pick:Writesonic",
+   "n": "Writesonic",
+   "c": "writing"
+  },
+  "x-design": {
+   "k": "",
+   "n": "X-Design",
+   "c": "image"
+  },
+  "x-design-2-0": {
+   "k": "",
+   "n": "X-Design 2.0",
+   "c": "agents"
+  },
+  "xerj": {
+   "k": "gh:xerj-org/xerj",
+   "n": "xerj",
+   "c": "design"
+  },
+  "xgboost": {
+   "k": "gh:dmlc/xgboost",
+   "n": "xgboost",
+   "c": "build"
+  },
+  "xiaozhi-esp32": {
+   "k": "gh:78/xiaozhi-esp32",
+   "n": "xiaozhi-esp32",
+   "c": "voice"
+  },
+  "yesplaymusic": {
+   "k": "gh:qier222/YesPlayMusic",
+   "n": "YesPlayMusic",
+   "c": "music"
+  },
+  "yolov5": {
+   "k": "gh:ultralytics/yolov5",
+   "n": "yolov5",
+   "c": "image"
+  },
+  "you-com": {
+   "k": "pick:You.com",
+   "n": "You.com",
+   "c": "research"
+  },
+  "youmind": {
+   "k": "ph:youmind",
+   "n": "YouMind",
+   "c": "writing"
+  },
+  "your-next-store": {
+   "k": "ph:your-next-store-3",
+   "n": "Your Next Store",
+   "c": "work"
+  },
+  "youtube-agentic-ai-studio": {
+   "k": "pick:YouTube Agentic AI Studio",
+   "n": "YouTube Agentic AI Studio",
+   "c": "video"
+  },
+  "youware": {
+   "k": "ph:youware",
+   "n": "YouWare",
+   "c": "code"
+  },
+  "z-ai": {
+   "k": "pick:Z.ai",
+   "n": "Z.ai",
+   "c": "chat"
+  },
+  "zapier": {
+   "k": "pick:Zapier",
+   "n": "Zapier",
+   "c": "agents"
+  },
+  "zapier-agents": {
+   "k": "ph:zapier-agents",
+   "n": "Zapier Agents",
+   "c": "agents"
+  },
+  "zapier-mcp": {
+   "k": "ph:zapier-mcp",
+   "n": "Zapier MCP",
+   "c": "agents"
+  },
+  "zebracat-2-0": {
+   "k": "",
+   "n": "Zebracat 2.0",
+   "c": "video"
+  },
+  "zed": {
+   "k": "pick:Zed",
+   "n": "Zed",
+   "c": "code"
+  },
+  "zefi-1-0": {
+   "k": "",
+   "n": "Zefi 1.0",
+   "c": "voice"
+  },
+  "zencoder": {
+   "k": "ph:zencoder",
+   "n": "Zencoder",
+   "c": "code"
+  },
+  "zepic": {
+   "k": "",
+   "n": "ZEPIC",
+   "c": "work"
+  },
+  "zeroclaw": {
+   "k": "gh:zeroclaw-labs/zeroclaw",
+   "n": "zeroclaw",
+   "c": "agents"
+  },
+  "zoom-ai-companion": {
+   "k": "pick:Zoom AI Companion",
+   "n": "Zoom AI Companion",
+   "c": "work"
+  }
+ }
+}
