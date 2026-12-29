@@ -554,7 +554,7 @@ page({
   prio: 0.6,
   ld: [{ '@type': 'AboutPage', name: 'How Radar picks, ranks and tests AI tools', url: SITE + HOW }],
   body: `${head('How Radar <em>tests</em> tools', '')}
-      <article class="card pg-prose">
+      <article class="pg-prose">
         <h2>Three kinds of listing</h2>
         <ul>
           <li><b>Tested by Raunak.</b> Raunak has used the tool himself, and the date beside the mark is when he last did. ${testedCount ? `${testedCount} ${testedCount === 1 ? 'tool carries' : 'tools carry'} the mark today.` : 'The first tested tools are on their way.'}</li>

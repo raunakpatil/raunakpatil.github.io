@@ -86,7 +86,7 @@
 /* the "Tested by Raunak" mark on a card (only where data/tools.json gives a test date) */
 .tool-tested { padding: 3px 9px; border-radius: 999px; background: #e9f9ee; color: #156c34; font-size: 11px; font-weight: 500; white-space: nowrap; box-shadow: 0 0 0 1px rgba(21, 108, 52, .15); }
 /* How Radar tests tools */
-.pg-prose { max-width: 78ch; margin: 18px 10px 0; padding: 26px 30px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.pg-prose { max-width: 78ch; margin: 18px 10px 0; padding: 26px 30px; border-radius: var(--radius); background: #fafafa; box-shadow: 0 0 0 1px rgba(0, 0, 0, .05); font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
 .pg-prose h2 { margin: 22px 0 8px; font-size: 18px; color: #111; }
 .pg-prose h2:first-child { margin-top: 0; }
 .pg-prose ul { margin: 0; padding-left: 20px; }
