@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { isExcluded } from './excluded-tools.mjs';
+import { signup, submitForm } from './radar-cta.mjs';
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
 const read = (p, d) => { try { return JSON.parse(readFileSync(at(p), 'utf8')); } catch { return d; } };
@@ -327,6 +328,7 @@ function page({ path, title, desc, body, ld = [], trail, prio = 0.6 }) {
     <section class="tl pg-body">
       ${c.html}
       ${body}
+      ${signup()}
       <p class="tl-foot">Built with ${HEART} by Raunak Patil · updated ${esc(day(TODAY))}</p>
     </section>
   </main>
@@ -584,6 +586,7 @@ function hub() {
       </div>
       ${sec('Alternatives', 'to the Top 50')}
       <nav class="chips pg-chips">${[...altOf].map(([t, p]) => `<a class="chip" href="${p}">${esc(t.n)} alternatives</a>`).join('')}</nav>
+      ${submitForm(CATS)}
       ${more('/radar', `Search all ${fmt(all.length)} on Radar`)}`,
   });
 }

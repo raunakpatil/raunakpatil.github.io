@@ -2,7 +2,7 @@
 // Workers AI (free daily allowance). It only knows what's in facts.js, which is generated from js/data.js.
 import { FACTS } from './facts.js';
 import { buildFeed } from './feed.js';
-import { collect, logChat, admin, affiliatesPublic } from './analytics.js';
+import { collect, logChat, admin, affiliatesPublic, submitTool } from './analytics.js';
 
 const MODEL = '@cf/qwen/qwen3-30b-a3b-fp8';   // 30B mixture-of-experts, ~3B active: smart, but priced like a 3B model
 const ALLOWED = ['https://raunakpatil.com', 'https://www.raunakpatil.com', 'http://127.0.0.1:5173', 'http://localhost:5173'];
@@ -581,6 +581,15 @@ export default {
     }
     // Radar's affiliate links (set in HQ): read by every visitor's Radar, so open to all
     if (request.method === 'GET' && path === '/aff') return affiliatesPublic(env, cors, json).catch(() => json({ links: {} }, 200, cors));
+    // Radar's submit-a-tool form (/ai-tools/): from the site only, a few a minute per visitor
+    if (request.method === 'POST' && path === '/submit') {
+      if (!ALLOWED.includes(origin)) return json({ error: 'forbidden' }, 403, cors);
+      if (env.LIMITER) {
+        const { success } = await env.LIMITER.limit({ key: `submit:${request.headers.get('CF-Connecting-IP') || 'anon'}` });
+        if (!success) return json({ error: 'Too many at once, please wait a minute' }, 429, cors);
+      }
+      return submitTool(request, env, cors, json).catch(() => json({ error: 'Something went wrong' }, 500, cors));
+    }
     if (path.startsWith('/admin/')) {
       if (!ALLOWED.includes(origin)) return json({ error: 'forbidden' }, 403, cors);
       return admin(request, env, ctx, cors, json, { generate });

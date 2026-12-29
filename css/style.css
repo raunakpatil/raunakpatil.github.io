@@ -2039,3 +2039,34 @@ a.tool-go::after { content: ""; position: absolute; inset: -8px; }   /* (a bigge
   .tool-back dl div { grid-template-columns: 84px minmax(0, 1fr); }
   .tool.cat .tool-icon { grid-row: 1 / span 3; }
 }
+
+/* ---------- Radar: the email signup line and the submit-a-tool form (scripts/radar-cta.mjs) ---------- */
+.rd-signup {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 34px 10px 0; padding: 16px 20px;
+  border-radius: var(--radius); background: var(--surface); box-shadow: var(--neu-out-sm);
+}
+.rd-signup-line { flex: 1 1 300px; margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.rd-signup-line b { font-weight: 500; color: var(--ink); }
+.rd-signup-form { flex: 1 1 320px; min-width: 0; }
+.rd-signup-form iframe { display: block; max-width: 100%; border: 0; }
+.rd-submit { margin-top: 10px; }
+.rd-form {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; max-width: 760px; margin: 16px 10px 0;
+  padding: 18px 20px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--neu-out-sm);
+}
+.rd-form label { display: flex; flex-direction: column; gap: 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #9a9a9a; }
+.rd-form input, .rd-form select {
+  height: 42px; padding: 0 14px; border: 0; border-radius: 12px; outline: 0; background: var(--bg); box-shadow: var(--neu-in-sm);
+  font: inherit; font-family: var(--font); font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink);
+}
+.rd-form input:focus-visible, .rd-form select:focus-visible { box-shadow: var(--neu-in-sm), 0 0 0 2px #111; }
+.rd-form .rd-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rd-form .rd-go { grid-column: 1 / -1; width: fit-content; margin: 4px 0 0; cursor: pointer; }
+.rd-go:disabled { opacity: .5; cursor: default; }
+.rd-msg { grid-column: 1 / -1; min-height: 1.4em; margin: 0; font-size: 14px; color: var(--ink-2); }
+.rd-form.sent .rd-msg { color: var(--ink); }
+.rd-fine { margin: 10px 10px 0; font-size: 12.5px; color: #9a9a9a; }
+@media (max-width: 640px) {
+  .rd-form { grid-template-columns: minmax(0, 1fr); }
+  .rd-signup { padding: 14px 16px; }
+}

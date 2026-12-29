@@ -527,9 +527,30 @@ VIEWS.radar = (d) => {
     card('s4', 'grid', 'Filters & views', bars(R.filters.map((r) => ({ k: esc(r.label), n: r.n })), { color: 'var(--amber)', max: 12 })),
     card('s8', 'book', 'Headlines read', bars(R.news.map((r) => ({ k: esc(r.label), n: r.n, sub: esc(r.source || '') })), { color: 'var(--violet)', max: 12 })),
     card('s4', 'radar', 'Trending models opened', bars(R.models.map((r) => ({ k: esc(r.label), n: r.n })), { color: 'var(--mint)', max: 12 })),
+    card('s12', 'out', 'Tools submitted', '<div id="sub-list"><p class="empty">Loading…</p></div>', 'from the form on /ai-tools'),
   ].join('');
 };
-AFTER.radar = (v) => bindRows(v);
+// Tools makers sent in through Radar's form (POST /submit): newest waiting first. Mark each Listed once it's added to
+// data/tools.json (then send the maker the "you're listed" email with its page and badge), or Declined.
+AFTER.radar = (v) => {
+  bindRows(v);
+  const list = $('#sub-list', v);
+  const SUB = { new: 'Waiting', listed: 'Listed', declined: 'Declined' };
+  const draw = (rows) => {
+    list.innerHTML = !rows.length ? empty('Nothing submitted yet.') : `<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Category</th><th>Maker</th><th>Sent</th><th>Status</th><th></th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ↗</a><br><span class="m">${esc(host(r.url))}</span></td>
+        <td>${esc(r.cat)}</td><td><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></td><td>${ago(r.ts)} ${flag(r.country)}</td><td>${SUB[r.status] || esc(r.status)}</td>
+        <td>${['listed', 'declined', 'new'].filter((s) => s !== r.status).map((s) => `<button type="button" class="pill" data-sub="${r.id}" data-to="${s}">${s === 'new' ? 'Undo' : SUB[s]}</button>`).join(' ')}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  };
+  list.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-sub]');
+    if (!b) return;
+    b.disabled = true;
+    try { draw((await api('/admin/submissions/status', { method: 'POST', body: JSON.stringify({ id: +b.dataset.sub, status: b.dataset.to }) })).submissions); } catch (err) { alert(err.message); b.disabled = false; }
+  });
+  api('/admin/submissions').then((j) => draw(j.submissions || [])).catch((err) => { list.innerHTML = empty(`Couldn’t load: ${err.message}`); });
+};
 
 // ---------- Affiliate links: Radar's cards that go through Raunak's affiliate links ----------
 // Every tool on Radar has a key (pick:Runway, gh:owner/repo, hf:owner/space, ph:slug); a link set here for a key replaces
@@ -758,6 +779,12 @@ function demoApi(path, opts = {}) {
     return Promise.resolve(D.stats(days));
   }
   if (path.startsWith('/admin/visitor')) return Promise.resolve(D.visitor(new URLSearchParams(path.split('?')[1]).get('vid')));
+  if (path.startsWith('/admin/submissions')) {
+    const L = (demoApi.sub ||= [{ id: 1, ts: Date.now() - 3 * 36e5, name: 'Clipwise', url: 'https://example.com/clipwise', cat: 'video', email: 'maker@example.com', country: 'DE', status: 'new' }]);
+    const b = opts.body ? JSON.parse(opts.body) : null;
+    if (b) L.forEach((x) => { if (x.id === b.id) x.status = b.status; });
+    return Promise.resolve({ submissions: L });
+  }
   if (path.startsWith('/admin/affiliates')) {
     const A = (demoApi.aff ||= [{ key: 'pick:Runway', name: 'Runway', url: 'https://runwayml.com/?via=raunak', cta: 'Try Runway free', updated: Date.now(), clicks: 41, clicks30: 17, views30: 63 }]);
     const b = opts.body ? JSON.parse(opts.body) : null;

@@ -3,6 +3,7 @@
 // - POST /t        the site's beacon (js/track.js): a batch of events from one visitor's tab
 // - chats          written by the worker itself as Ronie answers (logChat), so the transcripts are complete
 // - GET /admin/*   the dashboard's reads, behind the ADMIN_TOKEN secret (Authorization: Bearer …)
+// - POST /submit   Radar's submit-a-tool form (/ai-tools/#submit-a-tool): a maker's tool, waiting for Raunak in HQ → Radar
 // Visitors' IP addresses are never stored: only the city, region and country Cloudflare reads from them, and the
 // network's name (e.g. a company's or a university's).
 
@@ -24,6 +25,9 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS ch_vid ON chats (vid, ts)`,
   // Radar's affiliate links, set in HQ: a tool (by its Radar key, e.g. "pick:Runway") and where its links go instead
   `CREATE TABLE IF NOT EXISTS affiliates (key TEXT PRIMARY KEY, name TEXT, url TEXT NOT NULL, cta TEXT, updated INTEGER)`,
+  // tools makers send in through Radar's form; status: new, listed or declined (set in HQ)
+  `CREATE TABLE IF NOT EXISTS submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, name TEXT, url TEXT, cat TEXT, email TEXT, country TEXT, status TEXT DEFAULT 'new', updated INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS sub_ts ON submissions (ts)`,
 ];
 // (the tables make themselves the first time they're needed, once per worker instance: no migration step)
 let ready = null;
@@ -165,6 +169,13 @@ export async function admin(request, env, ctx, cors, json, tools) {
       affMemo = null;
       return json(await affiliateList(env), 200, cors);
     }
+    if (request.method === 'GET' && path === 'submissions') return json(await submissionList(env), 200, cors);
+    if (request.method === 'POST' && path === 'submissions/status') {
+      const b = await request.json();
+      if (!Number.isInteger(b.id) || !['new', 'listed', 'declined'].includes(b.status)) return json({ error: 'bad request' }, 400, cors);
+      await env.DB.prepare(`UPDATE submissions SET status = ?, updated = ? WHERE id = ?`).bind(b.status, Date.now(), b.id).run();
+      return json(await submissionList(env), 200, cors);
+    }
     if (request.method === 'POST' && path === 'note') {
       const b = await request.json();
       if (!ID.test(b.vid || '')) return json({ error: 'bad request' }, 400, cors);
@@ -285,6 +296,38 @@ export async function affiliatesPublic(env, cors, json) {
     affMemo = { until: Date.now() + 6e4, body: JSON.stringify({ links: Object.fromEntries(rows.map((r) => [r.key, { u: r.url, cta: r.cta || null }])) }) };
   }
   return new Response(affMemo.body, { headers: { ...headers, 'Content-Type': 'application/json' } });
+}
+
+// ---------- tools submitted through Radar's form ----------
+// The form (scripts/radar-cta.mjs) posts JSON when its script runs, or a plain form post when it doesn't; then the
+// browser is sent back to the form with ?submitted=1. A filled-in hidden "website" field means a bot: it's told all is
+// well and nothing is kept. The same link sent twice while the first still waits is kept once.
+const SUBMIT_BACK = 'https://raunakpatil.com/ai-tools/?submitted=1#submit-a-tool';
+export async function submitTool(request, env, cors, json) {
+  const form = !/application\/json/i.test(request.headers.get('Content-Type') || '');
+  const answer = (body, status) => (form && status < 300 ? Response.redirect(SUBMIT_BACK, 303) : json(body, status, cors));
+  let b;
+  try { b = form ? Object.fromEntries(await request.formData()) : await request.json(); } catch { return answer({ error: 'bad request' }, 400); }
+  if (!b || typeof b !== 'object') return answer({ error: 'bad request' }, 400);
+  if (str(b.website, 200)) return answer({ ok: true }, 200);
+  const name = str(b.name, 80), cat = str(b.cat, 30), email = str(b.email, 120);
+  let url = str(b.url, 300);
+  try { const u = new URL(url); if (!/^https?:$/.test(u.protocol)) throw 0; u.hash = ''; url = u.href; } catch { return answer({ error: 'The link should start with https://' }, 400); }
+  if (!name) return answer({ error: 'Please give the tool\'s name' }, 400);
+  if (!cat || !/^[a-z0-9-]+$/.test(cat)) return answer({ error: 'Please choose a category' }, 400);
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return answer({ error: 'Please give an email address we can reply to' }, 400);
+  if (!env.DB) return answer({ error: 'Submissions are closed for a moment' }, 503);
+  await schema(env);
+  const waiting = await env.DB.prepare(`SELECT id FROM submissions WHERE url = ? AND status = 'new'`).bind(url).first();
+  if (!waiting) {
+    await env.DB.prepare(`INSERT INTO submissions (ts, name, url, cat, email, country, status) VALUES (?, ?, ?, ?, ?, ?, 'new')`)
+      .bind(Date.now(), name, url, cat, email, str((request.cf || {}).country, 2)).run();
+  }
+  return answer({ ok: true }, 200);
+}
+async function submissionList(env) {
+  const rows = await all(env, `SELECT id, ts, name, url, cat, email, country, status, updated FROM submissions ORDER BY (status = 'new') DESC, ts DESC LIMIT 300`);
+  return { submissions: rows };
 }
 
 async function live(env) {

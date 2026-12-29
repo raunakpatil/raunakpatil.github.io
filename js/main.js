@@ -260,7 +260,13 @@
   // While Ronie loads: his spec sheet comes alive — SYNC drifts up, BOOT is the real download %, the CORE bar fills
   // with it, the status line follows the boot log, and the waveforms and the spectrum play. Once he's loaded the
   // sheet is hidden (assistant.js) and this stops.
+  // On /radar, Ronie's spec sheet waits in a <template data-later> (scripts/build-radar-page.mjs) so that page reads as
+  // Radar; it's put back here the moment Ronie is opened (or warmed) from there. On every other page there's none.
+  function unpackLater(root) {
+    if (root) root.querySelectorAll('template[data-later]').forEach((t) => t.replaceWith(t.content));
+  }
   function bootScreen() {
+    unpackLater(document.getElementById('rai-loading'));
     const box = document.getElementById('rai-loading');
     const pctEl = document.getElementById('rai-load-pct');
     if (!box || !pctEl || bootRunning || box.hidden) return;
@@ -430,6 +436,7 @@
       if (r === 'radar') loadRadar();
       const v = $(`.view[data-view="${r}"]`);
       if (!v) return;
+      unpackLater(v);
       $$('[data-src]', v).forEach((n) => { n.src = n.dataset.src; n.removeAttribute('data-src'); });
       $$('[data-href]', v).forEach((n) => { n.setAttribute('href', n.dataset.href); n.removeAttribute('data-href'); });
       $$('img[loading="lazy"]', v).forEach((n) => { n.loading = 'eager'; });
