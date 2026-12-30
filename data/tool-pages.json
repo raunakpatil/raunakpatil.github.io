@@ -2556,6 +2556,11 @@
    "n": "Image to Music v2",
    "c": "music"
   },
+  "image-to-music-v2-hugging-face": {
+   "k": "hf:fffiloni/image-to-music-v2",
+   "n": "Image to Music v2",
+   "c": "music"
+  },
   "imageeditpro": {
    "k": "hf:Selfit/ImageEditPro",
    "n": "ImageEditPro",
@@ -3896,6 +3901,11 @@
    "n": "OpenArt One-Click Video Story",
    "c": "video"
   },
+  "openbot": {
+   "k": "gh:openbot-hub/openbot",
+   "n": "openbot",
+   "c": "code"
+  },
   "openclaude": {
    "k": "gh:Twigpine/openclaude",
    "n": "openclaude",
@@ -4555,6 +4565,11 @@
    "k": "pick:Recraft",
    "n": "Recraft",
    "c": "image"
+  },
+  "redoc": {
+   "k": "gh:Redocly/redoc",
+   "n": "redoc",
+   "c": "agents"
   },
   "reflect": {
    "k": "pick:Reflect",
