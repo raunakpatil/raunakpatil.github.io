@@ -1,11 +1,10 @@
 {
  "note": "Radar's pick on /ai-tools/new-today, chosen by scripts/auto-pick.mjs in the daily refresh and shown when Raunak has set none (data/pick.json). \"on\": false stops it. \"history\" is every tool picked so far, so none comes twice.",
  "on": true,
- "date": "2026-12-30",
- "key": "gh:andrew-babo/gflow4ai",
- "tool": "gflow4ai",
- "why": "In the maker's words: \"GFlow for AI Agents, a free, open-source Windows studio that lets Claude, ChatGPT.\" Free and open source, with 2,095 GitHub stars since 29 December.",
- "hidden": true,
+ "date": "",
+ "key": "",
+ "tool": "",
+ "why": "",
  "history": [
   {
    "date": "2026-12-30",

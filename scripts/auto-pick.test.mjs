@@ -51,6 +51,16 @@ test('traps, brand-new accounts and pages that do not open are passed over', asy
   assert.match(await look(t, { read: async () => { throw new Error('404'); } }), /didn't open/);
   assert.equal(await look(t, { read: pages() }), '');
 });
+test('the first live pick, Dec 30, would not get through again', async () => {
+  const d = 'GFlow for AI Agents, a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.';
+  assert.ok(!/ChatGPT\.$/.test(quote(d)));
+  assert.equal(quote(d + ' And more words after it, one, two, three', '', 120), '');
+  assert.ok(unfit(d));
+  assert.equal(why(data(repo('a/b', GOOD, { rel: '2026-12-27' }))), 'too young to judge');
+  assert.equal(why(data(repo('a/b', GOOD, { pop: 2095, more: { forks: 53 } }))), 'stars without forks');
+  const t = { src: 'gh', id: 'a/b', by: 'a' };
+  for (const s of ['Google may restrict accounts that use automation.', 'Choose More info, then Run anyway.', 'It removes only the visible Gemini mark.']) assert.match(await look(t, { read: pages(`${README} ${s}`) }), /its page says/);
+});
 test('nothing good enough means no pick', async () => {
   assert.equal((await choose(data(repo('a/b', 'Bare-metal CUDA inference kernel for MoE checkpoints in C++20.', { rise: 5 })), { read: pages() })).pick, null);
 });

@@ -22,6 +22,8 @@ import { isExcluded } from './excluded-tools.mjs';
 export const SETTINGS = {
   minScore: 5.5,       // below this, no pick
   maxAge: 75,          // days since release: older ones are only new to Radar
+  minAge: 5,           // a GitHub project this young has stars nobody can judge yet; it's still in the week's running later
+  minForks: 0.04,      // forks for each star: real projects have about one in ten, bought stars come alone
   sameCategory: 3,     // a category in the last this-many picks counts against a tool
   sameMaker: 60,       // days before the same maker can be picked again
   minLikes: 60,        // a Hugging Face Space needs this many likes (Radar lists them from 40)
@@ -36,7 +38,7 @@ const words = (n) => String(n).replace(/[-_./]+/g, ' ').replace(/([a-z])([A-Z])/
 const UNFIT = [
   ['people search or face search', /\b(face|person|people|photo)[- ]?(search|finder|lookup|look-up)|reverse (face|image|phone)|find (a|any) person|facial recognition|\bosint\b|background check|\bdox/i],
   ['spying or evading', /anonym(ous|ously)|\b(stalk\w*|spy\w*|track (someone|anyone)|surveil\w*|stealth|undetect\w*|anti-?detect|fingerprint browser|bypass\w*|unlock\w*|unblock\w*|evad\w*|humaniz\w*|captcha\w*|prox(y|ies)|vpn|clash|mihomo|v2ray)\b/i],
-  ['account or paywall tricks', /free (chat ?gpt|gpt|claude|gemini|openai)[\w -]*\bapi|gpt ?2 ?api|\b((multiple|multi|shared|switch\w*|manag\w*) ([\w-]+ ){0,4}accounts?|accounts? (switch\w*|pool|safety|manager)|recharge|top-?up|resell\w*|leak(ed|s)?|system prompts?|api key pool|reverse[- ]?engineer\w*|decompil\w*|pirat\w*|watermark\w*)\b/i],
+  ['account or paywall tricks', /free (chat ?gpt|gpt|claude|gemini|openai)[\w -]*\bapi|gpt ?2 ?api|\b((multiple|multi|shared|switch\w*|manag\w*) ([\w-]+ ){0,4}accounts?|your (own )?([\w-]+ ){0,3}accounts|accounts? (switch\w*|pool|safety|manager)|recharge|top-?up|resell\w*|leak(ed|s)?|system prompts?|api key pool|reverse[- ]?engineer\w*|decompil\w*|pirat\w*|watermark\w*)\b/i],
   ['security attack tools', /\b(pentest\w*|penetration test\w*|exploit\w*|hack(ing|er|ers)?|bug bount\w*|red[- ]?team\w*|malware|phishing|payloads?)\b/i],
   ['scraping, ripping or bulk outreach', /\b((media|video|music|youtube|tiktok|instagram) (downloader|ripper)|download(er|s)? (videos?|music) from|scrap(e|er|ers|ing)|crawl\w*|lead (finder|gen\w*)|cold (email|call|outreach)\w*|outreach|mass (dm|email)\w*|auto-?(apply|post|dm|comment)\w*|growth hack\w*|influencer campaign\w*|fire your)\b/i],
   ['money, health or legal advice', /\b(trad(e|es|ing|er)|invest\w*|stocks?|fund(s|ing|raising)? ?(it|network)?|forex|loans?|finance|financial|medical|clinical|diagnos\w*|therap\w*|drugs?|legal advice|lawyer|crispr|weapons?)\b/i],
@@ -58,7 +60,7 @@ const TRY = /\b(desktop|macos|mac|windows|linux|android|iphone|ipad|ios|phone|br
 // (what people come to Radar for)
 const MAKES = /\b(video|videos|image|images|photos?|music|songs?|voice|speech|transcri\w*|translat\w*|subtitles?|captions?|podcasts?|slides?|pdfs?|documents?|notes?|email|meetings?|tasks?|calendar|3d|design\w*|animat\w*|draw\w*|websites?|sites?|decks?|canvas|games?|screen|spreadsheets?|study|learn)\b/gi;
 // (written for people who build models and agent plumbing)
-const PLUMBING = /\b(sdk|cuda|gguf|vram|moe|quant\w*|lora|loras|distill\w*|dmd|t2v|i2v|t2i|inference|post-training|pre-?training|rl|rlhf|reinforcement|harness\w*|orchestrat\w*|framework|middleware|gateway|router|observability|opentelemetry|rbac|oidc|jwt|schema|ontology|worktrees?|ci|yaml|json|grpc|webassembly|wasm|b-?rep|c\+\+\d*|rust|kubernetes|k8s|checkpoint\w*|kernel|vae|webgpu|monocular|depth|gaussian|splats?|unposed|heuristic|steps?|\d+b|leaderboard|eval\w*|agent skill|skills?|plugin|mcp|cli|tokens?)\b/gi;
+const PLUMBING = /\b(sdk|cuda|gguf|vram|moe|quant\w*|lora|loras|distill\w*|dmd|t2v|i2v|t2i|inference|post-training|pre-?training|rl|rlhf|reinforcement|harness\w*|orchestrat\w*|framework|middleware|gateway|router|observability|opentelemetry|rbac|oidc|jwt|schema|ontology|worktrees?|ci|yaml|json|grpc|webassembly|wasm|b-?rep|c\+\+\d*|rust|kubernetes|k8s|checkpoint\w*|kernel|vae|webgpu|monocular|depth|gaussian|splats?|unposed|heuristic|steps?|\d+b|tok\/s|vulkan|webassembly|leaderboard|eval\w*|agent skill|skills?|plugin|mcp|cli|tokens?)\b/gi;
 const HYPE = /#1\b|\b(best|ultimate|world'?s first|revolutionary|next-gen\w*|cheapest|insane|10x|viral|game-?chang\w*|\d+% free)\b/gi;
 const count = (s, re) => new Set((s.match(re) || []).map((w) => w.toLowerCase())).size;
 
@@ -91,16 +93,17 @@ export function score(t, { recentCats = [], recentSaid = [] } = {}) {
 /* ---------- the line ---------- */
 // The maker's words, as plain text: no emoji, markup, links, handles or hashtags, and only sentences that end.
 // (build-seo-pages escapes it for the page like any other text)
-// (a sentence too long to quote whole ends at a colon, a bracket or a semicolon if it can, else at its last comma)
+// (a sentence too long to quote whole ends at a colon, a bracket or a semicolon, or at a comma that starts a new clause;
+// never at one inside a list, which would leave "lets Claude, ChatGPT.")
 const clause = (s, max) => {
   const x = s.slice(0, max);
-  const at = [/[:;](?=\s)|\s\(/g, /,(?=\s)/g].map((re) => [...x.matchAll(re)].map((m) => m.index).filter((i) => i >= 40).pop()).find((i) => i);
+  const at = [/[:;](?=\s)|\s\(/g, /,(?=\s(?:with|so|which|where|while|without|powered|built|using|including|plus|then|no)\b)/g].map((re) => [...x.matchAll(re)].map((m) => m.index).filter((i) => i >= 30).pop()).find((i) => i);
   const kept = at ? x.slice(0, at) : '';
   const open = kept.lastIndexOf('(');
   const whole = (open > kept.lastIndexOf(')') ? kept.slice(0, open) : kept).trim();
   return whole.length >= 30 ? `${whole}.` : '';
 };
-export function quote(desc, name = '', max = 165) {
+export function quote(desc, name = '', max = 185) {
   let s = String(desc || '')
     .replace(/<[^>]*>/g, ' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/:[a-z0-9_+-]+:/g, ' ').replace(/[#~<>](?!\d)|[*_`|{}\\]+/g, ' ')
@@ -179,8 +182,8 @@ export function candidates({ catalog, state, day, history = [], hand = '', setti
       : notEnglish(`${t.name} ${t.full}`) ? 'not in English'
       : unfit(text, opening) || (t.quote.length < 25 ? 'no clear description'
       : t.src === 'gh' && t.known && !OPEN.test(t.license) ? 'no open-source licence'
-      // (real projects are forked as they're starred; bought stars come alone)
-      : t.src === 'gh' && t.known && t.forks < t.pop * 0.015 ? 'stars without forks'
+      : t.src === 'gh' && t.age < settings.minAge ? 'too young to judge'
+      : t.src === 'gh' && t.known && !(t.forks >= t.pop * settings.minForks) ? 'stars without forks'
       : t.src === 'gh' && t.known && t.pushed && daysBetween(t.pushed, day) > 30 ? 'gone quiet' : '');
     if (why) { dropped.push({ ...t, why }); continue; }
     const s = score({ ...t, desc: t.full }, { recentCats, recentSaid });
@@ -196,6 +199,8 @@ export function candidates({ catalog, state, day, history = [], hand = '', setti
 const WARNS = /\bpre-?alpha\b|\bearly (release|preview|access|stage)\b|\b(early|pre-?|still in|currently in) ?(alpha|development)\b|\balpha (software|release|version|stage)\b|work in progress|under (heavy|active) development|not (yet )?(ready for|intended for|recommended for) (production|general|daily|real)|do not use|proof of concept|no longer maintained|unmaintained|deprecated|has moved to|\bexpect (bugs|breaking changes|things to break)\b/i;
 // (how look-alike and booby-trapped repositories talk)
 const TRAP = /(disable|turn off|pause) (your |the )?(antivirus|anti-virus|windows defender|defender|firewall)|(archive|zip|rar|extract\w*) password|password (for|to) (the )?(archive|zip|rar)|\b(mediafire\.com|mega\.nz|anonfiles|gofile\.io)\b|cracked|keygen|activation key|\bairdrop\b|connect your wallet/i;
+// (what could cost someone their account, or has them click past their computer's own warning)
+const RISKS = /(restrict|ban|suspend|block|terminat|disabl)\w* (your |the |an? )?([\w-]+ )?accounts?|accounts? (can|could|may|might|will) (be|get) (restrict|bann|suspend|block|terminat|disabl)\w*|(violat\w*|against|breach\w*) [^.]{0,40}\bterms\b|risk of (a |getting )?ban|\bprox(y|ies) (per|for each)|per-(profile|account) prox|remov\w* [^.]{0,40}\b(watermark|(gemini|sora|veo) (mark|logo))|watermark remov|run anyway/i;
 const readText = async (url, headers = {}) => {
   const r = await fetch(url, { headers: { 'User-Agent': 'raunakpatil.com radar', ...headers }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`${r.status}`);
@@ -218,7 +223,7 @@ export async function look(t, { token = process.env.GITHUB_TOKEN || '', read = r
   if (t.src === 'gh' && notEnglish(text.slice(0, 400)) && (text.slice(0, 3000).match(/\p{Script=Latin}/gu) || []).length < 1200) return 'page not in English';
   const warns = text.slice(0, 12000).match(WARNS);
   if (warns) return `its own page says "${warns[0].replace(/\s+/g, ' ')}"`;
-  const trap = text.match(TRAP);
+  const trap = text.match(TRAP) || text.match(RISKS);
   if (trap) return `its page says "${trap[0]}"`;
   if (t.src === 'gh') {
     // (a brand-new account with one person's commits and a thousand stars is how fake projects look)
