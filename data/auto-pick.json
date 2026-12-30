@@ -5,6 +5,7 @@
  "key": "gh:andrew-babo/gflow4ai",
  "tool": "gflow4ai",
  "why": "In the maker's words: \"GFlow for AI Agents, a free, open-source Windows studio that lets Claude, ChatGPT.\" Free and open source, with 2,095 GitHub stars since 29 December.",
+ "hidden": true,
  "history": [
   {
    "date": "2026-12-30",
