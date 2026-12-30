@@ -103,8 +103,7 @@ const clause = (s, max) => {
 export function quote(desc, name = '', max = 165) {
   let s = String(desc || '')
     .replace(/<[^>]*>/g, ' ').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<\s*(?=\d)/g, 'under ').replace(/>\s*(?=\d)/g, 'over ').replace(/~\s*(?=\d)/g, 'about ')
-    .replace(/:[a-z0-9_+-]+:/g, ' ').replace(/#(?!\d)|[*_`|~<>{}\\]+/g, ' ')
+    .replace(/:[a-z0-9_+-]+:/g, ' ').replace(/[#~<>](?!\d)|[*_`|{}\\]+/g, ' ')
     .replace(/[\p{Extended_Pictographic}\u200d\ufe0f\u2300-\u23ff\u2500-\u2bff]/gu, ' ')
     .replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, ' ')
     .replace(/[\u201c\u201d"\u00ab\u00bb]/g, "'").replace(/\s*[\u2014\u2013]\s*/g, ', ')
@@ -124,6 +123,8 @@ export function quote(desc, name = '', max = 165) {
       break;
     }
     if (link.test(one)) { if (out) break; continue; }
+    // (once it's said what the tool is, a sentence on how it's built adds nothing)
+    if (out.length >= 30 && count(one, PLUMBING)) break;
     const more = `${out}${out ? ' ' : ''}${one}${/[.!?]$/.test(one) ? '' : '.'}`;
     if (more.length > max) {
       if (!out) out = clause(one, max);

@@ -56,7 +56,8 @@ test('nothing good enough means no pick', async () => {
 });
 test('the quote is plain text, keeps what numbers mean, and never carries a link', () => {
   assert.equal(quote('🚀 **Notely**: turns talk into notes. Join us at https://discord.gg/x', 'Notely'), 'Turns talk into notes.');
-  assert.equal(quote('<img src=x onerror=alert(1)>A small app for notes. ~30 MB, <6 ms to open.'), 'A small app for notes. about 30 MB, under 6 ms to open.');
+  assert.equal(quote('<img src=x onerror=alert(1)>A small app for notes. ~30 MB, <6 ms to open.'), 'A small app for notes. ~30 MB, <6 ms to open.');
+  assert.equal(quote('Give your AI agent a real phone. Turn a spare Android into a remote MCP server.'), 'Give your AI agent a real phone.');
   assert.equal(quote('Records your screen and writes a guide (steps, pictures and captions for every click you make in…'), 'Records your screen and writes a guide.');
   assert.ok(!/["<>]/.test(quote('A "smart" <b>editor</b> for long documents and notes.')));
 });
