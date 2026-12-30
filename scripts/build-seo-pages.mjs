@@ -490,12 +490,13 @@ page({
       ${more('/radar?view=new', 'Open the new releases on Radar')}`,
 });
 
-// ---------- New on Radar today: what the daily refresh added, with Raunak's pick on top ----------
+// ---------- New on Radar today: what the daily refresh added, with the pick of the day on top ----------
 // The day each catalogue entry joined Radar is in data/catalog-state.json (written by scripts/build-catalog.mjs). The
 // page lists the newest day's additions (today's, once the daily refresh has run) and the rest of the week under them.
 // Raunak's pick is data/pick.json: { "date": "YYYY-MM-DD", "tool": "<a tool's name on Radar>", "why": "<two lines>" },
 // set from the "Set Raunak's pick" Action (or by editing the file); it shows for a week from its date, then the slot
-// stays empty until the next one.
+// stays empty until the next one. When he has none up, Radar's own takes the slot: data/auto-pick.json, chosen in the
+// daily refresh by scripts/auto-pick.mjs, and labelled "Radar's pick", since he hasn't tried those himself.
 const STATE = read('data/catalog-state.json', { joined: {} });
 const joined = (t) => STATE.joined?.[keyFor(t)] || '';
 const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d);
@@ -506,34 +507,38 @@ const byPop = (a, b) => b.pop - a.pop;
 const newest = added.filter((t) => joined(t) === lastDay).sort(byPop);
 const week = added.filter((t) => joined(t) !== lastDay && lastDay && daysAgo(joined(t)) <= 7).sort((a, b) => joined(b).localeCompare(joined(a)) || byPop(a, b));
 const shortDay = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-const PICK = (() => {
-  const p = read('data/pick.json', {});
-  if (!p.tool || !isDay(p.date || '')) return null;
+const pickFrom = (file, by) => {
+  const p = read(file, {});
+  if (!p.tool || p.hidden || !isDay(p.date || '')) return null;
   const want = norm(p.tool);
-  const t = all.find((x) => norm(x.n) === want) || all.find((x) => x.u.replace(/\/$/, '').toLowerCase() === String(p.tool).replace(/\/$/, '').toLowerCase());
-  if (!t) { console.warn(`data/pick.json: no tool on Radar called "${p.tool}"; the pick is left out`); return null; }
+  // (an automatic pick is matched by its exact source, so a namesake never stands in for it)
+  const t = p.key ? all.find((x) => keyFor(x) === p.key) : all.find((x) => norm(x.n) === want) || all.find((x) => x.u.replace(/\/$/, '').toLowerCase() === String(p.tool).replace(/\/$/, '').toLowerCase());
+  if (!t) { console.warn(`${file}: no tool on Radar called "${p.tool}"; the pick is left out`); return null; }
   const age = daysAgo(p.date);
   if (age < 0 || age > 7) return null;
-  return { t, date: p.date, why: undash(String(p.why || '').trim()) };
-})();
+  return { t, date: p.date, why: undash(String(p.why || '').trim()), by, auto: by === 'Radar' };
+};
+const PICK = pickFrom('data/pick.json', 'Raunak') || pickFrom('data/auto-pick.json', 'Radar');
+const PICK_NAME = PICK ? `${PICK.by}'s pick` : '';
 const TODAY_PATH = '/ai-tools/new-today';
 const lastWord = lastDay === TODAY ? 'today' : lastDay ? `on ${day(lastDay)}` : '';
-const pickBlock = PICK ? `${sec("Raunak's pick", esc(day(PICK.date)))}
+const pickBlock = PICK ? `${sec(PICK_NAME, esc(day(PICK.date)))}
       <div class="rd-pick">
         ${grid([PICK.t])}
         ${PICK.why ? `<p class="rd-pick-why">${esc(PICK.why)}</p>` : ''}
-      </div>` : '';
+      </div>${PICK.auto ? `
+      <p class="pg-sub rd-pick-how" style="margin-top:14px">Chosen automatically from the week's new tools, not tested by Raunak. <a href="${HOW}#pick-of-the-day">How the pick is made</a></p>` : ''}` : '';
 page({
   path: TODAY_PATH,
   title: `New on Radar today: AI tools added ${lastDay ? shortDay(lastDay) : 'this week'} | Radar`,
   desc: newest.length
-    ? `${newest.length} AI ${newest.length === 1 ? 'tool' : 'tools'} added to Radar ${lastWord}, from GitHub, Hugging Face and Product Hunt${PICK ? ", with Raunak's pick on top" : ''}. Among them: ${newest.slice(0, 3).map((t) => t.n).join(', ')}.`
-    : 'The AI tools added to Radar each day, from GitHub, Hugging Face and Product Hunt, with Raunak\'s pick of the day on top.',
+    ? `${newest.length} AI ${newest.length === 1 ? 'tool' : 'tools'} added to Radar ${lastWord}, from GitHub, Hugging Face and Product Hunt${PICK ? `, with ${PICK_NAME} on top` : ''}. Among them: ${newest.slice(0, 3).map((t) => t.n).join(', ')}.`
+    : 'The AI tools added to Radar each day, from GitHub, Hugging Face and Product Hunt, with a pick of the day on top.',
   trail: [HUB, AT, ['New on Radar today', TODAY_PATH]],
   prio: 0.9,
   ld: [itemList('New on Radar today', [...(PICK ? [PICK.t] : []), ...newest])],
   body: `${head('New on Radar <em>today</em>', '')}
-      ${intro(`Every morning Radar gathers the AI tools that are new on GitHub, Hugging Face and Product Hunt. These are the ones added ${esc(lastWord || 'most recently')}, most popular first${PICK ? ", under Raunak's pick" : ''}. For tools by release date, see <a href="/ai-tools/new-ai-tools">new AI tools</a>.`)}
+      ${intro(`Every morning Radar gathers the AI tools that are new on GitHub, Hugging Face and Product Hunt. These are the ones added ${esc(lastWord || 'most recently')}, most popular first${PICK ? `, under ${PICK_NAME}` : ''}. For tools by release date, see <a href="/ai-tools/new-ai-tools">new AI tools</a>.`)}
       <div class="tl-bar pg-bar">${searchBar()}</div>
       ${pickBlock}
       ${sec(lastDay === TODAY ? 'Added today' : lastDay ? `Added ${esc(day(lastDay))}` : 'Added today', newest.length ? `${newest.length} new` : 'nothing new yet')}
@@ -570,6 +575,8 @@ page({
         <p>Each one is listed once: a tool already hand-picked, or a second entry with the same name or description, is dropped. Lists, courses, templates and books are left out because they are not tools.</p>
         <h2>How tools are ranked</h2>
         <p>In every category, Raunak's picks come first, then the rest of the hand-picked tools in his order, then the gathered ones by their own popularity: GitHub stars, Hugging Face likes and Product Hunt upvotes, taken in turns so no one source crowds out the others. Raunak's own projects are listed among the hand-picked ones, never at the top.</p>
+        <h2 id="pick-of-the-day">The pick of the day</h2>
+        <p>The tool on top of <a href="${TODAY_PATH}">New on Radar today</a> is <b>Raunak's pick</b> when he chose it himself. On other days it is <b>Radar's pick</b>, chosen automatically from the past week's new tools by how fast each is rising, how new it is, whether anyone could use it, and how plainly it says what it does. Face search, spying, scraping, trading and unfinished tools are left out, and so is anything from the same maker as a recent pick. The line under it quotes the maker, and Raunak hasn't tested the tool, so look it over before you install it. If nothing is good enough, there is no new pick that day.</p>
         <h2>What is never listed</h2>
         <p>Adult content, "undress", face-swap and deepfake apps, cracks and cheats, gambling and crypto schemes, and spam tools.</p>
         <h2>Makers</h2>
@@ -680,13 +687,13 @@ function hub() {
     ld: [{ '@type': 'CollectionPage', name: 'Best AI Tools on the Radar', url: `${SITE}/ai-tools/` }],
     body: `${head('Best AI tools <em>on the Radar</em>', '')}
       ${intro(`${fmt(all.length)} AI tools: ${curated.length} hand-picked by Raunak, and the best of GitHub, Hugging Face and Product Hunt, updated every day. Pick a list, or search them all on <a href="/radar">Radar</a>.`)}
-      <p class="rd-today-link"><a class="tl-pill" href="${TODAY_PATH}"><b>New on Radar today</b>${newest.length ? ` · ${newest.length} added ${esc(lastDay === TODAY ? 'today' : shortDay(lastDay))}` : ''}${PICK ? " · Raunak's pick" : ''} →</a> <a class="rd-how" href="${HOW}">How Radar tests tools</a></p>
+      <p class="rd-today-link"><a class="tl-pill" href="${TODAY_PATH}"><b>New on Radar today</b>${newest.length ? ` · ${newest.length} added ${esc(lastDay === TODAY ? 'today' : shortDay(lastDay))}` : ''}${PICK ? ` · ${PICK_NAME}: ${esc(PICK.t.n)}` : ''} →</a> <a class="rd-how" href="${HOW}">How Radar tests tools</a></p>
       <div class="tl-bar pg-bar">${searchBar()}</div>
       ${catChips('hub')}
       ${sec('Lists', `for ${esc(MONTH)}`)}
       <div class="tl-grid">
       ${tile('/ai-tools/top-50', 'Top 50 AI tools', 'The fifty worth knowing right now, in Raunak\'s order.', top, '50')}
-      ${tile(TODAY_PATH, 'New on Radar today', "What the morning refresh added, with Raunak's pick on top.", PICK ? [PICK.t, ...newest] : newest, fmt(newest.length))}
+      ${tile(TODAY_PATH, 'New on Radar today', "What the morning refresh added, with a pick of the day on top.", PICK ? [PICK.t, ...newest] : newest, fmt(newest.length))}
       ${tile('/ai-tools/new-ai-tools', 'New AI tools', 'The latest releases from GitHub, Hugging Face and Product Hunt, newest first.', fresh, fmt(fresh.length))}
       ${tile('/ai-tools/free-ai-tools', 'Free AI tools', 'Free outright, with a free plan, or open source, by category.', freeCur, fmt(freeCur.length))}
       ${tile('/ai-tools/open-source-ai-tools', 'Open-source AI tools', 'The ones Raunak picked, and the most-starred on GitHub.', openCur, fmt(openCur.length + openGh.length))}

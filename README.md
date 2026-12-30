@@ -112,6 +112,14 @@ AI news, trending open models and a directory of AI tools. `radar.html` sends vi
   with **Raunak's pick** on top. Set the pick from the **Set Raunak's pick** Action (Actions tab, or the GitHub phone
   app: the tool's name on Radar and a line or two on why), or with `node scripts/set-pick.mjs "<tool>" "<why>"` and a
   rebuild; it's kept in `data/pick.json` and shows for a week from its date.
+- **Radar's pick** (automatic): on mornings when Raunak has no pick up, the Refresh Radar Action chooses one from the
+  past week's new tools (`scripts/auto-pick.mjs`, kept in `data/auto-pick.json`), labelled **Radar's pick**. It rules out
+  what a front page shouldn't recommend, scores the rest (rising, new, usable by anyone, plainly described, a change from
+  the last picks), then reads the best few's own project pages for warnings. The line under it quotes the maker and adds
+  the licence and star count; no model writes it. No tool comes twice, and if none is good enough the last pick stays for
+  its week. `node scripts/auto-pick.mjs --dry` shows the ranking without changing anything; `"on": false` in
+  `data/auto-pick.json` stops it; the **Set Raunak's pick** Action, left empty, hides the one that's up. Its tests:
+  `node --test scripts/auto-pick.test.mjs`.
 - **Tested by Raunak**: add `"tested": "YYYY-MM-DD"` (the day you last tried it) to a hand-picked tool in
   `data/tools.json` and its cards and page show the mark with that date, linking to **How Radar tests tools**
   (`/ai-tools/how-radar-tests`), which says what the mark means, where the gathered tools come from and how they rank.

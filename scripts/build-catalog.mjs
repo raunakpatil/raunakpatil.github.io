@@ -46,6 +46,9 @@ const tidy = (s, n = 140) => {
   return t.length > n ? `${t.slice(0, n - 1).replace(/\s+\S*$/, '')}…` : t;
 };
 
+// what the catalogue has no room for, kept a week for each newly joined tool, for the automatic pick (auto-pick.mjs)
+const details = new Map();
+
 /* ---------- GitHub ---------- */
 const TOPICS = ['llm', 'large-language-models', 'ai-agents', 'agents', 'generative-ai', 'chatgpt', 'openai', 'rag', 'llmops',
   'stable-diffusion', 'diffusion-models', 'text-to-speech', 'speech-recognition', 'text-to-image', 'text-to-video',
@@ -79,6 +82,7 @@ async function github() {
     if (!r.description || SKIP.test(text) || notTool(r.name, r.description)) continue;
     const name = r.name.replace(/[-_]+/g, (m) => (m === '_' ? ' ' : '-'));
     if (isExcluded({ name, url: r.homepage || '', slug: r.name, text: `${r.description || ''} ${r.homepage || ''}` })) continue;
+    details.set(`gh:${r.full_name}`, { desc: tidy(r.description, 400), license: r.license?.spdx_id || '', forks: r.forks_count, pushed: (r.pushed_at || '').slice(0, 10), topics: (r.topics || []).slice(0, 20) });
     out.push([name, r.full_name, tidy(r.description), r.stargazers_count, catOf(`${r.name} ${r.description}`, (r.topics || []).join(' '), 'build'), r.owner.id, (r.created_at || '').slice(0, 10)]);
   }
   return out.sort((a, b) => b[3] - a[3]);
@@ -223,10 +227,12 @@ const added = [...keep].filter((k) => state.joined[k] === today).length;
 for (const k of Object.keys(state.joined)) if (!keep.has(k)) delete state.joined[k];
 for (const k of Object.keys(state.pop)) if (!keep.has(k)) delete state.pop[k];
 
+state.fresh = Object.fromEntries([...details].filter(([k]) => keep.has(k) && days(state.joined[k]) < 7));
+
 // one entry to a line, so each run's change is a small diff
 const lines = (rows) => rows.map((r) => `    ${JSON.stringify(r)}`).join(',\n');
 writeFileSync(FILE, `{\n  "v": 3,\n  "updated": "${today}",\n  "gh": [\n${lines(repos)}\n  ],\n  "hf": [\n${lines(hf)}\n  ],\n  "ph": [\n${lines(ph)}\n  ]\n}\n`);
 const obj = (o) => Object.keys(o).sort().map((k) => `    ${JSON.stringify(k)}: ${JSON.stringify(o[k])}`).join(',\n');
-writeFileSync(STATE, `{\n  "joined": {\n${obj(state.joined)}\n  },\n  "pop": {\n${obj(state.pop)}\n  }\n}\n`);
+writeFileSync(STATE, `{\n  "joined": {\n${obj(state.joined)}\n  },\n  "fresh": {\n${obj(state.fresh)}\n  },\n  "pop": {\n${obj(state.pop)}\n  }\n}\n`);
 const kept = repos.length + hf.length + ph.length, seen = ghAll.length + hfAll.length + phAll.length;
 console.log(`data/catalog.json: ${repos.length} GitHub projects, ${hf.length} Hugging Face spaces, ${ph.length} Product Hunt launches (${seen - kept} repeats and look-alikes dropped, ${added} new today)`);

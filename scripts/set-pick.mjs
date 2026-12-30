@@ -3,15 +3,24 @@
 // lists it (or its link); "why" is the two lines shown under it.
 //   node scripts/set-pick.mjs "Cursor" "Why it's worth a look today, in a line or two."
 // then rebuild the pages: node scripts/build-seo-pages.mjs  (the "Set Raunak's pick" Action does both, and commits)
-//   node scripts/set-pick.mjs --clear       (takes the pick down)
+//   node scripts/set-pick.mjs --clear       (takes the pick down; with none of his up, Radar's automatic one instead)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isExcluded } from './excluded-tools.mjs';
+import { AUTO, handPick, save } from './auto-pick.mjs';
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
 const FILE = at('data/pick.json');
 const NOTE = 'Raunak\'s pick on /ai-tools/new-today: set with scripts/set-pick.mjs or the "Set Raunak\'s pick" Action. Shown for 7 days from its date.';
 const [tool = '', why = ''] = process.argv.slice(2).map((s) => s.trim());
 if (tool === '--clear') {
+  // (his own goes first, and Radar's shows in its place; with none of his up, Radar's is hidden until its next one)
+  let auto = {}, his = {};
+  try { his = JSON.parse(readFileSync(FILE, 'utf8')); } catch { /* none */ }
+  try { auto = JSON.parse(readFileSync(at(AUTO), 'utf8')); } catch { /* none */ }
+  if (!handPick(his, new Date().toISOString().slice(0, 10)) && auto.tool) {
+    save({ ...auto, hidden: true });
+    console.log(`Radar's automatic pick hidden: ${auto.tool}.`);
+  }
   writeFileSync(FILE, `${JSON.stringify({ note: NOTE, date: '', tool: '', why: '' }, null, 1)}\n`);
   console.log('Pick cleared.');
   process.exit(0);

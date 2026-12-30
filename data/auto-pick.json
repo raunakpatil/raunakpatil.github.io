@@ -1,0 +1,9 @@
+{
+ "note": "Radar's pick on /ai-tools/new-today, chosen by scripts/auto-pick.mjs in the daily refresh and shown when Raunak has set none (data/pick.json). \"on\": false stops it. \"history\" is every tool picked so far, so none comes twice.",
+ "on": true,
+ "date": "",
+ "key": "",
+ "tool": "",
+ "why": "",
+ "history": []
+}

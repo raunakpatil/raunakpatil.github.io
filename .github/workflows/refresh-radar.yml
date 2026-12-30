@@ -3,7 +3,8 @@
 # Product Hunt needs the PRODUCTHUNT_TOKEN secret) — and save a fresh snapshot of the news feed (scripts/build-feed.mjs).
 # Commits only when something changed; then checks the hand-picked links (scripts/check-links.mjs), keeping an issue
 # open while any look broken. Can also be started by hand from the Actions tab. What each run adds is the day's
-# "New on Radar today" page (/ai-tools/new-today); Raunak's pick on it is set with the "Set Raunak's pick" Action.
+# "New on Radar today" page (/ai-tools/new-today), with Radar's pick on top, chosen by scripts/auto-pick.mjs, unless
+# Raunak has set his own with the "Set Raunak's pick" Action.
 name: Refresh Radar
 on:
   schedule:
@@ -28,6 +29,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PRODUCTHUNT_TOKEN: ${{ secrets.PRODUCTHUNT_TOKEN }}
         run: node scripts/build-catalog.mjs
+      - name: Choose Radar's pick of the day
+        continue-on-error: true   # (a day without a new pick never holds up the refresh)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/auto-pick.mjs
       - name: Save the news snapshot
         run: node scripts/build-feed.mjs || true
       - name: Rebuild /radar's page (its list for search engines)
@@ -38,7 +44,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add data/catalog.json data/catalog-state.json data/feed.json data/explained.json data/tool-pages.json radar.html ai-tools sitemap.xml
+          git add data/catalog.json data/catalog-state.json data/auto-pick.json data/feed.json data/explained.json data/tool-pages.json radar.html ai-tools sitemap.xml
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

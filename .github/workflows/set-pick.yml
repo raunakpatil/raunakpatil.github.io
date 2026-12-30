@@ -1,7 +1,8 @@
 # Raunak's pick of the day, on top of "New on Radar today" (raunakpatil.com/ai-tools/new-today). Start it from the
 # Actions tab (works in the GitHub phone app too): type the tool's name as Radar lists it and a line or two on why.
 # It checks the tool is on Radar, saves data/pick.json, rebuilds the /ai-tools pages and publishes them. Editing
-# data/pick.json by hand and pushing it to main also rebuilds them. A pick shows for a week, or until the next one.
+# data/pick.json by hand and pushing it to main also rebuilds them. A pick shows for a week, or until the next one, in
+# place of the one Radar chooses by itself every morning (data/auto-pick.json). Left empty, it takes down whichever is up.
 name: Set Raunak's pick
 on:
   workflow_dispatch:
@@ -41,7 +42,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add data/pick.json data/explained.json data/tool-pages.json ai-tools sitemap.xml
+          git add data/pick.json data/auto-pick.json data/explained.json data/tool-pages.json ai-tools sitemap.xml
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
