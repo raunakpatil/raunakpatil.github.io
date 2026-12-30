@@ -1,10 +1,10 @@
 {
  "note": "Radar's pick on /ai-tools/new-today, chosen by scripts/auto-pick.mjs in the daily refresh and shown when Raunak has set none (data/pick.json). \"on\": false stops it. \"history\" is every tool picked so far, so none comes twice.",
  "on": true,
- "date": "",
- "key": "",
- "tool": "",
- "why": "",
+ "date": "2026-12-30",
+ "key": "hf:webml-community/songpress-studio",
+ "tool": "Songpress Studio",
+ "why": "In the maker's words: \"Generate music 100% locally in your browser for free.\" Free to open on Hugging Face, with 87 likes since 16 December.",
  "history": [
   {
    "date": "2026-12-30",
@@ -13,6 +13,14 @@
    "by": "andrew-babo",
    "cat": "video",
    "said": "GFlow for AI Agents, a free, open-source Windows studio that lets Claude, ChatGPT."
+  },
+  {
+   "date": "2026-12-30",
+   "key": "hf:webml-community/songpress-studio",
+   "tool": "Songpress Studio",
+   "by": "webml-community",
+   "cat": "music",
+   "said": "Generate music 100% locally in your browser for free."
   }
  ]
 }
