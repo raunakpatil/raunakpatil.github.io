@@ -1,10 +1,10 @@
 {
  "note": "Radar's pick on /ai-tools/new-today, chosen by scripts/auto-pick.mjs in the daily refresh and shown when Raunak has set none (data/pick.json). \"on\": false stops it. \"history\" is every tool picked so far, so none comes twice.",
  "on": true,
- "date": "2026-12-30",
- "key": "hf:webml-community/songpress-studio",
- "tool": "Songpress Studio",
- "why": "In the maker's words: \"Generate music 100% locally in your browser for free.\" Free to open on Hugging Face, with 87 likes since 16 December.",
+ "date": "2026-12-31",
+ "key": "gh:nassim-arifette/mobile-runner",
+ "tool": "mobile-runner",
+ "why": "In the maker's words: \"Run Android and iPhone side by side on your own computer. Tap them yourself or let your AI agent test your app on both.\" Free and open source, with 1,292 GitHub stars since 18 December.",
  "history": [
   {
    "date": "2026-12-30",
@@ -21,6 +21,14 @@
    "by": "webml-community",
    "cat": "music",
    "said": "Generate music 100% locally in your browser for free."
+  },
+  {
+   "date": "2026-12-31",
+   "key": "gh:nassim-arifette/mobile-runner",
+   "tool": "mobile-runner",
+   "by": "nassim-arifette",
+   "cat": "agents",
+   "said": "Run Android and iPhone side by side on your own computer. Tap them yourself or let your AI agent test your app on both."
   }
  ]
 }

@@ -5826,6 +5826,11 @@
    "n": "Vidu",
    "c": "video"
   },
+  "viggle-turbo-for-qwen-image-2-1": {
+   "k": "hf:Viggle/Qwen-Image-2.1-viggle-turbo",
+   "n": "Viggle Turbo for Qwen-Image-2.1",
+   "c": "image"
+  },
   "viktor-com": {
    "k": "ph:viktor-com",
    "n": "Viktor.com",
