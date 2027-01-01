@@ -124,6 +124,8 @@ AI news, trending open models and a directory of AI tools. `radar.html` sends vi
   `data/tools.json` and its cards and page show the mark with that date, linking to **How Radar tests tools**
   (`/ai-tools/how-radar-tests`), which says what the mark means, where the gathered tools come from and how they rank.
   No date, no mark.
+- **Raunak's reviews**: a hand-picked tool's own page also shows `data/reviews/<slug>.html` when there is one (plain
+  HTML: `h2`, `h3`, `p`, `ul`, and tables inside `<div class="pg-table">`), under its card. No file, no review.
 - **Email signup** (every Radar page: `/radar` and all of `/ai-tools`): one line, "Get the best new AI tools, tested by
   Raunak", with the newsletter's own form. Paste beehiiv's embed code into `data/newsletter-embed.html` and run
   `node scripts/deploy-prep.mjs`; while that file holds only its note, the line is left out (`scripts/radar-cta.mjs`).

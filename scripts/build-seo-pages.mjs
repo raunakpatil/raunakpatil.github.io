@@ -623,6 +623,11 @@ const badge = (t) => {
 const APP_CAT = { chat: 'CommunicationApplication', research: 'ReferenceApplication', code: 'DeveloperApplication', agents: 'BusinessApplication', image: 'MultimediaApplication', video: 'MultimediaApplication', voice: 'MultimediaApplication', music: 'MultimediaApplication', writing: 'BusinessApplication', work: 'BusinessApplication', design: 'DesignApplication', build: 'DeveloperApplication' };
 const KICK = (t) => (t.mine ? 'Built by Raunak' : t.src === 'pick' ? (t.pick ? `★ Raunak's top ${top.length} · No. ${top.indexOf(t) + 1}` : 'Hand-picked by Raunak')
   : t.src === 'gh' ? 'Open-source project' : t.src === 'ph' ? `Product Hunt launch · ▲ ${fmt(t.pop)}` : 'Hugging Face Space');
+// (Raunak's own review of a hand-picked tool, when there is one: data/reviews/<slug>.html, shown under its card)
+const review = (t) => {
+  const f = at(`data/reviews/${slug(t.n)}.html`);
+  return t.src === 'pick' && existsSync(f) ? `<article class="pg-prose" id="review">\n${readFileSync(f, 'utf8').trim()}\n      </article>` : '';
+};
 function toolPages() {
   for (const t of paged) {
     const list0 = ranked[t.c], at0 = t.rank - 1;
@@ -662,6 +667,7 @@ function toolPages() {
           ${alt ? `<a class="pg-dark-pill" href="${alt}">${esc(t.n)} alternatives</a>` : ''}
         </div>
       </article>
+      ${review(t)}
       <div class="tl-bar pg-bar">${searchBar(`Tools like ${t.n}: describe what you need, and ask Radar`)}</div>
       ${sec(`Like ${esc(t.n)}`, `${esc(lowH(t.c))} near it on Radar`)}
       ${grid(like)}

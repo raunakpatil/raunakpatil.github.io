@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-06",
+  "updated": "2027-01-01",
   "categories": {
     "chat": "Chat & Assistants",
     "research": "Research & Search",
@@ -173,6 +173,7 @@
     { "n": "Sider", "u": "https://sider.ai", "c": "chat", "p": "freemium", "d": "A sidebar assistant for reading, writing and chatting with several models at once." },
     { "n": "TypingMind", "u": "https://www.typingmind.com", "c": "chat", "p": "paid", "d": "A polished chat app for your own API keys, bought once, used with any model." },
     { "n": "Msty", "u": "https://msty.app", "c": "chat", "p": "freemium", "d": "A desktop app to chat with local and online models side by side." },
+    { "n": "Perspective AI", "u": "https://perspectiveai.xyz", "icon": false, "c": "chat", "p": "paid", "tested": "2026-12-31", "d": "GPT, Claude, Gemini and open models on one subscription, compared side by side, metered in credits." },
     { "n": "Mistral La Plateforme", "u": "https://console.mistral.ai", "icon": "mistral.ai", "c": "build", "p": "freemium", "d": "Mistral's API for its open and commercial models, with a free experiment tier." },
     { "n": "SciSpace", "u": "https://scispace.com", "c": "research", "p": "freemium", "d": "Reads papers with you: explains passages, compares studies and drafts literature reviews." },
     { "n": "Scite", "u": "https://scite.ai", "c": "research", "p": "paid", "d": "Shows how a paper has been cited, supported, disputed or just mentioned." },
