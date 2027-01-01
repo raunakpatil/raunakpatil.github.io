@@ -4151,6 +4151,11 @@
    "n": "Perplexity Labs",
    "c": "research"
   },
+  "perspective-ai": {
+   "k": "pick:Perspective AI",
+   "n": "Perspective AI",
+   "c": "chat"
+  },
   "phonebox": {
    "k": "gh:ersinkoc/phonebox",
    "n": "phonebox",
