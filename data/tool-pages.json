@@ -2776,6 +2776,11 @@
    "n": "Kagi Assistant",
    "c": "research"
   },
+  "kandinsky-imagesr-2-0": {
+   "k": "hf:kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+   "n": "Kandinsky ImageSR 2.0",
+   "c": "image"
+  },
   "kapwing": {
    "k": "pick:Kapwing",
    "n": "Kapwing",
@@ -5700,6 +5705,11 @@
    "k": "",
    "n": "Unique3D",
    "c": "design"
+  },
+  "unithroat": {
+   "k": "gh:babysor/UniThroat",
+   "n": "UniThroat",
+   "c": "voice"
   },
   "universal-2": {
    "k": "",

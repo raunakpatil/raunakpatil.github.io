@@ -1,10 +1,10 @@
 {
  "note": "Radar's pick on /ai-tools/new-today, chosen by scripts/auto-pick.mjs in the daily refresh and shown when Raunak has set none (data/pick.json). \"on\": false stops it. \"history\" is every tool picked so far, so none comes twice.",
  "on": true,
- "date": "2026-12-31",
- "key": "gh:nassim-arifette/mobile-runner",
- "tool": "mobile-runner",
- "why": "In the maker's words: \"Run Android and iPhone side by side on your own computer. Tap them yourself or let your AI agent test your app on both.\" Free and open source, with 1,292 GitHub stars since 18 December.",
+ "date": "2027-01-01",
+ "key": "hf:Nichoo5/AI-Voice-Isolator",
+ "tool": "Free AI Voice Isolator, Remove Background Noise",
+ "why": "In the maker's words: \"Isolate voices and remove background noise from audio, free.\" Free to open on Hugging Face, with 105 likes since 28 December.",
  "history": [
   {
    "date": "2026-12-30",
@@ -29,6 +29,14 @@
    "by": "nassim-arifette",
    "cat": "agents",
    "said": "Run Android and iPhone side by side on your own computer. Tap them yourself or let your AI agent test your app on both."
+  },
+  {
+   "date": "2027-01-01",
+   "key": "hf:Nichoo5/AI-Voice-Isolator",
+   "tool": "Free AI Voice Isolator, Remove Background Noise",
+   "by": "Nichoo5",
+   "cat": "voice",
+   "said": "Isolate voices and remove background noise from audio, free."
   }
  ]
 }
