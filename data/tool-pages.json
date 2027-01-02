@@ -1841,6 +1841,11 @@
    "n": "Felo",
    "c": "research"
   },
+  "ffmpeg-skill": {
+   "k": "gh:kajisho5/ffmpeg-skill",
+   "n": "ffmpeg-skill",
+   "c": "video"
+  },
   "fieldmobi-ai": {
    "k": "",
    "n": "fieldmobi.ai",

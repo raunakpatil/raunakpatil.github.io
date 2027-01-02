@@ -1,10 +1,10 @@
 {
  "note": "Radar's pick on /ai-tools/new-today, chosen by scripts/auto-pick.mjs in the daily refresh and shown when Raunak has set none (data/pick.json). \"on\": false stops it. \"history\" is every tool picked so far, so none comes twice.",
  "on": true,
- "date": "2027-01-01",
- "key": "hf:Nichoo5/AI-Voice-Isolator",
- "tool": "Free AI Voice Isolator, Remove Background Noise",
- "why": "In the maker's words: \"Isolate voices and remove background noise from audio, free.\" Free to open on Hugging Face, with 105 likes since 28 December.",
+ "date": "2027-01-02",
+ "key": "hf:Xelvi/AI-Face-Expression-Editor",
+ "tool": "AI Face Expression Editor, Change Expressions in 3D",
+ "why": "In the maker's words: \"Change a face's expression in any photo with a 3D head.\" Free to open on Hugging Face, with 159 likes since 28 December.",
  "history": [
   {
    "date": "2026-12-30",
@@ -37,6 +37,14 @@
    "by": "Nichoo5",
    "cat": "voice",
    "said": "Isolate voices and remove background noise from audio, free."
+  },
+  {
+   "date": "2027-01-02",
+   "key": "hf:Xelvi/AI-Face-Expression-Editor",
+   "tool": "AI Face Expression Editor, Change Expressions in 3D",
+   "by": "Xelvi",
+   "cat": "design",
+   "said": "Change a face's expression in any photo with a 3D head."
   }
  ]
 }
